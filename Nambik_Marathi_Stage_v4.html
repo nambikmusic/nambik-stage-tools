@@ -1106,7 +1106,7 @@
   </div>
   <nav class="mode-tabs" role="tablist" aria-label="Workspace Tabs">
     <button type="button" class="mode-tab active" id="tabBtnStage" role="tab" aria-selected="true">🎵 Stage PDF Studio</button>
-    <button type="button" class="mode-tab" id="tabBtnLab" role="tab" aria-selected="false">🎤 Sight-Reading Lab — मराठी / देवनागरी</button>
+    <button type="button" class="mode-tab" id="tabBtnLab" role="tab" aria-selected="false">🎤 Sight-Reading Lab (Marathi)</button>
   </nav>
   <div class="top-actions" id="stageTopActions">
     <button class="btn" id="importCsvBtn" title="Import an updated Song_Intake.csv from Google Sheets">📥 Import CSV</button>
@@ -1149,21 +1149,21 @@
         <span id="draftSavedTag" style="font-size:10px;color:#86EFAC;text-transform:none;letter-spacing:0;">Auto-saved locally</span>
       </div>
       <div class="toolbar-row">
-        <button class="btn btn-sm btn-primary" id="translitBtn" title="Offline Tamil (with legacy font repair), Telugu, Malayalam, Bengali, Gujarati, Punjabi &amp; Odia to Kannada">🔤 Transliterate → ಕನ್ನಡ</button>
-        <button class="btn btn-sm" id="copyLyricsInlineBtn" title="Copy current lyrics (or transliterated Kannada text) directly">📋 Copy Text</button>
+        <button class="btn btn-sm btn-primary" id="translitBtn" title="Offline Tamil (with legacy font repair), Telugu &amp; Malayalam to Marathi / Devanagari">🔤 Transliterate → Marathi</button>
+        <button class="btn btn-sm" id="copyLyricsInlineBtn" title="Copy current lyrics directly">📋 Copy Text</button>
         <button class="btn btn-sm" id="cleanStanzasBtn" title="Remove duplicate pastes, collapse repeated Pallavi chorus &amp; insert stanza breaks">✨ Clean Stanzas</button>
         <button class="btn btn-sm" id="undoTranslitBtn" style="display:none;">↩ Undo</button>
         <button class="btn btn-sm" id="clearLyricsBtn">Clear</button>
       </div>
-      <textarea id="lyricsInput" placeholder="Paste lyrics here (separate Pallavi &amp; Charanas with a blank line, or tag with [Pallavi], [Charana 1], [Mukhda], [Antara 1]...).&#10;&#10;For Tamil / Telugu / Malayalam lyrics, paste raw text and tap 'Transliterate → ಕನ್ನಡ' above for instant offline Kannada sight-reading!"></textarea>
+      <textarea id="lyricsInput" placeholder="Paste lyrics here (separate Pallavi &amp; Charanas with a blank line, or tag with [Pallavi], [Charana 1], [Mukhda], [Antara 1]...).&#10;&#10;For Tamil / Telugu / Malayalam lyrics, paste raw text and tap 'Transliterate → Marathi' above for instant offline Devanagari sight-reading!"></textarea>
       <div class="check-row">
         <label><input type="checkbox" id="stripCreditsChk" checked> Strip trailing credits</label>
-        <label><input type="checkbox" id="translitTitleChk"> Kannada title (non-KN/HI)</label>
+        <label><input type="checkbox" id="translitTitleChk"> Marathi title (non-MR/HI)</label>
         <label><input type="checkbox" id="nativeSingerChk" checked> <strong>Native Singer Mode</strong> (Tamil/Telugu)</label>
-        <label><input type="checkbox" id="convertDevaChk"> Convert Hindi/Devanagari</label>
+        <label><input type="checkbox" id="convertDevaChk"> Convert Kannada → Marathi</label>
       </div>
       <div class="hint">
-        Offline engine auto-repairs legacy Tamil <code>ர</code> typos (<code>காாிகை→ಕಾರಿಗೈ</code>, <code>தொியாதே→ತೆರಿಯಾದೇ</code>) and converts <strong>Tamil, Telugu, Malayalam, Bengali, Assamese, Gujarati, Punjabi &amp; Odia → ಕನ್ನಡ</strong>. Tap <strong>✨ Clean Stanzas</strong> if pasted lyrics have no blank lines or repeat the Pallavi.
+        Offline engine auto-repairs legacy Tamil <code>ர</code> typos and converts <strong>Tamil, Telugu &amp; Malayalam → Marathi (Devanagari)</strong>. Tap <strong>✨ Clean Stanzas</strong> if pasted lyrics have no blank lines or repeat the Pallavi.
       </div>
     </section>
 
@@ -1455,13 +1455,13 @@
       </div>
       <div class="lang-pills" id="labLangPills" style="margin-top:0;">
         <button type="button" class="pill active" data-lablang="AUTO">Auto-Detect</button>
-        <button type="button" class="pill" data-lablang="Tamil">Tamil → मराठी</button>
-        <button type="button" class="pill" data-lablang="Telugu">Telugu → मराठी</button>
+        <button type="button" class="pill" data-lablang="Tamil">Tamil → Marathi</button>
+        <button type="button" class="pill" data-lablang="Telugu">Telugu → Marathi</button>
         <button type="button" class="pill" data-lablang="Other">Other Indian</button>
       </div>
       <div class="toolbar-row">
         <button type="button" class="btn btn-sm" id="labCleanBtn">✨ Clean Stanzas</button>
-        <button type="button" class="btn btn-sm" id="labCopyKnBtn">📋 Copy मराठी</button>
+        <button type="button" class="btn btn-sm" id="labCopyKnBtn">📋 Copy Marathi</button>
         <button type="button" class="btn btn-sm" id="labClearBtn">Clear</button>
       </div>
       <textarea id="labSourceInput" style="min-height:170px;" placeholder="Paste ANY Tamil or Telugu lyrics here (live instant conversion on the right!).&#10;&#10;Great for listening along with Hariharan, SPB, or Sid Sriram to catch vowel modulations and spoken nuances."></textarea>
@@ -1482,7 +1482,7 @@
         <label><input type="checkbox" id="optMarkZha" checked> <span><strong>Highlight Tamil <code>ழ்</code> (zha)</strong> tongue-curl cues in reader</span></label>
       </div>
       <div class="hint" style="margin-top:7px;">
-        Includes built-in poetic/Sanskrit Tamil fixes (<code>சாந்தி→ಶಾಂತಿ</code>, <code>காஞ்சனை→ಕಾಂಚನೆ</code>, <code>சின்ன→ಚಿನ್ನ</code>, <code>போகன்வில்லா→ಬೋಗನ್ವಿಲ್ಲಾ</code>) + legacy <code>ர</code> auto-repair. These settings also power Tab 1!
+        Includes built-in poetic/Sanskrit Tamil fixes (<code>சாந்தி→शांती</code>, <code>காஞ்சனை→कांचने</code>, <code>சின்ன→चिन्ना</code>, <code>போகன்வில்லா→बोगनविला</code>) + legacy <code>ர</code> auto-repair. These settings also power Tab 1!
       </div>
     </section>
 
@@ -1494,7 +1494,7 @@
       </div>
       <div class="dict-add-row">
         <input type="text" class="input" id="dictSrcInput" placeholder="Tamil/Telugu word">
-        <input type="text" class="input" id="dictTgtInput" placeholder="माझे मराठी वाचन">
+        <input type="text" class="input" id="dictTgtInput" placeholder="Marathi reading">
         <button type="button" class="btn btn-sm btn-primary" id="dictAddBtn">+ Teach</button>
       </div>
       <div class="dict-list" id="dictList"></div>
@@ -1508,14 +1508,14 @@
     <div class="lab-toolbar">
       <div class="toolbar-row" style="margin-bottom:0;">
         <button type="button" class="btn btn-sm btn-active" id="labViewSyncBtn">📑 Interlinear Sync</button>
-        <button type="button" class="btn btn-sm" id="labViewPureBtn">📖 Pure मराठी</button>
+        <button type="button" class="btn btn-sm" id="labViewPureBtn">📖 Pure Marathi</button>
         <button type="button" class="btn btn-sm" id="labScrollBtn">▶ Auto-Scroll</button>
         <input type="range" id="labScrollSpeed" min="1" max="8" step="1" value="3" title="Auto-scroll speed" style="width:68px;accent-color:#38BDF8;">
         <input type="range" id="labFontSlider" min="15" max="28" step="1" value="20" title="Reader font size" style="width:72px;accent-color:#38BDF8;">
       </div>
       <div class="toolbar-row" style="margin-bottom:0;">
         <button type="button" class="btn btn-sm" id="labDroneBtn" title="Toggle C# Shruti Drone while listening">🎻 C# Drone</button>
-        <button type="button" class="btn btn-sm" id="labSendToStageBtn" title="Send converted Kannada lyrics to Tab 1 Stage PDF">➡️ Send to Stage PDF</button>
+        <button type="button" class="btn btn-sm" id="labSendToStageBtn" title="Send converted Marathi lyrics to Tab 1 Stage PDF">➡️ Send to Stage PDF</button>
         <button type="button" class="btn btn-sm btn-primary" id="labQuickPrintBtn" title="Print a clean 1-page branded Nambik sheet for this generic song">🖨️ Print Quick Sheet</button>
       </div>
     </div>
@@ -1979,6 +1979,7 @@
   function transliterateToKannada(rawText, includeDeva = false, opts = null, markZhaTokens = false) {
     const o = opts || singerOpts;
     let repaired = repairLegacyTamil(rawText);
+    if (includeKannada) repaired = kannadaToMarathiDev(repaired);
     // Apply non-Tamil custom dictionary replacements (e.g., Telugu overrides) before block conversion
     repaired = applyCustomDictNonTamil(repaired);
     let step1 = indicBlocksToKannada(repaired, includeDeva);
@@ -2125,15 +2126,12 @@
       return isFirst ? { en: "Chorus / Verse 1", nat: "" } : { en: `Verse ${index + 1}`, nat: "" };
     }
     if (SOUTH_PALLAVI_LANGS.has(lang)) {
-      return isFirst ? { en: "Pallavi", nat: "ಪಲ್ಲವಿ" } : { en: `Charana ${index}`, nat: `ಚರಣ ${index}` };
+      return isFirst ? { en: "Pallavi", nat: "" } : { en: `Charana ${index}`, nat: "" };
     }
     if (EAST_STHAYI_LANGS.has(lang)) {
-      return isFirst ? { en: "Sthayi", nat: "ಸ್ಥಾಯಿ" } : { en: `Antara ${index}`, nat: `ಅಂತರ ${index}` };
+      return isFirst ? { en: "Sthayi", nat: "" } : { en: `Antara ${index}`, nat: "" };
     }
-    if (lang === "Hindi" || lang === "Marathi") {
-      return isFirst ? { en: "Mukhda", nat: "मुखड़ा" } : { en: `Antara ${index}`, nat: `अंतरा ${index}` };
-    }
-    return isFirst ? { en: "Mukhda", nat: "ಮುಖಡಾ" } : { en: `Antara ${index}`, nat: `ಅಂತರ ${index}` };
+    return isFirst ? { en: "Mukhda", nat: "" } : { en: `Antara ${index}`, nat: "" };
   }
 
   function parseLyrics(raw, lang, stripCredits) {
@@ -2243,7 +2241,7 @@
     document.getElementById("lyricsInput").value = d.lyrics || "";
     document.getElementById("customSargamInput").value = d.sargam || "";
     // Auto-enable Kannada title toggle for any non-fluent Indian script (Tamil, Telugu, Malayalam, Bengali, Gujarati, Punjabi, Odia, Assamese, etc.)
-    const needsKnTitle = currentSong.language && !FLUENT_NATIVE_LANGS.has(currentSong.language) && currentSong.language !== "Urdu";
+    const needsKnTitle = currentSong.language && !["Marathi", "Hindi", "Sanskrit", "Konkani", "Nepali", "Maithili", "Dogri", "Bodo", "English", "Urdu"].includes(currentSong.language);
     document.getElementById("translitTitleChk").checked = d.translitTitle != null ? d.translitTitle : needsKnTitle;
     undoBuffer = null;
     document.getElementById("undoTranslitBtn").style.display = "none";
@@ -2258,7 +2256,7 @@
     const parts = splitTitle(s.title);
     const doTranslitTitle = document.getElementById("translitTitleChk").checked;
     const includeDeva = document.getElementById("convertDevaChk").checked;
-    const displayNative = doTranslitTitle ? transliterateToKannada(parts.native, includeDeva) : parts.native;
+    const displayNative = doTranslitTitle ? transliterateToMarathi(parts.native, mrSingerOpts, false) : parts.native;
 
     document.getElementById("p_native_title").textContent = displayNative;
     document.getElementById("p_eng_title").textContent = parts.eng ? `(${parts.eng})` : "";
@@ -2562,15 +2560,15 @@
   });
   document.getElementById("showSargamChk").addEventListener("change", renderSheet);
 
-  // Transliterate button (All Indian Brahmic scripts -> Kannada)
+  // Transliterate button (Tamil, Telugu, Malayalam & optional Kannada -> Marathi / Devanagari)
   document.getElementById("translitBtn").addEventListener("click", () => {
     const ta = document.getElementById("lyricsInput");
     const raw = ta.value;
     if (!raw.trim()) { showToast("Paste Indian-script lyrics first"); return; }
-    const includeDeva = document.getElementById("convertDevaChk").checked;
-    const converted = transliterateToKannada(raw, includeDeva);
+    const includeKn = document.getElementById("convertDevaChk").checked;
+    const converted = transliterateToMarathi(raw, mrSingerOpts, false, includeKn);
     if (converted === raw) {
-      showToast(includeDeva ? "No convertible Indian-script characters found" : "Already in Kannada/Devanagari/English (tick Devanagari box to convert Hindi)");
+      showToast(includeKn ? "No convertible Indian-script characters found" : "Already in Devanagari/English (tick Kannada box to convert Kannada)");
       return;
     }
     undoBuffer = raw;
@@ -2578,7 +2576,7 @@
     document.getElementById("undoTranslitBtn").style.display = "inline-flex";
     persistCurrentDraft();
     renderSheet();
-    showToast("Converted to ಕನ್ನಡ script offline!");
+    showToast("Converted to Marathi (Devanagari) offline!");
   });
   document.getElementById("convertDevaChk").addEventListener("change", renderSheet);
 
@@ -3152,6 +3150,8 @@
   document.getElementById("nativeSingerChk").addEventListener("change", (e) => {
     singerOpts.nativeMode = e.target.checked;
     saveSingerOpts();
+    mrSingerOpts.nativeMode = e.target.checked;
+    saveMrOpts();
     syncSingerOptsUI();
     renderSheet();
     renderLabReader();
@@ -3162,6 +3162,8 @@
     if (!btn) return;
     singerOpts.nativeMode = (btn.dataset.nmode === "native");
     saveSingerOpts();
+    mrSingerOpts.nativeMode = singerOpts.nativeMode;
+    saveMrOpts();
     syncSingerOptsUI();
     renderSheet();
     renderLabReader();
@@ -3177,6 +3179,8 @@
     document.getElementById(elId).addEventListener("change", (e) => {
       singerOpts[key] = e.target.checked;
       saveSingerOpts();
+      mrSingerOpts[key] = e.target.checked;
+      saveMrOpts();
       renderSheet();
       renderLabReader();
     });
@@ -3201,9 +3205,11 @@
     const tgtEl = document.getElementById("dictTgtInput");
     const src = repairLegacyTamil(srcEl.value.trim());
     const tgt = tgtEl.value.trim();
-    if (!src || !tgt) { showToast("Enter both the source word and your Kannada reading"); return; }
+    if (!src || !tgt) { showToast("Enter both the source word and your Marathi reading"); return; }
     customDict[src] = tgt;
     saveCustomDict();
+    mrCustomDict[src] = tgt;
+    saveMrDict();
     srcEl.value = "";
     tgtEl.value = "";
     renderCustomDictUI();
@@ -3217,6 +3223,8 @@
     const k = btn.dataset.delk;
     delete customDict[k];
     saveCustomDict();
+    delete mrCustomDict[k];
+    saveMrDict();
     renderCustomDictUI();
     renderLabReader();
     showToast(`Removed override for ${k}`);
@@ -3241,13 +3249,13 @@
     const raw = document.getElementById("labSourceInput").value;
     const titleVal = document.getElementById("labTitleInput").value.trim();
     const fontPx = parseInt(document.getElementById("labFontSlider").value, 10) || 20;
-    document.getElementById("labReaderTitle").textContent = titleVal ? `${titleVal} — मराठी Sight-Reading` : "मराठी Sight-Reading Lab — Live Preview";
+    document.getElementById("labReaderTitle").textContent = titleVal ? `${titleVal} — Marathi Sight-Reading` : "Marathi Sight-Reading Lab — Live Preview";
 
     const body = document.getElementById("labReaderBody");
     if (!raw.trim()) {
       body.innerHTML = `<div class="hint" style="font-size:13px;padding:24px 10px;text-align:center;">
         Paste any <strong>Tamil</strong> or <strong>Telugu</strong> song on the left.<br>
-        Read in <strong>मराठी (Devanagari)</strong> while listening to the original track to catch every vowel modulation—and tap <strong>▶ Auto-Scroll</strong> for hands-free singing!
+        Read in <strong>Marathi (Devanagari)</strong> while listening to the original track to catch every vowel modulation—and tap <strong>▶ Auto-Scroll</strong> for hands-free singing!
       </div>`;
       return;
     }
@@ -3338,7 +3346,7 @@
     const raw = document.getElementById("labSourceInput").value;
     if (!raw.trim()) { showToast("Paste lyrics first"); return; }
     const plainMr = transliterateToMarathi(raw, mrSingerOpts, false);
-    copyTextHelper(plainMr, "Copied मराठी lyrics!");
+    copyTextHelper(plainMr, "Copied Marathi lyrics!");
   });
 
   document.getElementById("labClearBtn").addEventListener("click", () => {
@@ -3369,7 +3377,7 @@
     persistCurrentDraft();
     switchWorkspaceTab("stage");
     renderSheet();
-    showToast("Sent मराठी lyrics to Stage PDF Studio!");
+    showToast("Sent Marathi lyrics to Stage PDF Studio!");
   });
 
   // Print Quick Branded 1-Page Generic Sheet directly from Tab 2 (without adding to 71-song catalogue)
@@ -3607,9 +3615,24 @@
     return out;
   }
 
-  function transliterateToMarathi(rawText, opts = null, markZhaTokens = false) {
+  function kannadaToMarathiDev(text) {
+    const knSpecial = { 0x0C81: "ं", 0x0CB1: "र", 0x0CB3: "ळ", 0x0CDE: "ळ" };
+    return Array.from(text).map(ch => {
+      const cp = ch.codePointAt(0);
+      if (Object.prototype.hasOwnProperty.call(knSpecial, cp)) return knSpecial[cp];
+      if (cp >= 0x0CE6 && cp <= 0x0CEF) return String(cp - 0x0CE6);
+      if (cp >= 0x0C80 && cp <= 0x0CE3) {
+        const t = cp - 0x0380;
+        if (t >= 0x0902 && t <= 0x0963) return String.fromCodePoint(t);
+      }
+      return ch;
+    }).join("");
+  }
+
+  function transliterateToMarathi(rawText, opts = null, markZhaTokens = false, includeKannada = false) {
     const o = opts || mrSingerOpts;
     let repaired = repairLegacyTamil(rawText);
+    if (includeKannada) repaired = kannadaToMarathiDev(repaired);
     const nonTaKeys = Object.keys(mrCustomDict).filter(k => k && !/[\u0B80-\u0BFF]/.test(k));
     nonTaKeys.sort((a, b) => b.length - a.length).forEach(k => {
       repaired = repaired.split(k).join(mrCustomDict[k]);

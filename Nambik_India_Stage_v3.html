@@ -950,20 +950,20 @@
         <span id="draftSavedTag" style="font-size:10px;color:#86EFAC;text-transform:none;letter-spacing:0;">Auto-saved locally</span>
       </div>
       <div class="toolbar-row">
-        <button class="btn btn-sm btn-primary" id="translitBtn" title="Offline Tamil (with legacy font repair), Telugu, Malayalam, Bengali, Gujarati, Punjabi &amp; Odia to Kannada">🔤 Transliterate → ಕನ್ನಡ</button>
+        <button class="btn btn-sm btn-primary" id="translitBtn" title="Offline Tamil (with legacy font repair), Telugu, Malayalam, Bengali, Gujarati, Punjabi &amp; Odia to Kannada">🔤 Transliterate → Kannada</button>
         <button class="btn btn-sm" id="copyLyricsInlineBtn" title="Copy current lyrics (or transliterated Kannada text) directly">📋 Copy Text</button>
         <button class="btn btn-sm" id="cleanStanzasBtn" title="Remove duplicate pastes, collapse repeated Pallavi chorus &amp; insert stanza breaks">✨ Clean Stanzas</button>
         <button class="btn btn-sm" id="undoTranslitBtn" style="display:none;">↩ Undo</button>
         <button class="btn btn-sm" id="clearLyricsBtn">Clear</button>
       </div>
-      <textarea id="lyricsInput" placeholder="Paste lyrics here (separate Pallavi &amp; Charanas with a blank line, or tag with [Pallavi], [Charana 1], [Mukhda], [Antara 1]...).&#10;&#10;For Tamil / Telugu / Malayalam lyrics, paste raw text and tap 'Transliterate → ಕನ್ನಡ' above for instant offline Kannada sight-reading!"></textarea>
+      <textarea id="lyricsInput" placeholder="Paste lyrics here (separate Pallavi &amp; Charanas with a blank line, or tag with [Pallavi], [Charana 1], [Mukhda], [Antara 1]...).&#10;&#10;Lyrics stay in their own language script by default, or tap 'Transliterate → Kannada' above to convert Indian scripts into Kannada!"></textarea>
       <div class="check-row">
         <label><input type="checkbox" id="stripCreditsChk" checked> Strip trailing credits</label>
         <label><input type="checkbox" id="translitTitleChk"> Kannada title (non-KN/HI)</label>
-        <label><input type="checkbox" id="convertDevaChk"> Also convert Hindi/Devanagari → ಕನ್ನಡ</label>
+        <label><input type="checkbox" id="convertDevaChk"> Also convert Hindi/Devanagari → Kannada</label>
       </div>
       <div class="hint">
-        Offline engine auto-repairs legacy Tamil <code>ர</code> typos (<code>காாிகை→ಕಾರಿಗೈ</code>, <code>தொியாதே→ತೆರಿಯಾದೇ</code>) and converts <strong>Tamil, Telugu, Malayalam, Bengali, Assamese, Gujarati, Punjabi &amp; Odia → ಕನ್ನಡ</strong>. Tap <strong>✨ Clean Stanzas</strong> if pasted lyrics have no blank lines or repeat the Pallavi.
+        Offline engine keeps lyrics in their native script or converts <strong>Tamil, Telugu, Malayalam, Bengali, Assamese, Gujarati, Punjabi &amp; Odia → Kannada</strong> on demand (with legacy Tamil <code>ர</code> auto-repair). Tap <strong>✨ Clean Stanzas</strong> to tidy pasted stanzas.
       </div>
     </section>
 
@@ -1627,15 +1627,12 @@
       return isFirst ? { en: "Chorus / Verse 1", nat: "" } : { en: `Verse ${index + 1}`, nat: "" };
     }
     if (SOUTH_PALLAVI_LANGS.has(lang)) {
-      return isFirst ? { en: "Pallavi", nat: "ಪಲ್ಲವಿ" } : { en: `Charana ${index}`, nat: `ಚರಣ ${index}` };
+      return isFirst ? { en: "Pallavi", nat: "" } : { en: `Charana ${index}`, nat: "" };
     }
     if (EAST_STHAYI_LANGS.has(lang)) {
-      return isFirst ? { en: "Sthayi", nat: "ಸ್ಥಾಯಿ" } : { en: `Antara ${index}`, nat: `ಅಂತರ ${index}` };
+      return isFirst ? { en: "Sthayi", nat: "" } : { en: `Antara ${index}`, nat: "" };
     }
-    if (lang === "Hindi" || lang === "Marathi") {
-      return isFirst ? { en: "Mukhda", nat: "मुखड़ा" } : { en: `Antara ${index}`, nat: `अंतरा ${index}` };
-    }
-    return isFirst ? { en: "Mukhda", nat: "ಮುಖಡಾ" } : { en: `Antara ${index}`, nat: `ಅಂತರ ${index}` };
+    return isFirst ? { en: "Mukhda", nat: "" } : { en: `Antara ${index}`, nat: "" };
   }
 
   function parseLyrics(raw, lang, stripCredits) {
@@ -1744,9 +1741,8 @@
     const d = drafts[songId] || {};
     document.getElementById("lyricsInput").value = d.lyrics || "";
     document.getElementById("customSargamInput").value = d.sargam || "";
-    // Auto-enable Kannada title toggle for any non-fluent Indian script (Tamil, Telugu, Malayalam, Bengali, Gujarati, Punjabi, Odia, Assamese, etc.)
-    const needsKnTitle = currentSong.language && !FLUENT_NATIVE_LANGS.has(currentSong.language) && currentSong.language !== "Urdu";
-    document.getElementById("translitTitleChk").checked = d.translitTitle != null ? d.translitTitle : needsKnTitle;
+    // Keep song title in its own native script + English by default in India Stage edition
+    document.getElementById("translitTitleChk").checked = d.translitTitle != null ? d.translitTitle : false;
     undoBuffer = null;
     document.getElementById("undoTranslitBtn").style.display = "none";
     if (refreshDropdown) populateSongDropdown();
@@ -2080,7 +2076,7 @@
     document.getElementById("undoTranslitBtn").style.display = "inline-flex";
     persistCurrentDraft();
     renderSheet();
-    showToast("Converted to ಕನ್ನಡ script offline!");
+    showToast("Converted to Kannada script offline!");
   });
   document.getElementById("convertDevaChk").addEventListener("change", renderSheet);
 
