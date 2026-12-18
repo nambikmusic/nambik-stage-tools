@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nambik Repertoire Command Center • Live GitHub Dashboard</title>
+<style>
+  :root {
+    --bg: #0B1120;
+    --panel: #151F32;
+    --panel-soft: #1E293B;
+    --border: #2B3A52;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #38BDF8;
+    --accent-strong: #0284C7;
+    --green: #22C55E;
+    --amber: #F59E0B;
+    --rose: #FB7185;
+    --purple: #A78BFA;
+    --indic-font: "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Tamil", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--indic-font); -webkit-text-size-adjust: 100%;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: linear-gradient(135deg, #38BDF8, #818CF8);
+    box-shadow: 0 0 12px rgba(56,189,248,0.55);
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--panel); color: var(--accent); border: 1px solid var(--border);
+  }
+  .badge-live { background: rgba(34,197,94,0.14); color: #4ADE80; border-color: rgba(34,197,94,0.38); }
+  .badge-preview { background: rgba(245,158,11,0.14); color: #FCD34D; border-color: rgba(245,158,11,0.38); }
+
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    font-family: var(--indic-font); font-size: 12px; font-weight: 700;
+    padding: 7px 12px; border-radius: 8px; cursor: pointer; transition: all 0.15s;
+  }
+  .btn:hover { background: var(--panel-soft); border-color: var(--accent); }
+  .btn-primary { background: var(--accent-strong); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #0369A1; }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
+
+  .sync-banner {
+    background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(99,102,241,0.12));
+    border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 13px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sync-banner p { margin: 0; font-size: 12.8px; color: #E2E8F0; line-height: 1.45; }
+  .sync-banner strong { color: #38BDF8; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 13px 15px;
+  }
+  .kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--text); }
+  .kpi-sub { font-size: 11px; color: var(--accent); margin-top: 2px; }
+
+  .charts-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 16px;
+  }
+  .chart-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+  }
+  .chart-title {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent);
+    font-weight: 800; margin: 0 0 10px 0;
+  }
+  .bar-row { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; font-size: 12px; }
+  .bar-lbl { width: 115px; color: #CBD5E1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 10px; background: #0B1120; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0284C7, #38BDF8); transition: width 0.35s ease; }
+  .bar-val { width: 32px; text-align: right; font-weight: 700; color: var(--text); font-size: 11.5px; }
+
+  .view-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .tab-btn {
+    appearance: none; border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+    padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn:hover { background: var(--panel-soft); color: var(--text); }
+  .tab-btn.active { background: var(--accent-strong); border-color: var(--accent); color: #fff; }
+
+  .filters {
+    display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr; gap: 9px; margin-bottom: 14px;
+  }
+  @media (max-width: 960px) { .filters { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .filters { grid-template-columns: 1fr; } }
+  .input, select {
+    width: 100%; background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px;
+    font-family: var(--indic-font); font-size: 13px; outline: none;
+  }
+  .input:focus, select:focus { border-color: var(--accent); }
+
+  .main-layout { display: grid; grid-template-columns: 1fr 330px; gap: 14px; align-items: start; }
+  @media (max-width: 1040px) { .main-layout { grid-template-columns: 1fr; } }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 11px; }
+  .song-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .song-card:hover { border-color: #475569; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .song-id { font-size: 10.5px; font-family: ui-monospace, monospace; color: var(--muted); }
+  .song-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill {
+    font-size: 10.5px; padding: 2px 7px; border-radius: 999px; font-weight: 700;
+    border: 1px solid var(--border); background: #0B1120; color: var(--muted);
+  }
+  .pill-key { color: #38BDF8; border-color: rgba(56,189,248,0.35); }
+  .pill-green { background: rgba(34,197,94,0.14); color: #4ADE80; border-color: rgba(34,197,94,0.35); }
+  .pill-purple { background: rgba(167,139,250,0.16); color: #C4B5FD; border-color: rgba(167,139,250,0.38); }
+  .pill-rose { background: rgba(251,113,133,0.16); color: #FDA4AF; border-color: rgba(251,113,133,0.38); }
+  .pill-amber { background: rgba(245,158,11,0.14); color: #FCD34D; border-color: rgba(245,158,11,0.35); }
+  .meta-line { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .meta-line strong { color: #CBD5E1; }
+  .cue-box {
+    background: #0B1120; border-left: 3px solid var(--accent); border-radius: 6px;
+    padding: 7px 9px; font-size: 11.8px; color: #E2E8F0; line-height: 1.45;
+  }
+  .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
+  .link-chip {
+    font-size: 11px; color: var(--accent); text-decoration: none; font-weight: 700;
+    padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(56,189,248,0.3);
+  }
+  .link-chip:hover { background: rgba(56,189,248,0.12); }
+  .btn-add.added { background: rgba(34,197,94,0.18); border-color: var(--green); color: #4ADE80; }
+
+  .setlist-panel {
+    position: sticky; top: 68px;
+    background: #111A2E; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .setlist-panel h2 { margin: 0 0 6px 0; font-size: 13.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px; }
+  .setlist-stats { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .setlist-items { display: flex; flex-direction: column; gap: 7px; max-height: 420px; overflow-y: auto; margin-bottom: 10px; }
+  .set-item {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px;
+  }
+  .set-item-meta { font-size: 10.5px; color: var(--muted); }
+
+  .medley-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 15px; margin-bottom: 11px;
+  }
+  .medley-title { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 620px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .modal h2 { margin: 0 0 8px 0; font-size: 17px; color: var(--text); }
+  .modal p, .modal li { font-size: 12.8px; color: #CBD5E1; line-height: 1.5; }
+  .field-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--accent); margin: 10px 0 4px 0; }
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; background: var(--green); color: #052E16;
+    font-weight: 800; font-size: 12.5px; padding: 10px 15px; border-radius: 8px; display: none; z-index: 120;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <h1>Nambik Repertoire Command Center</h1>
+    <span class="badge badge-preview" id="syncStatusBadge">Batch Snapshot (49) • Connect Sheet for All 196+</span>
+  </div>
+  <div class="top-actions">
+    <span class="badge" id="resultCount">49 Songs</span>
+    <button class="btn btn-primary" id="openConnectBtn">⚡ Connect Live Google Sheet</button>
+    <button class="btn" id="syncNowBtn" style="display:none;">↻ Sync Now</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="sync-banner" id="syncBanner">
+    <p><strong>GitHub Pages Live Sync Ready:</strong> Click <strong>Connect Live Google Sheet</strong> to link your published <code>Song_Intake</code> CSV URL once (or drop a CSV export). Every future song you add in Google Sheets will appear here automatically—zero code edits needed.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="openModal()">Connect Sheet URL</button>
+      <label class="btn" style="cursor:pointer;">
+        Upload CSV File
+        <input type="file" id="quickCsvUpload" accept=".csv" style="display:none;">
+      </label>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">Total Repertoire</div><div class="kpi-val" id="kpiTotal">0</div><div class="kpi-sub" id="kpiLangSub">-</div></div>
+    <div class="kpi"><div class="kpi-lbl">Stage Ready</div><div class="kpi-val" id="kpiReady">0</div><div class="kpi-sub" id="kpiPracticeSub">-</div></div>
+    <div class="kpi"><div class="kpi-lbl">Reels Pipeline</div><div class="kpi-val" id="kpiReels">0</div><div class="kpi-sub">Next Shoot + In Progress</div></div>
+    <div class="kpi"><div class="kpi-lbl">Riyaaz Benchmarks</div><div class="kpi-val" id="kpiBench">0</div><div class="kpi-sub">Demanding & Power</div></div>
+    <div class="kpi"><div class="kpi-lbl">Total Runtime</div><div class="kpi-val" id="kpiRuntime">0h</div><div class="kpi-sub" id="kpiMedleySub">5 Medleys</div></div>
+  </section>
+
+  <section class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-title">Language Breakdown</div>
+      <div id="chartLang"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Live Setlist Slot Balance</div>
+      <div id="chartSlot"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Stage Readiness Funnel</div>
+      <div id="chartStage"></div>
+    </div>
+  </section>
+
+  <nav class="view-tabs" id="viewTabs">
+    <button class="tab-btn active" data-view="all">All Songs</button>
+    <button class="tab-btn" data-view="ready">Stage Ready</button>
+    <button class="tab-btn" data-view="practice">Practice Queue</button>
+    <button class="tab-btn" data-view="reels">Reels Queue</button>
+    <button class="tab-btn" data-view="riyaaz">Riyaaz Benchmarks</button>
+    <button class="tab-btn" data-view="duets">Duets (Solo-Adaptable)</button>
+    <button class="tab-btn" data-view="medleys">Medleys & Sets</button>
+  </nav>
+
+  <section class="filters" id="filterBar">
+    <input type="text" id="searchInput" class="input" placeholder="Search title, ID, singer, composer, film, raaga, cues...">
+    <select id="langFilter"><option value="">All Languages</option></select>
+    <select id="slotFilter"><option value="">All Set Slots</option></select>
+    <select id="keyFilter"><option value="">All Keys</option></select>
+    <select id="statusFilter"><option value="">All Stage Statuses</option></select>
+  </section>
+
+  <div class="main-layout">
+    <main id="contentArea"></main>
+    <aside class="setlist-panel">
+      <h2>Live Setlist Builder</h2>
+      <div class="setlist-stats" id="setlistStats">0 songs selected • 0.0 min</div>
+      <div class="setlist-items" id="setlistItems">
+        <div style="font-size:12px;color:#64748B;">Tap "+ Add to Set" on any card to assemble a gig setlist or riyaaz playlist.</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:9px;" id="copySetBtn">Copy Setlist (WhatsApp / Stage)</button>
+      <button class="btn" style="width:100%;margin-top:6px;" id="clearSetBtn">Clear Setlist</button>
+    </aside>
+  </div>
+</div>
+
+<!-- Connect Live Google Sheet Modal -->
+<div class="modal-backdrop" id="connectModal">
+  <div class="modal">
+    <h2>Connect Your Live Google Sheet (All 196+ Songs)</h2>
+    <p>To make this dashboard auto-sync with <strong>Nambik_Vocal_Repertoire_Intake</strong> on GitHub Pages:</p>
+    <ol style="padding-left:18px;margin:6px 0 12px 0;">
+      <li>Open <strong>Nambik_Vocal_Repertoire_Intake</strong> in Google Sheets.</li>
+      <li>Click <strong>File → Share → Publish to web</strong>.</li>
+      <li>Select <strong>Song_Intake</strong> and format <strong>Comma-separated values (.csv)</strong> → click <strong>Publish</strong> and copy the link.</li>
+      <li>(Optional) Repeat for <strong>Compilations_Sets</strong> as CSV.</li>
+    </ol>
+    <label class="field-lbl" for="songsCsvUrlInput">Song_Intake Published CSV URL</label>
+    <input type="url" id="songsCsvUrlInput" class="input" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv">
+
+    <label class="field-lbl" for="compsCsvUrlInput">Compilations_Sets Published CSV URL (Optional)</label>
+    <input type="url" id="compsCsvUrlInput" class="input" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv">
+
+    <p style="font-size:11.5px;color:#94A3B8;margin-top:8px;">
+      Tip: To lock the URL permanently for all devices on GitHub Pages, paste the URL into <code>DEFAULT_SONGS_CSV_URL</code> inside this HTML file once—or keep it saved privately in your browser here.
+    </p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
+      <button class="btn" onclick="resetToSeed()">Reset Snapshot</button>
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveAndSync()">Save & Sync Live</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Done!</div>
+
+<script>
+// === OPTIONAL PERMANENT GITHUB PAGES CONFIG ===
+// Paste your Google Sheets "Publish to web -> CSV" URLs below once if you want
+// every device visiting nambikmusic.github.io to auto-load all 196+ songs immediately.
+const DEFAULT_SONGS_CSV_URL = "";
+const DEFAULT_COMPS_CSV_URL = "";
+
+const SEED_SONGS = [{"song_id": "HIN-FLM-0048", "title": "आनेवाला पल जानेवाला है (Aanewala Pal Jaanewala Hai)", "native_title": "आनेवाला पल जानेवाला है", "translit_title": "Aanewala Pal Jaanewala Hai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Singalong-Chorus, Nostalgic", "events": "Corporate-Night, Cultural-Show, Birthday, Marriage-Reception", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "G Major", "raaga_or_scale": "Bilawal / Major", "taal": "Keherwa", "bpm": 92, "beats_per_cycle": 8, "duration_min": 4.6, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M P D N S' | Warm conversational mukhda; gentle chest-to-mix lift on 'Ho sake to ismein'", "main_singers": "Kishore Kumar", "film_album": "Gol Maal", "release_year": 1979, "composer": "R. D. Burman", "lyricist": "Gulzar", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "1-Opener", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Live Stage"}, {"song_id": "HIN-FLM-0049", "title": "ज़िंदगी की यही रीत है (Zindagi Ki Yahi Reet Hai)", "native_title": "ज़िंदगी की यही रीत है", "translit_title": "Zindagi Ki Yahi Reet Hai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "3-Mid-Groove-Sway, Singalong-Chorus, Happy-Feel-Good", "events": "Birthday, Corporate-Night, Cultural-Show", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Bilawal / Major", "taal": "Keherwa", "bpm": 104, "beats_per_cycle": 8, "duration_min": 5.2, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Clean bouncy phrasing; steady breath through 'Haar ke baad hi jeet hai'", "main_singers": "Kishore Kumar", "film_album": "Mr. India", "release_year": 1987, "composer": "Laxmikant-Pyarelal", "lyricist": "Javed Akhtar", "music_label": "Tips Music", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0050", "title": "प्यार दीवाना होता है (Pyaar Deewana Hota Hai)", "native_title": "प्यार दीवाना होता है", "translit_title": "Pyaar Deewana Hota Hai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Singalong-Chorus, Romantic", "events": "Club, Birthday, Marriage-Reception, Engagement", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "A Minor", "raaga_or_scale": "Asavari / Natural Minor", "taal": "Dadra", "bpm": 102, "beats_per_cycle": 6, "duration_min": 4.7, "vocal_format": "Solo", "vocal_load": "3-Demanding", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | Buoyant Dadra swing; thin chest weight above C#4 on 'Shama kahe parwane se'", "main_singers": "Kishore Kumar", "film_album": "Kati Patang", "release_year": 1971, "composer": "R. D. Burman", "lyricist": "Anand Bakshi", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Live Stage"}, {"song_id": "HIN-FLM-0051", "title": "एक अजनबी हसीना से (Ek Ajnabi Haseena Se)", "native_title": "एक अजनबी हसीना से", "translit_title": "Ek Ajnabi Haseena Se", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Romantic", "events": "Marriage-Reception, Engagement, Club, Birthday", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "G Minor", "raaga_or_scale": "Kafi / Khamaj shades", "taal": "Keherwa", "bpm": 96, "beats_per_cycle": 8, "duration_min": 4.4, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P D n S' | Crisp rhythmic diction; hold forward mask ring on 'Mulaqaat ho gayi'", "main_singers": "Kishore Kumar", "film_album": "Ajnabee", "release_year": 1974, "composer": "R. D. Burman", "lyricist": "Anand Bakshi", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0052", "title": "देखा न हाय रे (Dekha Na Hai Re)", "native_title": "देखा न हाय रे", "translit_title": "Dekha Na Hai Re", "language": "Hindi", "song_origin": "Film", "genres": "Film, Retro-Groove", "vibe_energy": "4-Upbeat-Singalong, Group-Groove, Happy-Feel-Good", "events": "Club, Birthday, Marriage-Reception", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "E Minor", "raaga_or_scale": "Kafi / Funk-Minor", "taal": "Keherwa", "bpm": 118, "beats_per_cycle": 8, "duration_min": 4.3, "vocal_format": "Solo", "vocal_load": "3-Demanding", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P D n S' | Tight percussive consonants; agile breath recovery on rapid syncopated lines", "main_singers": "Kishore Kumar", "film_album": "Bombay to Goa", "release_year": 1972, "composer": "R. D. Burman", "lyricist": "Rajendra Krishan", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0053", "title": "एक लड़की भीगी भागी सी (Ek Ladki Bheegi Bhaagi Si)", "native_title": "एक लड़की भीगी भागी सी", "translit_title": "Ek Ladki Bheegi Bhaagi Si", "language": "Hindi", "song_origin": "Film", "genres": "Film, Retro-Groove", "vibe_energy": "4-Upbeat-Singalong, Singalong-Chorus, Happy-Feel-Good", "events": "Club, Birthday, Corporate-Night, Marriage-Reception", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "F Major", "raaga_or_scale": "Bilawal / Swing-Major", "taal": "Keherwa", "bpm": 112, "beats_per_cycle": 8, "duration_min": 4.0, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M P D N S' | Playful staccato delivery; relaxed jaw on quick swinging phrases", "main_singers": "Kishore Kumar", "film_album": "Chalti Ka Naam Gaadi", "release_year": 1958, "composer": "S. D. Burman", "lyricist": "Majrooh Sultanpuri", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0054", "title": "कुछ तो लोग कहेंगे (Kuch To Log Kahenge)", "native_title": "कुछ तो लोग कहेंगे", "translit_title": "Kuch To Log Kahenge", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Singalong-Chorus, Nostalgic", "events": "Corporate-Night, Cultural-Show, Birthday", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "G Minor", "raaga_or_scale": "Khamaj shades", "taal": "Keherwa", "bpm": 88, "beats_per_cycle": 8, "duration_min": 4.3, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M P D n S' | Storytelling warmth; unhurried pauses before 'Logon ka kaam hai kehna'", "main_singers": "Kishore Kumar", "film_album": "Amar Prem", "release_year": 1972, "composer": "R. D. Burman", "lyricist": "Anand Bakshi", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0055", "title": "रिमझिम गिरे सावन (Rimjhim Gire Saawan)", "native_title": "रिमझिम गिरे सावन", "translit_title": "Rimjhim Gire Saawan", "language": "Hindi", "song_origin": "Film", "genres": "Film, Semi-Classical", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Romantic", "events": "Cultural-Show, Engagement, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "C Minor", "raaga_or_scale": "Miyan Malhar / Kafi shades", "taal": "Keherwa", "bpm": 94, "beats_per_cycle": 8, "duration_min": 4.1, "vocal_format": "Solo", "vocal_load": "3-Demanding", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P D n N S' | Controlled meend on 'Rimjhim'; watch pitch lock on dual Nishad (n/N)", "main_singers": "Kishore Kumar", "film_album": "Manzil", "release_year": 1979, "composer": "R. D. Burman", "lyricist": "Yogesh", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0056", "title": "फूलों के रंग से (Phoolon Ke Rang Se)", "native_title": "फूलों के रंग से", "translit_title": "Phoolon Ke Rang Se", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Romantic", "events": "Engagement, Marriage-Reception, Cultural-Show", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Pahadi / Bilawal shades", "taal": "Dadra", "bpm": 98, "beats_per_cycle": 6, "duration_min": 4.9, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Graceful Dadra lilt; open vowel warmth on 'Dil ki kalam se'", "main_singers": "Kishore Kumar", "film_album": "Prem Pujari", "release_year": 1970, "composer": "S. D. Burman", "lyricist": "Neeraj", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0057", "title": "ओ मेरे दिल के चैन (O Mere Dil Ke Chain)", "native_title": "ओ मेरे दिल के चैन", "translit_title": "O Mere Dil Ke Chain", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Singalong-Chorus, Romantic", "events": "Marriage-Reception, Engagement, Birthday, Club", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "A Minor", "raaga_or_scale": "Asavari / Natural Minor", "taal": "Keherwa", "bpm": 104, "beats_per_cycle": 8, "duration_min": 4.5, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | Iconic rhythmic hook; smooth phrasing across chorus", "main_singers": "Kishore Kumar", "film_album": "Mere Jeevan Saathi", "release_year": 1972, "composer": "R. D. Burman", "lyricist": "Majrooh Sultanpuri", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0058", "title": "चिंगारी कोई भड़के (Chingari Koi Bhadke)", "native_title": "चिंगारी कोई भड़के", "translit_title": "Chingari Koi Bhadke", "language": "Hindi", "song_origin": "Film", "genres": "Film, Semi-Classical", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Viraha", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "D Minor", "raaga_or_scale": "Bhairavi shades", "taal": "Keherwa", "bpm": 78, "beats_per_cycle": 8, "duration_min": 5.6, "vocal_format": "Solo", "vocal_load": "3-Demanding", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S r g M P d n S' | Deep kharaj anchor on opening; gradual emotional swell without throat push", "main_singers": "Kishore Kumar", "film_album": "Amar Prem", "release_year": 1972, "composer": "R. D. Burman", "lyricist": "Anand Bakshi", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "3-Peak-Showcase", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0059", "title": "तेरे मेरे मिलन की ये रैना (Tere Mere Milan Ki Ye Raina)", "native_title": "तेरे मेरे मिलन की ये रैना", "translit_title": "Tere Mere Milan Ki Ye Raina", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "2-Soulful-Listening, Couple-Spotlight, Shringara", "events": "Engagement, Marriage-Reception, Cultural-Show", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "F# Major", "raaga_or_scale": "Bilawal / Yaman shades", "taal": "Dadra", "bpm": 86, "beats_per_cycle": 6, "duration_min": 4.9, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Soft intimate dynamics; solo reel cut focuses on male mukhda + antara 1", "main_singers": "Kishore Kumar, Lata Mangeshkar", "film_album": "Abhimaan", "release_year": 1973, "composer": "S. D. Burman", "lyricist": "Majrooh Sultanpuri", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0060", "title": "तेरे बिना ज़िंदगी से कोई शिकवा (Tere Bina Zindagi Se Koi Shikwa)", "native_title": "तेरे बिना ज़िंदगी से कोई शिकवा", "translit_title": "Tere Bina Zindagi Se Koi Shikwa", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Nostalgic", "events": "Cultural-Show, Engagement, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "G# Major", "raaga_or_scale": "Bilawal / Pahadi shades", "taal": "Keherwa", "bpm": 90, "beats_per_cycle": 8, "duration_min": 5.9, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "3-Demanding", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Long sustained melodic arcs; strong breath economy on 'Kaash aisa ho'", "main_singers": "Kishore Kumar, Lata Mangeshkar", "film_album": "Aandhi", "release_year": 1975, "composer": "R. D. Burman", "lyricist": "Gulzar", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0061", "title": "गाता रहे मेरा दिल (Gaata Rahe Mera Dil)", "native_title": "गाता रहे मेरा दिल", "translit_title": "Gaata Rahe Mera Dil", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "4-Upbeat-Singalong, Couple-Spotlight, Happy-Feel-Good", "events": "Marriage-Reception, Engagement, Birthday", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "C Major", "raaga_or_scale": "Bilawal / Pahadi shades", "taal": "Keherwa", "bpm": 110, "beats_per_cycle": 8, "duration_min": 4.9, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Bright smiling mask resonance; joyful duet showpiece with co-vocalist", "main_singers": "Kishore Kumar, Lata Mangeshkar", "film_album": "Guide", "release_year": 1965, "composer": "S. D. Burman", "lyricist": "Shailendra", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0062", "title": "कोरा कागज़ था ये मन मेरा (Kora Kaagaz Tha Ye Man Mera)", "native_title": "कोरा कागज़ था ये मन मेरा", "translit_title": "Kora Kaagaz Tha Ye Man Mera", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Romantic", "events": "Engagement, Marriage-Reception, Cultural-Show", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Pahadi / Bilawal shades", "taal": "Dadra", "bpm": 96, "beats_per_cycle": 6, "duration_min": 5.6, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Smooth Pahadi intervals; pairs cleanly into CMP-012 with Mera Jeevan Kora Kaagaz", "main_singers": "Kishore Kumar, Lata Mangeshkar", "film_album": "Aradhana", "release_year": 1969, "composer": "S. D. Burman", "lyricist": "Anand Bakshi", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0063", "title": "मेरा जीवन कोरा कागज़ (Mera Jeevan Kora Kaagaz)", "native_title": "मेरा जीवन कोरा कागज़", "translit_title": "Mera Jeevan Kora Kaagaz", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Viraha", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "D Minor", "raaga_or_scale": "Shivaranjani / Kafi shades", "taal": "Keherwa", "bpm": 86, "beats_per_cycle": 8, "duration_min": 3.6, "vocal_format": "Solo", "vocal_load": "3-Demanding", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R g P D S' | Cry-edge resonance on upper Pa/Dha; avoid throat squeeze on sustained high phrases", "main_singers": "Kishore Kumar", "film_album": "Kora Kagaz", "release_year": 1974, "composer": "Kalyanji-Anandji", "lyricist": "M. G. Hashmat", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "3-Peak-Showcase", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0064", "title": "क़समें वादे प्यार वफ़ा सब (Kasme Vaade Pyaar Wafaa Sab)", "native_title": "क़समें वादे प्यार वफ़ा सब", "translit_title": "Kasme Vaade Pyaar Wafaa Sab", "language": "Hindi", "song_origin": "Film", "genres": "Film, Semi-Classical", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Vairagya", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "C Minor", "raaga_or_scale": "Kirwani / Darbari shades", "taal": "Keherwa", "bpm": 78, "beats_per_cycle": 8, "duration_min": 3.5, "vocal_format": "Solo", "vocal_load": "3-Demanding", "backing_track": "Tanpura-Only", "quick_cues_sargam": "Scale: S R g M P d N S' | Manna Dey gravity; grounded chest resonance and crisp diction", "main_singers": "Manna Dey", "film_album": "Upkar", "release_year": 1967, "composer": "Kalyanji-Anandji", "lyricist": "Indeevar", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "3-Peak-Showcase", "track_status": "0-Not Needed", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0065", "title": "हमें तुमसे प्यार कितना (Humein Tumse Pyaar Kitna)", "native_title": "हमें तुमसे प्यार कितना", "translit_title": "Humein Tumse Pyaar Kitna", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Romantic", "events": "Engagement, Marriage-Reception, Cultural-Show", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "F# Minor", "raaga_or_scale": "Bhairavi shades", "taal": "Keherwa", "bpm": 84, "beats_per_cycle": 8, "duration_min": 4.0, "vocal_format": "Solo", "vocal_load": "3-Demanding", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S r g M P d n S' | Pure Bhairavi pathos; lush on Rode NT1 + Rev-X hall", "main_singers": "Kishore Kumar", "film_album": "Kudrat", "release_year": 1981, "composer": "R. D. Burman", "lyricist": "Majrooh Sultanpuri", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "3-Next Shoot", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Short-Form Reel"}, {"song_id": "HIN-FLM-0066", "title": "नीले नीले अंबर पर (Neele Neele Ambar Par)", "native_title": "नीले नीले अंबर पर", "translit_title": "Neele Neele Ambar Par", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "4-Upbeat-Singalong, Singalong-Chorus, Romantic", "events": "Club, Birthday, Marriage-Reception, Engagement", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "D Minor", "raaga_or_scale": "Asavari / Natural Minor", "taal": "Keherwa", "bpm": 112, "beats_per_cycle": 8, "duration_min": 5.3, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | Guitar-driven bounce; foolproof high-energy crowd closer", "main_singers": "Kishore Kumar", "film_album": "Kalakaar", "release_year": 1983, "composer": "Kalyanji-Anandji", "lyricist": "Indeevar", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "5-Encore-Closer", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Live Stage"}, {"song_id": "HIN-FLM-0067", "title": "हमें और जीने की चाहत न होती (Humein Aur Jeene Ki Chaahat Na Hoti)", "native_title": "हमें और जीने की चाहत न होती", "translit_title": "Humein Aur Jeene Ki Chaahat Na Hoti", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Romantic", "events": "Engagement, Marriage-Reception", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Minor", "original_key": "G Minor", "raaga_or_scale": "Kafi / Natural Minor", "taal": "Keherwa", "bpm": 94, "beats_per_cycle": 8, "duration_min": 5.1, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | Smooth legato phrasing; relaxed breath support through title refrain", "main_singers": "Kishore Kumar", "film_album": "Agar Tum Na Hote", "release_year": 1983, "composer": "R. D. Burman", "lyricist": "Gulshan Bawra", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0068", "title": "तुझ संग प्रीत लगाई (Tujh Sang Preet Lagayi)", "native_title": "तुझ संग प्रीत लगाई", "translit_title": "Tujh Sang Preet Lagayi", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Singalong-Chorus, Happy-Feel-Good", "events": "Marriage-Reception, Engagement, Birthday", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "F# Major", "raaga_or_scale": "Pahadi / Bilawal", "taal": "Keherwa", "bpm": 106, "beats_per_cycle": 8, "duration_min": 5.5, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G P D S' | Joyful Pahadi melody; light bouncy chest-mix on 'Sajna'", "main_singers": "Kishore Kumar, Lata Mangeshkar", "film_album": "Kaamchor", "release_year": 1982, "composer": "Rajesh Roshan", "lyricist": "Indeevar", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0069", "title": "तुम आ गए हो नूर आ गया है (Tum Aa Gaye Ho Noor Aa Gaya Hai)", "native_title": "तुम आ गए हो नूर आ गया है", "translit_title": "Tum Aa Gaye Ho Noor Aa Gaya Hai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "2-Soulful-Listening, Couple-Spotlight, Shringara", "events": "Engagement, Marriage-Reception, Cultural-Show", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Minor", "original_key": "A Minor", "raaga_or_scale": "Natural Minor / Khamaj shades", "taal": "Keherwa", "bpm": 92, "beats_per_cycle": 8, "duration_min": 4.2, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | Poetic Gulzar cadence; soft tender onset", "main_singers": "Kishore Kumar, Lata Mangeshkar", "film_album": "Aandhi", "release_year": 1975, "composer": "R. D. Burman", "lyricist": "Gulzar", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0070", "title": "कितने राँझे तुझे देख के (Kitne Raanjhe Tujhe Dekh Ke)", "native_title": "कितने राँझे तुझे देख के", "translit_title": "Kitne Raanjhe Tujhe Dekh Ke", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Group-Groove, Shringara", "events": "Birthday, Cultural-Show", "repertoire_tier": "Tier-3-Special", "my_key": "C# Minor", "original_key": "", "raaga_or_scale": "Kafi / Folk-Minor shades", "taal": "Keherwa", "bpm": 100, "beats_per_cycle": 8, "duration_min": 4.5, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P D n S' | Confirm reference version & credits via YouTube link", "main_singers": "", "film_album": "", "release_year": "", "composer": "", "lyricist": "", "music_label": "", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0071", "title": "जब ज़ीरो दिया मेरे भारत ने (Jab Zero Diya Mere Bharat Ne)", "native_title": "जब ज़ीरो दिया मेरे भारत ने", "translit_title": "Jab Zero Diya Mere Bharat Ne", "language": "Hindi", "song_origin": "Film", "genres": "Film, Patriotic", "vibe_energy": "4-Upbeat-Singalong, Clap-Along, Happy-Feel-Good", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-3-Special", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Bilawal / Folk-Major", "taal": "Keherwa", "bpm": 116, "beats_per_cycle": 8, "duration_min": 5.4, "vocal_format": "Solo-Chorus", "vocal_load": "3-Demanding", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Strong heroic chest projection; punchy diction", "main_singers": "Mahendra Kapoor", "film_album": "Purab Aur Pachhim", "release_year": 1970, "composer": "Kalyanji-Anandji", "lyricist": "Indeevar", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "6-Theme-Special", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0072", "title": "इंसाफ़ की डगर पे बच्चों (Insaaf Ki Dagar Pe Bacchon)", "native_title": "इंसाफ़ की डगर पे बच्चों", "translit_title": "Insaaf Ki Dagar Pe Bacchon", "language": "Hindi", "song_origin": "Film", "genres": "Film, Patriotic", "vibe_energy": "2-Soulful-Listening, Singalong-Chorus, Bhakti", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-3-Special", "my_key": "C# Major", "original_key": "C Major", "raaga_or_scale": "Bilawal / Desh shades", "taal": "Keherwa", "bpm": 96, "beats_per_cycle": 8, "duration_min": 3.6, "vocal_format": "Solo-Chorus", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M P D N S' | Marching dignity; deep Hemant Kumar baritone warmth", "main_singers": "Hemant Kumar", "film_album": "Gunga Jumna", "release_year": 1961, "composer": "Naushad", "lyricist": "Shakeel Badayuni", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "6-Theme-Special", "track_status": "0-Not Needed", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0073", "title": "इतनी शक्ति हमें देना दाता (Itni Shakti Hamein Dena Daata)", "native_title": "इतनी शक्ति हमें देना दाता", "translit_title": "Itni Shakti Hamein Dena Daata", "language": "Hindi", "song_origin": "Film", "genres": "Film, Bhaktigeet", "vibe_energy": "1-Meditative-Quiet, Singalong-Chorus, Devotional", "events": "Devotional-Event, Cultural-Show", "repertoire_tier": "Tier-3-Special", "my_key": "C# Major", "original_key": "F Major", "raaga_or_scale": "Bilawal / Bhupali shades", "taal": "Dadra", "bpm": 84, "beats_per_cycle": 6, "duration_min": 4.6, "vocal_format": "Solo-Chorus", "vocal_load": "1-Light", "backing_track": "Tanpura-Only", "quick_cues_sargam": "Scale: S R G M P D N S' | Serene prayer tone; steady unbroken breath", "main_singers": "Pushpa Pagdhare, Sushma Shrestha", "film_album": "Ankush", "release_year": 1986, "composer": "Kuldeep Singh", "lyricist": "Abhilash", "music_label": "T-Series", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "6-Theme-Special", "track_status": "0-Not Needed", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0074", "title": "लोग कहते हैं मैं शराबी हूँ (Log Kehte Hain Main Sharaabi Hoon)", "native_title": "लोग कहते हैं मैं शराबी हूँ", "translit_title": "Log Kehte Hain Main Sharaabi Hoon", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "3-Mid-Groove-Sway, Singalong-Chorus, Viraha", "events": "Club, Birthday, Corporate-Night", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Minor", "original_key": "G Minor", "raaga_or_scale": "Kafi / Asavari shades", "taal": "Keherwa", "bpm": 98, "beats_per_cycle": 8, "duration_min": 5.0, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | Dramatic theatrical phrasing; spoken-sung pauses", "main_singers": "Kishore Kumar, Asha Bhosle", "film_album": "Sharaabi", "release_year": 1984, "composer": "Bappi Lahiri", "lyricist": "Anjaan", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0075", "title": "कोई जब तुम्हारा हृदय तोड़ दे (Koi Jab Tumhara Hriday Tod De)", "native_title": "कोई जब तुम्हारा हृदय तोड़ दे", "translit_title": "Koi Jab Tumhara Hriday Tod De", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Viraha", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "D Minor", "raaga_or_scale": "Bhairavi / Shivaranjani shades", "taal": "Keherwa", "bpm": 82, "beats_per_cycle": 8, "duration_min": 3.8, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S r g M P d n S' | Mukesh vulnerability; clean forward mask placement", "main_singers": "Mukesh", "film_album": "Purab Aur Pachhim", "release_year": 1970, "composer": "Kalyanji-Anandji", "lyricist": "Indeevar", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0076", "title": "कहीं दूर जब दिन ढल जाए (Kahin Door Jab Din Dhal Jaaye)", "native_title": "कहीं दूर जब दिन ढल जाए", "translit_title": "Kahin Door Jab Din Dhal Jaaye", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Nostalgic", "events": "Cultural-Show, Engagement, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "E Major", "raaga_or_scale": "Yaman / Bilawal shades", "taal": "Keherwa", "bpm": 80, "beats_per_cycle": 8, "duration_min": 3.9, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M P D N S' | Sunset serenity; effortless meend on 'Kahin door'", "main_singers": "Mukesh", "film_album": "Anand", "release_year": 1971, "composer": "Salil Chowdhury", "lyricist": "Yogesh", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "3-Next Shoot", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Short-Form Reel"}, {"song_id": "HIN-FLM-0077", "title": "तू प्यार का सागर है (Tu Pyaar Ka Sagar Hai)", "native_title": "तू प्यार का सागर है", "translit_title": "Tu Pyaar Ka Sagar Hai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Bhaktigeet", "vibe_energy": "1-Meditative-Quiet, Pin-Drop-Listening, Devotional", "events": "Devotional-Event, Cultural-Show", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "C Minor", "raaga_or_scale": "Darbari Kanada / Bhairavi shades", "taal": "Keherwa", "bpm": 76, "beats_per_cycle": 8, "duration_min": 4.4, "vocal_format": "Solo-Chorus", "vocal_load": "3-Demanding", "backing_track": "Tanpura-Only", "quick_cues_sargam": "Scale: S R g M P d n S' | Slow meditative andolan; breath control & pitch stillness", "main_singers": "Manna Dey", "film_album": "Seema", "release_year": 1955, "composer": "Shankar-Jaikishan", "lyricist": "Shailendra", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "1-Opener", "track_status": "0-Not Needed", "promo_status": "2-Wishlist", "starter_lane": "Riyaaz Benchmark"}, {"song_id": "HIN-FLM-0078", "title": "जाने कहाँ गए वो दिन (Jaane Kahan Gaye Wo Din)", "native_title": "जाने कहाँ गए वो दिन", "translit_title": "Jaane Kahan Gaye Wo Din", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Viraha", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "F Minor", "raaga_or_scale": "Shivaranjani", "taal": "Keherwa", "bpm": 80, "beats_per_cycle": 8, "duration_min": 3.8, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R g P D S' | Pure Shivaranjani pentatonic; clean komal Ga", "main_singers": "Mukesh", "film_album": "Mera Naam Joker", "release_year": 1970, "composer": "Shankar-Jaikishan", "lyricist": "Hasrat Jaipuri", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0079", "title": "झनक झनक तोरी बाजे पायलिया (Jhanak Jhanak Tori Baaje Payaliya)", "native_title": "झनक झनक तोरी बाजे पायलिया", "translit_title": "Jhanak Jhanak Tori Baaje Payaliya", "language": "Hindi", "song_origin": "Film", "genres": "Film, Classical", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Baithak", "events": "Cultural-Show", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "C# Minor", "raaga_or_scale": "Darbari Kanada", "taal": "Teentaal", "bpm": 92, "beats_per_cycle": 16, "duration_min": 6.2, "vocal_format": "Solo", "vocal_load": "4-Power-Benchmark", "backing_track": "Tanpura-Only", "quick_cues_sargam": "Scale: S R g M P d n S' | Flagship classical showcase: heavy andolan, gamak & rapid taans", "main_singers": "Manna Dey", "film_album": "Mere Huzoor", "release_year": 1968, "composer": "Shankar-Jaikishan", "lyricist": "Hasrat Jaipuri", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "3-Peak-Showcase", "track_status": "0-Not Needed", "promo_status": "2-Wishlist", "starter_lane": "Riyaaz Benchmark"}, {"song_id": "HIN-FLM-0080", "title": "ये जीवन है इस जीवन का (Yeh Jeevan Hai Is Jeevan Ka)", "native_title": "ये जीवन है इस जीवन का", "translit_title": "Yeh Jeevan Hai Is Jeevan Ka", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Singalong-Chorus, Nostalgic", "events": "Corporate-Night, Cultural-Show, Birthday", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Bilawal / Major", "taal": "Dadra", "bpm": 88, "beats_per_cycle": 6, "duration_min": 4.2, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M P D N S' | Philosophical calm; pairs seamlessly with Aanewala Pal in CMP-010", "main_singers": "Kishore Kumar", "film_album": "Piya Ka Ghar", "release_year": 1972, "composer": "Laxmikant-Pyarelal", "lyricist": "Anand Bakshi", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "1-Opener", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0081", "title": "जाना कहाँ है प्यार यहीं है (Jaana Kahan Hai Pyaar Yahein Hai)", "native_title": "जाना कहाँ है प्यार यहीं है", "translit_title": "Jaana Kahan Hai Pyaar Yahein Hai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Retro-Groove", "vibe_energy": "3-Mid-Groove-Sway, Group-Groove, Happy-Feel-Good", "events": "Birthday, Club", "repertoire_tier": "Tier-3-Special", "my_key": "C# Minor", "original_key": "", "raaga_or_scale": "Natural Minor / Disco-Retro", "taal": "Keherwa", "bpm": 114, "beats_per_cycle": 8, "duration_min": 4.3, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | Upbeat 70s groove", "main_singers": "Bappi Lahiri, Sulakshana Pandit", "film_album": "Chalte Chalte", "release_year": 1976, "composer": "Bappi Lahiri", "lyricist": "Amit Khanna", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "HIN-FLM-0082", "title": "एक लड़की को देखा तो ऐसा लगा (Ek Ladki Ko Dekha To Aisa Laga)", "native_title": "एक लड़की को देखा तो ऐसा लगा", "translit_title": "Ek Ladki Ko Dekha To Aisa Laga", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Shringara", "events": "Marriage-Reception, Engagement, Birthday, Club", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Yaman / Bilawal shades", "taal": "Keherwa", "bpm": 94, "beats_per_cycle": 8, "duration_min": 4.6, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M' P D N S' | Effortless romantic bloom; killer 30s reels in C# sweet spot", "main_singers": "Kumar Sanu", "film_album": "1942: A Love Story", "release_year": 1994, "composer": "R. D. Burman", "lyricist": "Javed Akhtar", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "3-Next Shoot", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Short-Form Reel"}, {"song_id": "HIN-FLM-0083", "title": "तुझे अपना बनाने की क़सम (Tujhe Apna Banane Ki Kasam)", "native_title": "तुझे अपना बनाने की क़सम", "translit_title": "Tujhe Apna Banane Ki Kasam", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Romantic", "events": "Marriage-Reception, Engagement", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "A Minor", "raaga_or_scale": "Asavari / 90s Romantic Minor", "taal": "Keherwa", "bpm": 96, "beats_per_cycle": 8, "duration_min": 5.7, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R g M P d n S' | 90s heart-melter; trim to solo male mukhda + antara 1 for Reels", "main_singers": "Kumar Sanu, Anuradha Paudwal", "film_album": "Sadak", "release_year": 1991, "composer": "Nadeem-Shravan", "lyricist": "Sameer", "music_label": "T-Series", "stage_status": "2-Wishlist", "reel_status": "3-Next Shoot", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0084", "title": "दिल है कि मानता नहीं (Dil Hai Ki Maanta Nahi)", "native_title": "दिल है कि मानता नहीं", "translit_title": "Dil Hai Ki Maanta Nahi", "language": "Hindi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Romantic", "events": "Marriage-Reception, Engagement, Birthday", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Bilawal / Pahadi shades", "taal": "Keherwa", "bpm": 102, "beats_per_cycle": 8, "duration_min": 6.2, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Sweet melodic lift; clean breath before chorus", "main_singers": "Kumar Sanu, Anuradha Paudwal", "film_album": "Dil Hai Ki Manta Nahin", "release_year": 1991, "composer": "Nadeem-Shravan", "lyricist": "Faaiz Anwar", "music_label": "T-Series", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "HIN-FLM-0085", "title": "दिल हूम हूम करे (Dil Hoom Hoom Karein)", "native_title": "दिल हूम हूम करे", "translit_title": "Dil Hoom Hoom Karein", "language": "Hindi", "song_origin": "Film", "genres": "Film, Folk-Classical", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Viraha", "events": "Cultural-Show", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Bhupali / Pahadi shades", "taal": "Dadra", "bpm": 76, "beats_per_cycle": 6, "duration_min": 4.9, "vocal_format": "Solo", "vocal_load": "4-Power-Benchmark", "backing_track": "Tanpura-Only", "quick_cues_sargam": "Scale: S R G P D S' | Earthy baritone to towering upper-register cry; passaggio drill", "main_singers": "Bhupen Hazarika", "film_album": "Rudaali", "release_year": 1993, "composer": "Bhupen Hazarika", "lyricist": "Gulzar", "music_label": "Time Audio", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "3-Peak-Showcase", "track_status": "0-Not Needed", "promo_status": "2-Wishlist", "starter_lane": "Riyaaz Benchmark"}, {"song_id": "HIN-FLM-0086", "title": "लंबी जुदाई (Lambi Judaai)", "native_title": "लंबी जुदाई", "translit_title": "Lambi Judaai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Folk-Sufi", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Viraha", "events": "Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "E Minor", "raaga_or_scale": "Pahadi / Mand / Folk-Minor", "taal": "Keherwa", "bpm": 84, "beats_per_cycle": 8, "duration_min": 6.4, "vocal_format": "Solo", "vocal_load": "4-Power-Benchmark", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R g M P D n S' | Narrow vowels (Aa->Aw->Uh) on high folk-Sufi phrases", "main_singers": "Reshma", "film_album": "Hero", "release_year": 1983, "composer": "Laxmikant-Pyarelal", "lyricist": "Anand Bakshi", "music_label": "Tips Music", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "3-Peak-Showcase", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Riyaaz Benchmark"}, {"song_id": "HIN-FLM-0087", "title": "मेरे नैना सावन भादो (Mere Naina Saawan Bhadon)", "native_title": "मेरे नैना सावन भादो", "translit_title": "Mere Naina Saawan Bhadon", "language": "Hindi", "song_origin": "Film", "genres": "Film, Semi-Classical", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Viraha", "events": "Cultural-Show, Engagement", "repertoire_tier": "Tier-1-Core", "my_key": "C# Minor", "original_key": "C Minor", "raaga_or_scale": "Shivaranjani", "taal": "Keherwa", "bpm": 82, "beats_per_cycle": 8, "duration_min": 5.4, "vocal_format": "Solo", "vocal_load": "4-Power-Benchmark", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R g P D S' | Classic Shivaranjani benchmark; fluid meends + upper-octave control", "main_singers": "Kishore Kumar", "film_album": "Mehbooba", "release_year": 1976, "composer": "R. D. Burman", "lyricist": "Anand Bakshi", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "3-Peak-Showcase", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Riyaaz Benchmark"}, {"song_id": "HIN-FLM-0088", "title": "एक प्यार का नग़मा है (Ek Pyaar Ka Naghma Hai)", "native_title": "एक प्यार का नग़मा है", "translit_title": "Ek Pyaar Ka Naghma Hai", "language": "Hindi", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Singalong-Chorus, Nostalgic", "events": "Marriage-Reception, Engagement, Cultural-Show, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "G Major", "raaga_or_scale": "Bilawal / Pahadi shades", "taal": "Keherwa", "bpm": 88, "beats_per_cycle": 8, "duration_min": 5.9, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M P D N S' | Heartfelt crowd sing-along; effortless solo unplugged", "main_singers": "Mukesh, Lata Mangeshkar", "film_album": "Shor", "release_year": 1972, "composer": "Laxmikant-Pyarelal", "lyricist": "Santosh Anand", "music_label": "Saregama", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "5-Encore-Closer", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "MAR-BHV-0003", "title": "मनाच्या धुंदीत लहरीत ये ना (Manachya Dhundit Laharit Ye Na)", "native_title": "मनाच्या धुंदीत लहरीत ये ना", "translit_title": "Manachya Dhundit Laharit Ye Na", "language": "Marathi", "song_origin": "Bhaavageet", "genres": "Bhaavageet, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Pin-Drop-Listening, Shringara", "events": "Cultural-Show, Engagement, Marriage-Reception", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Yaman / Pahadi shades", "taal": "Dadra", "bpm": 92, "beats_per_cycle": 6, "duration_min": 3.8, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G M' P D N S' | Playful poetic swing; crisp Marathi articulation", "main_singers": "Jaywant Kulkarni", "film_album": "Marathi Bhaavageet", "release_year": "", "composer": "", "lyricist": "", "music_label": "Saregama Marathi", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "0-Not Needed", "promo_status": "2-Wishlist", "starter_lane": ""}, {"song_id": "MAR-BHV-0004", "title": "शतदा प्रेम करावे (Shatada Prem Karave)", "native_title": "शतदा प्रेम करावे", "translit_title": "Shatada Prem Karave", "language": "Marathi", "song_origin": "Bhaavageet", "genres": "Bhaavageet, Nostalgic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Nostalgic", "events": "Cultural-Show, Engagement, Corporate-Night", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Yaman / Bilawal shades", "taal": "Dadra", "bpm": 84, "beats_per_cycle": 6, "duration_min": 4.5, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Tanpura-Only", "quick_cues_sargam": "Scale: S R G M' P D N S' | Arun Date elegance; unhurried phrasing over C# tanpura", "main_singers": "Arun Date", "film_album": "Bhaavageet", "release_year": 1964, "composer": "Shrinivas Khale", "lyricist": "Mangesh Padgaonkar", "music_label": "Saregama Marathi", "stage_status": "3-Practice Queue", "reel_status": "3-Next Shoot", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "0-Not Needed", "promo_status": "2-Wishlist", "starter_lane": "Short-Form Reel"}, {"song_id": "MAR-FLM-0013", "title": "जीवा शिवाची बैल जोड (Jeeva Shivachi Bail Jodi)", "native_title": "जीवा शिवाची बैल जोड", "translit_title": "Jeeva Shivachi Bail Jodi", "language": "Marathi", "song_origin": "Film", "genres": "Film, Folk", "vibe_energy": "4-Upbeat-Singalong, Clap-Along, Rustic-Country", "events": "Cultural-Show, Marriage-Reception", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "", "raaga_or_scale": "Folk / Bilawal shades", "taal": "Keherwa", "bpm": 110, "beats_per_cycle": 8, "duration_min": 4.2, "vocal_format": "Solo-Chorus", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Earthy rural energy; strong rhythmic bounce", "main_singers": "", "film_album": "", "release_year": "", "composer": "", "lyricist": "", "music_label": "Saregama Marathi", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "MAR-FLM-0014", "title": "हृदयी वसंत फुलताना (Hridayi Vasant Phulatana)", "native_title": "हृदयी वसंत फुलताना", "translit_title": "Hridayi Vasant Phulatana", "language": "Marathi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "4-Upbeat-Singalong, Singalong-Chorus, Happy-Feel-Good", "events": "Marriage-Reception, Engagement, Birthday, Cultural-Show", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "E Major", "raaga_or_scale": "Bilawal / Major Pop", "taal": "Keherwa", "bpm": 114, "beats_per_cycle": 8, "duration_min": 5.5, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "3-Demanding", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Instant Marathi celebration anthem; upbeat crowd energy", "main_singers": "Suresh Wadkar, Anuradha Paudwal, Sudesh Bhosale", "film_album": "Ashi Hi Banwa Banwi", "release_year": 1988, "composer": "Arun Paudwal", "lyricist": "Shantaram Nandgaonkar", "music_label": "Venus", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "4-Crowd-Collab", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Live Stage"}, {"song_id": "MAR-FLM-0015", "title": "प्रीतीचा झुळझुळ पाणी (Preeticha Zul Zul Paani)", "native_title": "प्रीतीचा झुळझुळ पाणी", "translit_title": "Preeticha Zul Zul Paani", "language": "Marathi", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Shringara", "events": "Marriage-Reception, Engagement, Cultural-Show", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "", "raaga_or_scale": "Pahadi / Bilawal shades", "taal": "Dadra", "bpm": 94, "beats_per_cycle": 6, "duration_min": 4.4, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G P D S' | Flowing Dadra groove", "main_singers": "", "film_album": "", "release_year": "", "composer": "", "lyricist": "", "music_label": "Saregama Marathi", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "KAN-FLM-0063", "title": "ಮಾಮರವೆಲ್ಲೋ ಕೋಗಿಲೆಯೆಲ್ಲೋ (Maamaravello Kogileyello)", "native_title": "ಮಾಮರವೆಲ್ಲೋ ಕೋಗಿಲೆಯೆಲ್ಲೋ", "translit_title": "Maamaravello Kogileyello", "language": "Kannada", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "3-Mid-Groove-Sway, Singalong-Chorus, Happy-Feel-Good", "events": "Cultural-Show, Marriage-Reception, Birthday", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Bilawal / Shankarabharanam", "taal": "Keherwa", "bpm": 104, "beats_per_cycle": 8, "duration_min": 4.3, "vocal_format": "Solo", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M P D N S' | Bright SPB buoyancy; crystal-clear Kannada diction", "main_singers": "S. P. Balasubrahmanyam", "film_album": "Devara Gudi", "release_year": 1975, "composer": "Rajan-Nagendra", "lyricist": "Chi. Udayashankar", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Live Stage"}, {"song_id": "KAN-FLM-0064", "title": "ಈ ಸಂಭಾಷಣೆ ನಮ್ಮ ಈ ಪ್ರೇಮ (Ee Sambhashane Namma Ee Prema)", "native_title": "ಈ ಸಂಭಾಷಣೆ ನಮ್ಮ ಈ ಪ್ರೇಮ", "translit_title": "Ee Sambhashane Namma Ee Prema", "language": "Kannada", "song_origin": "Film", "genres": "Film, Romantic", "vibe_energy": "3-Mid-Groove-Sway, Couple-Spotlight, Shringara", "events": "Engagement, Marriage-Reception, Cultural-Show", "repertoire_tier": "Tier-2-Rotation", "my_key": "C# Major", "original_key": "", "raaga_or_scale": "Kalyani / Bilawal shades", "taal": "Keherwa", "bpm": 92, "beats_per_cycle": 8, "duration_min": 4.6, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Karaoke", "quick_cues_sargam": "Scale: S R G M' P D N S' | Tender romantic conversation; solo mukhda hook", "main_singers": "S. P. Balasubrahmanyam, S. Janaki", "film_album": "Dharmasere", "release_year": 1979, "composer": "Upendra Kumar", "lyricist": "", "music_label": "Lahari Music", "stage_status": "2-Wishlist", "reel_status": "2-Wishlist", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "1-Backlog", "starter_lane": ""}, {"song_id": "KAN-FLM-0065", "title": "ಒಲವೇ ಜೀವನ ಸಾಕ್ಷಾತ್ಕಾರ (Olave Jeevana Saakshatkaara)", "native_title": "ಒಲವೇ ಜೀವನ ಸಾಕ್ಷಾತ್ಕಾರ", "translit_title": "Olave Jeevana Saakshatkaara", "language": "Kannada", "song_origin": "Film", "genres": "Film, Nostalgic", "vibe_energy": "2-Soulful-Listening, Pin-Drop-Listening, Romantic", "events": "Cultural-Show, Engagement, Marriage-Reception", "repertoire_tier": "Tier-1-Core", "my_key": "C# Major", "original_key": "D Major", "raaga_or_scale": "Mohanam / Kalyani shades", "taal": "Dadra", "bpm": 86, "beats_per_cycle": 6, "duration_min": 4.2, "vocal_format": "Duet-Solo-Adaptable", "vocal_load": "2-Moderate", "backing_track": "Acoustic-Live", "quick_cues_sargam": "Scale: S R G P D S' | Dr. Rajkumar / PBS classic dignity; velvet legato in C# Major", "main_singers": "P. B. Sreenivas, S. Janaki", "film_album": "Saakshatkaara", "release_year": 1971, "composer": "G. K. Venkatesh", "lyricist": "Chi. Udayashankar", "music_label": "Saregama", "stage_status": "3-Practice Queue", "reel_status": "3-Next Shoot", "last_practiced": "", "vault_status": "In-Vault", "media_link": "", "ref_link": "", "karaoke_link": "", "lyrics_pdf_link": "", "ref_reel_link": "", "insta_short_link": "", "yt_short_link": "", "fb_short_link": "", "set_slot": "2-Core", "track_status": "1-Pending", "promo_status": "2-Wishlist", "starter_lane": "Short-Form Reel"}];
+const SEED_COMPS = [{"compilation_id": "CMP-010", "title": "Kishore Philosophy Unplugged Arc", "compilation_type": "Concert-Set", "bhaava_rasa": "Smriti-Nostalgia", "root_key": "C# Major", "taal": "Keherwa / Dadra", "bpm_arc": "88 -> 88 -> 92", "song_sequence": "HIN-FLM-0080 -> HIN-FLM-0054 -> HIN-FLM-0048", "song_links": ["HIN-FLM-0080 - Yeh Jeevan Hai Is Jeevan Ka", "HIN-FLM-0054 - Kuch To Log Kahenge", "HIN-FLM-0048 - Aanewala Pal Jaanewala Hai"], "languages": "Hindi", "genres_bridged": "Film-Philosophy + Unplugged-Acoustic", "est_duration_min": 8.5, "transition_notes": "Hold C# Major strum on Beat 1 after Yeh Jeevan Hai (6/8 Dadra), pivot to 4/4 Keherwa for Kuch To Log Kahenge, finish bright on Aanewala Pal.", "status": "1-Concept", "reels_shot": 0, "notes": "Ideal 8-min acoustic opener for corporate evenings or cultural shows."}, {"compilation_id": "CMP-011", "title": "90s C# Minor Heartbreak-to-Romance Reel Suite", "compilation_type": "Multi-Song-Reel", "bhaava_rasa": "Shringara-Romance", "root_key": "C# Minor -> C# Major", "taal": "Keherwa", "bpm_arc": "90 -> 96 -> 94", "song_sequence": "HIN-FLM-0014 -> HIN-FLM-0083 -> HIN-FLM-0082", "song_links": ["HIN-FLM-0014 - Tu Pyaar Hai Kisi Aur Ka", "HIN-FLM-0083 - Tujhe Apna Banane Ki Kasam", "HIN-FLM-0082 - Ek Ladki Ko Dekha To Aisa Laga"], "languages": "Hindi", "genres_bridged": "90s-Romantic + Viraha-to-Shringara", "est_duration_min": 1.5, "transition_notes": "Keep C# drone continuous; pivot from C# Minor to parallel C# Major on Beat 1 for euphoric lift into Ek Ladki Ko Dekha.", "status": "1-Concept", "reels_shot": 0, "notes": "High-retention 90s mono reel on Rode NT1."}, {"compilation_id": "CMP-012", "title": "Kora Kaagaz Duality Mashup", "compilation_type": "Multi-Song-Reel", "bhaava_rasa": "Viraha-Longing", "root_key": "C# Major -> C# Minor", "taal": "Dadra / Keherwa", "bpm_arc": "96 -> 86", "song_sequence": "HIN-FLM-0062 -> HIN-FLM-0063", "song_links": ["HIN-FLM-0062 - Kora Kaagaz Tha Ye Man Mera", "HIN-FLM-0063 - Mera Jeevan Kora Kaagaz"], "languages": "Hindi", "genres_bridged": "Romantic-Duet + Tragic-Solo", "est_duration_min": 1.2, "transition_notes": "Sing tender C# Major mukhda of Aradhana's Kora Kaagaz, drop to lone C# Minor chord for dramatic twist into Mera Jeevan Kora Kaagaz.", "status": "1-Concept", "reels_shot": 0, "notes": "Storytelling contrast mashup on the same lyrical motif."}, {"compilation_id": "CMP-013", "title": "Deccan Nostalgia Bridge (Marathi + Kannada + Hindi)", "compilation_type": "Cross-Language-Reel", "bhaava_rasa": "Shringara-Romance", "root_key": "C# Major", "taal": "Dadra", "bpm_arc": "84 -> 86 -> 80", "song_sequence": "MAR-BHV-0004 -> KAN-FLM-0065 -> HIN-FLM-0076", "song_links": ["MAR-BHV-0004 - Shatada Prem Karave", "KAN-FLM-0065 - Olave Jeevana Saakshatkaara", "HIN-FLM-0076 - Kahin Door Jab Din Dhal Jaaye"], "languages": "Marathi, Kannada, Hindi", "genres_bridged": "Bhaavageet + Kannada-Golden-Era + Hindi-Classic", "est_duration_min": 1.5, "transition_notes": "Lock C# Major tanpura + gentle guitar arpeggio; link through Yaman/Mohanam Ga-Pa-Dha resonance.", "status": "1-Concept", "reels_shot": 0, "notes": "Signature Nambik cross-language showcase."}, {"compilation_id": "CMP-014", "title": "Kishore Retro Dance-Floor Finale", "compilation_type": "Concert-Set", "bhaava_rasa": "Utsaha-Joy", "root_key": "C# Minor", "taal": "Keherwa", "bpm_arc": "104 -> 112 -> 118", "song_sequence": "HIN-FLM-0057 -> HIN-FLM-0066 -> HIN-FLM-0052", "song_links": ["HIN-FLM-0057 - O Mere Dil Ke Chain", "HIN-FLM-0066 - Neele Neele Ambar Par", "HIN-FLM-0052 - Dekha Na Hai Re"], "languages": "Hindi", "genres_bridged": "Retro-Singalong + Funk-Groove", "est_duration_min": 9.5, "transition_notes": "All three sit in C# Minor Keherwa; ramp tempo progressively (+8 BPM, +6 BPM) with 4-bar percussion breaks for nonstop crowd clap-along.", "status": "1-Concept", "reels_shot": 0, "notes": "Zero-key-change finale block for weddings, birthdays, and club gigs."}];
+
+let SONGS = [];
+let COMPILATIONS = [];
+let currentView = "all";
+let setlist = [];
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(() => t.style.display = "none", 2400);
+}
+
+// Robust RFC-4180 CSV parser (handles quoted commas, newlines, UTF-8 BOM)
+function parseCSV(text) {
+  const clean = text.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [], val = "", inQuotes = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i], nxt = clean[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && nxt === '"') { val += '"'; i++; }
+      else if (ch === '"') { inQuotes = false; }
+      else { val += ch; }
+    } else {
+      if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(val.trim()); val = ""; }
+      else if (ch === '\r' && nxt === '\n') { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
+      else if (ch === '\n' || ch === '\r') { row.push(val.trim()); rows.push(row); row = []; val = ""; }
+      else { val += ch; }
+    }
+  }
+  if (val.length || row.length) { row.push(val.trim()); rows.push(row); }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map(h => h.trim().toLowerCase());
+  return rows.slice(1).filter(r => r.some(cell => cell !== "")).map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => { obj[h] = (r[idx] || "").trim(); });
+    return obj;
+  });
+}
+
+function hydrateDropdowns() {
+  const fillSelect = (id, label, values) => {
+    const sel = document.getElementById(id);
+    const prev = sel.value;
+    const counts = {};
+    values.filter(Boolean).forEach(v => counts[v] = (counts[v] || 0) + 1);
+    const sorted = Object.keys(counts).sort();
+    sel.innerHTML = `<option value="">${label}</option>` +
+      sorted.map(v => `<option value="${v.replace(/"/g, '&quot;')}">${v} (${counts[v]})</option>`).join("");
+    if (sorted.includes(prev)) sel.value = prev;
+  };
+  fillSelect("langFilter", "All Languages", SONGS.map(s => s.language));
+  fillSelect("slotFilter", "All Set Slots", SONGS.map(s => s.set_slot));
+  fillSelect("keyFilter", "All Keys", SONGS.map(s => s.my_key));
+  fillSelect("statusFilter", "All Stage Statuses", SONGS.map(s => s.stage_status));
+}
+
+function renderBarChart(elId, countMap, maxBars = 6) {
+  const entries = Object.entries(countMap).sort((a, b) => b[1] - a[1]).slice(0, maxBars);
+  const maxVal = Math.max(...entries.map(e => e[1]), 1);
+  document.getElementById(elId).innerHTML = entries.map(([k, v]) => `
+    <div class="bar-row">
+      <div class="bar-lbl" title="${k}">${k || "Unassigned"}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v / maxVal) * 100)}%"></div></div>
+      <div class="bar-val">${v}</div>
+    </div>
+  `).join("") || `<div class="meta-line">No data</div>`;
+}
+
+function renderAnalytics() {
+  const total = SONGS.length;
+  const langCounts = {}, slotCounts = {}, stageCounts = {};
+  let ready = 0, practice = 0, reels = 0, bench = 0, totalMin = 0;
+
+  SONGS.forEach(s => {
+    const l = s.language || "Other";
+    langCounts[l] = (langCounts[l] || 0) + 1;
+    const sl = s.set_slot || "Unassigned";
+    slotCounts[sl] = (slotCounts[sl] || 0) + 1;
+    const st = s.stage_status || "Unassigned";
+    stageCounts[st] = (stageCounts[st] || 0) + 1;
+
+    if (st.includes("Stage Ready") || st.includes("Performance-Ready")) ready++;
+    if (st.includes("Practice") || st.includes("In Progress")) practice++;
+    const rs = s.reel_status || "";
+    if (rs.includes("Next") || rs.includes("In Progress") || rs.includes("Shot")) reels++;
+    const vl = s.vocal_load || "";
+    if (vl.includes("Benchmark") || vl.includes("Demanding")) bench++;
+    totalMin += parseFloat(s.duration_min) || 0;
+  });
+
+  document.getElementById("kpiTotal").textContent = total;
+  const topLangs = Object.entries(langCounts).sort((a,b) => b[1]-a[1]).slice(0, 3).map(([k,v]) => `${v} ${k.slice(0,3)}`).join(" • ");
+  document.getElementById("kpiLangSub").textContent = topLangs || "-";
+  document.getElementById("kpiReady").textContent = ready;
+  document.getElementById("kpiPracticeSub").textContent = `${practice} in active practice`;
+  document.getElementById("kpiReels").textContent = reels;
+  document.getElementById("kpiBench").textContent = bench;
+  const hrs = (totalMin / 60).toFixed(1);
+  document.getElementById("kpiRuntime").textContent = `${hrs}h`;
+  document.getElementById("kpiMedleySub").textContent = `${COMPILATIONS.length} Medleys / Sets`;
+
+  renderBarChart("chartLang", langCounts);
+  renderBarChart("chartSlot", slotCounts);
+  renderBarChart("chartStage", stageCounts);
+}
+
+function render() {
+  const area = document.getElementById("contentArea");
+  const filterBar = document.getElementById("filterBar");
+
+  if (currentView === "medleys") {
+    filterBar.style.display = "none";
+    document.getElementById("resultCount").textContent = `${COMPILATIONS.length} Medleys`;
+    area.innerHTML = COMPILATIONS.map(c => `
+      <div class="medley-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="medley-title">${c.title}</div>
+          <span class="pill pill-key">${c.compilation_id} • ${c.est_duration_min || '?'} min</span>
+        </div>
+        <div class="pills" style="margin:6px 0 8px 0;">
+          <span class="pill pill-green">${c.compilation_type || 'Medley'}</span>
+          <span class="pill pill-key">${c.root_key || 'C#'}</span>
+          <span class="pill">${c.taal || ''} | BPM: ${c.bpm_arc || '-'}</span>
+          <span class="pill">${c.languages || ''}</span>
+        </div>
+        <div class="meta-line"><strong>Sequence:</strong> ${c.song_sequence || ''}</div>
+        <div class="meta-line" style="margin-top:4px;"><strong>Genres:</strong> ${c.genres_bridged || ''}</div>
+        ${c.transition_notes ? `<div class="cue-box" style="margin-top:8px;"><strong>Transition:</strong> ${c.transition_notes}</div>` : ''}
+        ${c.notes ? `<div class="meta-line" style="margin-top:6px;"><em>${c.notes}</em></div>` : ''}
+      </div>
+    `).join("") || `<div class="song-card"><div class="meta-line">No compilations loaded yet.</div></div>`;
+    return;
+  }
+
+  filterBar.style.display = "grid";
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const lang = document.getElementById("langFilter").value;
+  const slot = document.getElementById("slotFilter").value;
+  const key = document.getElementById("keyFilter").value;
+  const st = document.getElementById("statusFilter").value;
+
+  const filtered = SONGS.filter(s => {
+    const stageSt = s.stage_status || "";
+    const reelSt = s.reel_status || "";
+    const vLoad = s.vocal_load || "";
+    const vFmt = s.vocal_format || "";
+
+    if (currentView === "ready" && !(stageSt.includes("Stage Ready") || stageSt.includes("Performance-Ready"))) return false;
+    if (currentView === "practice" && !(stageSt.includes("Practice") || stageSt.includes("In Progress"))) return false;
+    if (currentView === "reels" && !(reelSt.includes("Next") || reelSt.includes("In Progress") || reelSt.includes("Shot"))) return false;
+    if (currentView === "riyaaz" && !(vLoad.includes("Benchmark") || vLoad.includes("Demanding"))) return false;
+    if (currentView === "duets" && !vFmt.toLowerCase().includes("duet")) return false;
+
+    if (lang && s.language !== lang) return false;
+    if (slot && s.set_slot !== slot) return false;
+    if (key && s.my_key !== key) return false;
+    if (st && s.stage_status !== st) return false;
+
+    if (q) {
+      const hay = `${s.song_id} ${s.title} ${s.main_singers} ${s.composer} ${s.film_album} ${s.raaga_or_scale} ${s.quick_cues_sargam} ${s.vibe_energy} ${s.events}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("resultCount").textContent = `${filtered.length} / ${SONGS.length} Songs`;
+  if (!filtered.length) {
+    area.innerHTML = `<div class="song-card"><div class="meta-line">No songs match your current filters.</div></div>`;
+    return;
+  }
+
+  area.innerHTML = `<div class="cards-grid">` + filtered.map(s => {
+    const inSet = setlist.includes(s.song_id);
+    const stageClass = (s.stage_status || "").includes("Ready") ? "pill-green" : ((s.stage_status || "").includes("Practice") ? "pill-purple" : "");
+    const loadClass = (s.vocal_load || "").includes("Benchmark") ? "pill-rose" : "";
+    const duetClass = (s.vocal_format || "").toLowerCase().includes("duet") ? "pill-amber" : "";
+    return `
+      <article class="song-card">
+        <div class="card-top">
+          <div>
+            <div class="song-id">${s.song_id} • ${s.language || ''} • ${s.set_slot || ''}</div>
+            <div class="song-title">${s.title}</div>
+          </div>
+          <span class="pill pill-key">${s.my_key || 'C#'}</span>
+        </div>
+        <div class="pills">
+          ${s.stage_status ? `<span class="pill ${stageClass}">${s.stage_status}</span>` : ''}
+          ${s.taal ? `<span class="pill">${s.taal}${s.bpm ? ' • ' + s.bpm + ' BPM' : ''}</span>` : ''}
+          ${s.duration_min ? `<span class="pill">${s.duration_min}m</span>` : ''}
+          ${s.vocal_format ? `<span class="pill ${duetClass}">${s.vocal_format}</span>` : ''}
+          ${s.vocal_load ? `<span class="pill ${loadClass}">${s.vocal_load}</span>` : ''}
+        </div>
+        <div class="meta-line">
+          ${s.raaga_or_scale ? `<strong>Raaga/Scale:</strong> ${s.raaga_or_scale}<br>` : ''}
+          <strong>Credits:</strong> ${s.main_singers || '—'}${s.film_album ? ' • ' + s.film_album : ''}${s.release_year ? ' (' + s.release_year + ')' : ''}
+        </div>
+        ${s.quick_cues_sargam ? `<div class="cue-box">${s.quick_cues_sargam}</div>` : ''}
+        <div class="card-actions">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${s.ref_link ? `<a class="link-chip" href="${s.ref_link}" target="_blank" rel="noopener">▶ Ref</a>` : ''}
+            ${s.media_link ? `<a class="link-chip" href="${s.media_link}" target="_blank" rel="noopener">📁 Drive</a>` : ''}
+            ${s.lyrics_pdf_link ? `<a class="link-chip" href="${s.lyrics_pdf_link}" target="_blank" rel="noopener">📄 Lyrics</a>` : ''}
+          </div>
+          <button class="btn btn-add ${inSet ? 'added' : ''}" onclick="toggleSet('${s.song_id}')">${inSet ? '✓ In Set' : '+ Add to Set'}</button>
+        </div>
+      </article>
+    `;
+  }).join("") + `</div>`;
+}
+
+function toggleSet(id) {
+  const idx = setlist.indexOf(id);
+  if (idx >= 0) setlist.splice(idx, 1);
+  else setlist.push(id);
+  renderSetlist();
+  render();
+}
+
+function renderSetlist() {
+  const container = document.getElementById("setlistItems");
+  const stats = document.getElementById("setlistStats");
+  const items = setlist.map(id => SONGS.find(s => s.song_id === id)).filter(Boolean);
+  const totalMin = items.reduce((a, b) => a + (parseFloat(b.duration_min) || 0), 0).toFixed(1);
+  stats.textContent = `${items.length} songs selected • ${totalMin} min est.`;
+  if (!items.length) {
+    container.innerHTML = `<div style="font-size:12px;color:#64748B;">Tap "+ Add to Set" on any card to assemble a gig setlist or riyaaz playlist.</div>`;
+    return;
+  }
+  container.innerHTML = items.map((s, i) => `
+    <div class="set-item">
+      <div>
+        <div style="font-weight:700;">${i + 1}. ${s.title}</div>
+        <div class="set-item-meta">${s.song_id} • ${s.my_key || 'C#'} • ${s.taal || ''} ${s.bpm ? '(' + s.bpm + ')' : ''}</div>
+      </div>
+      <button class="btn" onclick="toggleSet('${s.song_id}')">✕</button>
+    </div>
+  `).join("");
+}
+
+function setLiveBadge(mode, count) {
+  const b = document.getElementById("syncStatusBadge");
+  const banner = document.getElementById("syncBanner");
+  const syncBtn = document.getElementById("syncNowBtn");
+  if (mode === "live") {
+    b.className = "badge badge-live";
+    b.textContent = `● Live Sheet Synced (${count} Songs)`;
+    banner.style.display = "none";
+    syncBtn.style.display = "inline-block";
+  } else if (mode === "csv") {
+    b.className = "badge badge-live";
+    b.textContent = `● CSV Loaded (${count} Songs)`;
+    banner.style.display = "none";
+    syncBtn.style.display = "none";
+  } else {
+    b.className = "badge badge-preview";
+    b.textContent = `Batch Snapshot (${count}) • Connect Sheet for All 196+`;
+    banner.style.display = "flex";
+    syncBtn.style.display = "none";
+  }
+}
+
+async function syncFromUrls(songsUrl, compsUrl) {
+  if (!songsUrl) return false;
+  try {
+    const res = await fetch(songsUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not fetch Song_Intake CSV");
+    const txt = await res.text();
+    const parsed = parseCSV(txt).filter(r => r.song_id && r.title);
+    if (!parsed.length) throw new Error("CSV parsed 0 valid songs");
+    SONGS = parsed;
+    localStorage.setItem("nambik_cached_songs", JSON.stringify(SONGS));
+
+    if (compsUrl) {
+      try {
+        const cr = await fetch(compsUrl, { cache: "no-store" });
+        if (cr.ok) {
+          const cp = parseCSV(await cr.text()).filter(r => r.compilation_id && r.title);
+          if (cp.length) {
+            COMPILATIONS = cp;
+            localStorage.setItem("nambik_cached_comps", JSON.stringify(COMPILATIONS));
+          }
+        }
+      } catch (_) {}
+    }
+    setLiveBadge("live", SONGS.length);
+    hydrateDropdowns();
+    renderAnalytics();
+    render();
+    showToast(`Synced ${SONGS.length} songs live!`);
+    return true;
+  } catch (err) {
+    alert("Live sync failed: " + err.message + "\n\nMake sure the sheet is published via File -> Share -> Publish to web -> CSV.");
+    return false;
+  }
+}
+
+function openModal() {
+  document.getElementById("songsCsvUrlInput").value = localStorage.getItem("nambik_songs_csv_url") || DEFAULT_SONGS_CSV_URL;
+  document.getElementById("compsCsvUrlInput").value = localStorage.getItem("nambik_comps_csv_url") || DEFAULT_COMPS_CSV_URL;
+  document.getElementById("connectModal").classList.add("open");
+}
+function closeModal() { document.getElementById("connectModal").classList.remove("open"); }
+
+async function saveAndSync() {
+  const sUrl = document.getElementById("songsCsvUrlInput").value.trim();
+  const cUrl = document.getElementById("compsCsvUrlInput").value.trim();
+  if (!sUrl) { alert("Please paste your published Song_Intake CSV URL."); return; }
+  localStorage.setItem("nambik_songs_csv_url", sUrl);
+  localStorage.setItem("nambik_comps_csv_url", cUrl);
+  const ok = await syncFromUrls(sUrl, cUrl);
+  if (ok) closeModal();
+}
+
+function resetToSeed() {
+  localStorage.removeItem("nambik_songs_csv_url");
+  localStorage.removeItem("nambik_comps_csv_url");
+  localStorage.removeItem("nambik_cached_songs");
+  localStorage.removeItem("nambik_cached_comps");
+  SONGS = [...SEED_SONGS];
+  COMPILATIONS = [...SEED_COMPS];
+  setLiveBadge("preview", SONGS.length);
+  hydrateDropdowns();
+  renderAnalytics();
+  render();
+  closeModal();
+  showToast("Reset to 49-song batch snapshot");
+}
+
+document.getElementById("openConnectBtn").addEventListener("click", openModal);
+document.getElementById("syncNowBtn").addEventListener("click", () => {
+  const sUrl = localStorage.getItem("nambik_songs_csv_url") || DEFAULT_SONGS_CSV_URL;
+  const cUrl = localStorage.getItem("nambik_comps_csv_url") || DEFAULT_COMPS_CSV_URL;
+  syncFromUrls(sUrl, cUrl);
+});
+
+document.getElementById("quickCsvUpload").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const parsed = parseCSV(reader.result).filter(r => r.song_id && r.title);
+    if (!parsed.length) { alert("Could not find song_id and title columns in this CSV."); return; }
+    SONGS = parsed;
+    localStorage.setItem("nambik_cached_songs", JSON.stringify(SONGS));
+    setLiveBadge("csv", SONGS.length);
+    hydrateDropdowns();
+    renderAnalytics();
+    render();
+    showToast(`Loaded ${SONGS.length} songs from CSV!`);
+  };
+  reader.readAsText(file);
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentView = btn.dataset.view;
+    render();
+  });
+});
+
+["searchInput", "langFilter", "slotFilter", "keyFilter", "statusFilter"].forEach(id => {
+  document.getElementById(id).addEventListener("input", render);
+  document.getElementById(id).addEventListener("change", render);
+});
+
+document.getElementById("copySetBtn").addEventListener("click", () => {
+  const items = setlist.map(id => SONGS.find(s => s.song_id === id)).filter(Boolean);
+  if (!items.length) return;
+  const totalMin = items.reduce((a, b) => a + (parseFloat(b.duration_min) || 0), 0).toFixed(1);
+  const txt = `NAMBIK LIVE SETLIST (${items.length} Songs • ~${totalMin} min | Sa = C#)\n` +
+    items.map((s, i) => `${i+1}. [${s.song_id}] ${s.title} — ${s.my_key || 'C#'} | ${s.taal || ''} ${s.bpm || ''} BPM`).join("\n");
+  navigator.clipboard.writeText(txt).then(() => showToast("Setlist copied to clipboard!"));
+});
+
+document.getElementById("clearSetBtn").addEventListener("click", () => {
+  setlist = [];
+  renderSetlist();
+  render();
+});
+
+// Boot sequence
+(async function init() {
+  const cachedSongs = localStorage.getItem("nambik_cached_songs");
+  const cachedComps = localStorage.getItem("nambik_cached_comps");
+  SONGS = cachedSongs ? JSON.parse(cachedSongs) : [...SEED_SONGS];
+  COMPILATIONS = cachedComps ? JSON.parse(cachedComps) : [...SEED_COMPS];
+
+  const savedSongsUrl = localStorage.getItem("nambik_songs_csv_url") || DEFAULT_SONGS_CSV_URL;
+  const savedCompsUrl = localStorage.getItem("nambik_comps_csv_url") || DEFAULT_COMPS_CSV_URL;
+
+  setLiveBadge(savedSongsUrl ? "live" : (cachedSongs ? "csv" : "preview"), SONGS.length);
+  hydrateDropdowns();
+  renderAnalytics();
+  render();
+
+  if (savedSongsUrl) {
+    syncFromUrls(savedSongsUrl, savedCompsUrl);
+  }
+})();
+</script>
+</body>
+</html>
