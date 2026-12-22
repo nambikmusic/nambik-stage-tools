@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik LyricLab">
-<title>Nambik LyricLab v6.6.2 — A4 Print &amp; Sight-Reading Lab</title>
+<title>Nambik LyricLab v6.6.3 — A4 Print &amp; Sight-Reading Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -25,6 +25,7 @@
   --green: #34D399;
   --rose: #FDA4AF;
   --warn: #F59E0B;
+  --sel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   /* Native Latin UI font first, Indic fallbacks second (clean baselines across Marathi, Hindi & Kannada) */
   --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --indic-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Tamil", "Tamil Sangam MN", "Noto Sans Telugu", "Telugu Sangam MN", "Noto Sans Malayalam", "Malayalam Sangam MN", "Noto Sans Bengali", "Bengali Sangam MN", "Noto Sans Gujarati", "Gujarati Sangam MN", "Noto Sans Gurmukhi", "Gurmukhi MN", "Noto Sans Oriya", "Oriya Sangam MN", sans-serif;
@@ -55,11 +56,9 @@ a { color: inherit; text-decoration: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 17, 32, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #0B1120;
   border-bottom: 1px solid var(--border);
-  padding: 8px 12px;
+  padding: max(8px, env(safe-area-inset-top, 0px)) 12px 8px;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -76,22 +75,24 @@ a { color: inherit; text-decoration: none; }
   min-width: 0;
 }
 @media (max-width: 720px) {
-  .topbar { position: static; padding: 8px 10px; gap: 6px; }
+  .topbar { position: static; padding: 8px 10px; gap: 7px; }
   .topbar-row { flex-wrap: nowrap; gap: 6px; }
   .brand-title { gap: 6px; min-width: 0; overflow: hidden; flex: 1; }
   .brand-title h1 { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
-  .brand-badge { font-size: 9.8px; padding: 1.5px 6px; }
+  .brand-badge { font-size: 9.8px; padding: 0 7px; height: 20px; display: inline-flex; align-items: center; }
   .top-actions { flex-wrap: nowrap; flex-shrink: 0; gap: 5px; }
-  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { font-size: 11px; padding: 5px 8px; }
-  .mode-tab { font-size: 11.2px; padding: 5px 8.5px; }
-  .script-btn { font-size: 11.2px; padding: 4px 7.5px; }
+  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { height: 32px; font-size: 11px; padding: 0 9px; }
+  .mode-tabs { height: 34px; padding: 2px; align-items: center; }
+  .mode-tab { height: 28px; font-size: 11.2px; padding: 0 9px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+  .script-switch { height: 34px; padding: 2px; align-items: center; }
+  .script-btn { height: 28px; font-size: 11.2px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
 }
 @media (max-width: 540px) {
   .brand-badge { display: none; }
 }
 @media (max-width: 380px) {
-  .mode-tab { font-size: 10.5px; padding: 5px 6.5px; }
-  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { font-size: 10.4px; padding: 4.5px 6.5px; }
+  .mode-tab { font-size: 10.4px; padding: 0 7px; }
+  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { font-size: 10.4px; padding: 0 7px; }
 }
 @media (min-width: 1080px) {
   .topbar {
@@ -144,6 +145,11 @@ a { color: inherit; text-decoration: none; }
   gap: 3px;
   max-width: 100%;
 }
+.ico {
+  width: 14px; height: 14px; flex-shrink: 0; display: block;
+  stroke: currentColor; fill: none; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
 .mode-tab {
   appearance: none;
   border: none;
@@ -152,10 +158,15 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--ui-font);
   font-size: 12px;
   font-weight: 700;
-  padding: 6px 10px;
+  height: 28px;
+  line-height: 1;
+  padding: 0 10px;
   border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background 0.14s, color 0.14s;
 }
 .mode-tab.active { background: var(--accent-strong); color: #FFFFFF; }
@@ -208,9 +219,11 @@ a { color: inherit; text-decoration: none; }
   background: rgba(251,113,133,0.15); border-color: rgba(253,164,175,0.42); color: var(--rose); -webkit-text-fill-color: var(--rose);
 }
 .btn-sm, a.btn-sm:link, a.btn-sm:visited {
+  height: 32px;
+  line-height: 1;
   font-size: 11.2px;
-  padding: 5px 8.5px;
-  border-radius: 6px;
+  padding: 0 9.5px;
+  border-radius: 7px;
 }
 .btn-active, a.btn-active:link, a.btn-active:visited {
   background: #0284C7; border-color: #38BDF8; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF;
@@ -240,10 +253,15 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--indic-font);
   font-size: 11.5px;
   font-weight: 700;
-  padding: 4px 9px;
+  height: 28px;
+  line-height: 1;
+  padding: 0 9px;
   border-radius: 5px;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .script-btn.active { background: #0284C7; color: #FFFFFF; }
 .script-btn:not(.active):hover { color: var(--text); background: rgba(255,255,255,0.06); }
@@ -317,9 +335,26 @@ textarea { resize: vertical; min-height: 165px; line-height: 1.6; }
 
 .search-box { position: relative; display: flex; align-items: center; }
 .search-box .input { padding-right: 30px; }
+.search-box .input { height: 38px; padding: 0 36px 0 11px; }
+.sidebar select, #langFilterSelect, #songSelect, .filter-grid-2 select {
+  height: 38px; padding: 0 30px 0 10px; line-height: 1.2;
+  -webkit-appearance: none; appearance: none;
+  background-image: var(--sel-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 13px 13px;
+}
+.sidebar input[type="text"], .sidebar input[type="url"], .sidebar input[type="password"] {
+  height: 38px; padding: 0 10px;
+}
+#colModeRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+#colModeRow .btn { width: 100%; height: 32px; padding: 0 4px; }
+.quick-song-row .btn, .quick-song-row a.btn:link, .quick-song-row a.btn:visited { height: 34px; width: 100%; padding: 0 4px; }
 .search-clr {
-  position: absolute; right: 6px; border: none; background: transparent;
-  color: var(--muted); font-size: 15px; cursor: pointer; padding: 4px 6px; line-height: 1;
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border: none; background: transparent;
+  color: var(--muted); font-size: 16px; cursor: pointer; padding: 0; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;
 }
 
 .lang-pills {
@@ -353,9 +388,9 @@ textarea { resize: vertical; min-height: 165px; line-height: 1.6; }
   gap: 6px;
   margin-bottom: 6px;
 }
-.filter-grid-2 select { font-size: 12px; padding: 6px 8px; }
+.filter-grid-2 select { font-size: 12px; }
 @media (max-width: 720px) {
-  .filter-grid-2 select { font-size: 16px; padding: 6px 7px; }
+  .filter-grid-2 select { font-size: 16px; }
 }
 
 .quick-song-row {
@@ -418,8 +453,8 @@ textarea { resize: vertical; min-height: 165px; line-height: 1.6; }
 .sw-key.sym { background: #27272A; color: #FDE68A; border-color: #52525B; font-size: 11px; }
 .western-box { background: #0B1120; border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-top: 7px; }
 .western-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
-.western-row select { width: auto; min-width: 118px; font-size: 11.5px; padding: 5px 7px; }
-.western-row input { flex: 1; font-family: var(--mono-font); font-size: 11.5px; padding: 5px 8px; }
+.western-row select { width: auto; min-width: 118px; height: 36px; font-size: 11.5px; padding: 0 26px 0 8px; }
+.western-row input { flex: 1; height: 36px; font-family: var(--mono-font); font-size: 11.5px; padding: 0 9px; }
 
 /* ===== METADATA OVERRIDES DRAWER ===== */
 details.meta-drawer summary {
@@ -627,7 +662,8 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
 .zha-cue { border-bottom: 2px dotted #F59E0B; color: #FDE68A; padding-bottom: 1px; }
 
 .dict-add-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: 6px; margin-bottom: 8px; }
-.dict-add-row .input { font-size: 12px; padding: 6px 8px; }
+.dict-add-row .input { height: 36px; font-size: 12px; padding: 0 8px; }
+.dict-add-row .btn { height: 36px; padding: 0 11px; }
 @media (max-width: 720px) { .dict-add-row .input { font-size: 16px; } }
 .dict-list { display: flex; flex-wrap: wrap; gap: 5px; max-height: 120px; overflow-y: auto; }
 .dict-chip {
@@ -649,13 +685,24 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
 }
 .modal {
   background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-  width: 100%; max-width: 480px; max-height: calc(100dvh - 28px);
-  display: flex; flex-direction: column; overflow: hidden; padding: 15px 15px 0;
+  width: 100%; max-width: 480px;
+  max-height: 84vh;
+  max-height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 28px);
+  display: flex; flex-direction: column; overflow: hidden; padding: 15px 15px 14px;
   box-shadow: 0 24px 70px rgba(0,0,0,0.65);
 }
-.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-shrink: 0; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-shrink: 0; }
 .modal-head h2 { margin: 0; font-size: 15.5px; color: var(--gold); }
-.modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
+.modal-close {
+  width: 34px; height: 34px; padding: 0; border-radius: 9px; flex-shrink: 0;
+  border: 1px solid var(--border); background: #0B1120; color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.modal-close:hover { background: var(--panel-soft); border-color: #475569; }
+.modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 18px; }
+#cfgModal input { height: 40px; padding: 0 11px; }
+#toggleCfgPinBtn { height: 40px; padding: 0 12px; flex-shrink: 0; }
+#cfgModal .modal-footer-btns .btn { height: 38px; padding: 0 14px; }
 
 /* Toast */
 .toast {
@@ -695,11 +742,11 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
   <div class="topbar-row">
     <div class="brand-title">
       <span class="brand-dot"></span>
-      <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.6.2</span></h1>
+      <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.6.3</span></h1>
       <span class="brand-badge" id="catalogCountBadge">Stateless</span>
     </div>
     <div class="top-actions">
-      <a class="btn btn-sm" id="dashBackLink" href="index.html">← Repertoire</a>
+      <a class="btn btn-sm" id="dashBackLink" href="index.html"><svg class="ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Repertoire</a>
       <button type="button" class="btn btn-sm" id="cfgBtn" title="Bridge, Dashboard &amp; Obsidian Settings">Settings</button>
     </div>
   </div>
@@ -727,7 +774,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
         <span id="liveIndicator" style="font-size:10px;color:#94A3B8;text-transform:none;letter-spacing:0;">Loading…</span>
       </div>
       <div class="search-box">
-        <input type="search" class="input" id="songSearch" placeholder="Search ID, title, singer (SPB, PBS, ARR), raaga..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+        <input type="search" class="input" id="songSearch" placeholder="Search ID, title, singer, raaga..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
         <button type="button" class="search-clr hidden" id="searchClearBtn" aria-label="Clear search">×</button>
       </div>
       <div class="lang-pills" id="langPills">
@@ -1225,7 +1272,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
   <div class="modal">
     <div class="modal-head">
       <h2>Bridge, Vault &amp; Dashboard Settings</h2>
-      <button type="button" class="btn btn-sm" onclick="closeCfgModal()" aria-label="Close">×</button>
+      <button type="button" class="modal-close" onclick="closeCfgModal()" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="modal-body">
       <p class="hint" style="margin-top:0;margin-bottom:10px;">Shares config (<code>nambik_v3_cfg</code>) and metadata cache (<code>nambik_v3_idb</code>) with your Dashboard. Note: Safari and Chrome on iPhone store separate browser caches, so enter your passcode once per browser.</p>
@@ -1259,7 +1306,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
           </div>
         </div>
       </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <div class="modal-footer-btns" style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
         <button type="button" class="btn" onclick="closeCfgModal()">Close</button>
         <button type="button" class="btn btn-gold" id="saveCfgBtn">Save &amp; Load Songs</button>
       </div>
@@ -1292,6 +1339,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
   const DEFAULT_VAULT = "Nambik_Vocal_Vault";
   const DEFAULT_DASH_URL = "index.html";
   const DASH_FALLBACK_CANDIDATES = ["index.html", "./"];
+  const LEGACY_DASH_RE = /(?:^|\/)Nambik_Dashboard_v3_[0-9_]+\.html(?:[?#].*)?$/i;
   const MAX_DROPDOWN_OPTIONS = 200;
 
   const ALL_LANGUAGES = [
@@ -1356,7 +1404,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
       changed = true;
     }
     let dashboardUrl = (c.dashboardUrl || DEFAULT_DASH_URL).trim();
-    if (/^Nambik_Dashboard_v3_[0-9_]+\.html$/i.test(dashboardUrl)) {
+    if (LEGACY_DASH_RE.test(dashboardUrl)) {
       dashboardUrl = DEFAULT_DASH_URL;
       c.dashboardUrl = dashboardUrl;
       changed = true;
@@ -2399,7 +2447,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
       const data = await resp.json();
       if (reqId !== cloudLyricsReqSeq || !currentSong || currentSong.song_id !== songId) return;
       const ta = document.getElementById("lyricsInput");
-      if (ta.value.trim()) return; // User started typing while fetch was in flight
+      if (ta.value.trim()) return;
       if (data && data.ok && data.found && data.lyrics_text) {
         ta.value = data.lyrics_text;
         currentDraft.lyrics = data.lyrics_text;
@@ -3010,7 +3058,8 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
     prev.url = document.getElementById("cApiUrl").value.trim() || DEFAULT_API_URL;
     prev.pin = document.getElementById("cPin").value.trim();
     prev.vaultName = document.getElementById("cVault").value.trim() || DEFAULT_VAULT;
-    prev.dashboardUrl = document.getElementById("cDashUrl").value.trim() || DEFAULT_DASH_URL;
+    const rawDash = document.getElementById("cDashUrl").value.trim() || DEFAULT_DASH_URL;
+    prev.dashboardUrl = LEGACY_DASH_RE.test(rawDash) ? DEFAULT_DASH_URL : rawDash;
     localStorage.setItem(STORAGE_CFG, JSON.stringify(prev));
     updateSongQuickLinks(getEffectiveSong(currentSong));
     window.closeCfgModal();

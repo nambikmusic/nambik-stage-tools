@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik Repertoire">
-<title>Nambik Repertoire v3.4.2 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.4.3 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -34,6 +34,7 @@
   --rose: #fda4af;
   --rose-dim: rgba(251,113,133,0.16);
   --radius: 13px;
+  --sel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Tamil", "Tamil Sangam MN", "Noto Sans Telugu", "Telugu Sangam MN", sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -51,40 +52,75 @@ a { color: inherit; text-decoration: none; }
 .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 12px; min-width: 0; }
 @media (max-width: 420px) { .wrap { padding: 10px; } }
 
+/* Uniform SVG Icon Utility */
+.ico {
+  width: 15px; height: 15px; flex-shrink: 0; display: block;
+  stroke: currentColor; fill: none; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.ico-sm { width: 13.5px; height: 13.5px; }
+.ico-lg { width: 16px; height: 16px; }
+@keyframes nambikSpin { to { transform: rotate(360deg); } }
+.is-spinning .ico { animation: nambikSpin 0.8s linear infinite; }
+
+/* Unified Button System (fixed line-height:1 guarantees Safari/Chrome parity) */
 .btn, a.btn:link, a.btn:visited {
   border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
   -webkit-text-fill-color: var(--text);
-  padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 700;
-  font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center;
-  justify-content: center; gap: 5px; transition: background 0.14s, border-color 0.14s; white-space: nowrap;
+  height: 38px; padding: 0 13px; border-radius: 9px; font-size: 12.2px; font-weight: 700;
+  line-height: 1; font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center;
+  justify-content: center; gap: 6px; transition: background 0.14s, border-color 0.14s; white-space: nowrap;
+  vertical-align: middle;
 }
 .btn:hover, a.btn:hover { background: var(--bg-hover); border-color: #3d5178; }
 .btn:active { transform: scale(0.97); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-gold, a.btn-gold:link, a.btn-gold:visited { background: var(--gold); color: #0b0e14; -webkit-text-fill-color: #0b0e14; border-color: var(--gold); }
 .btn-gold:hover, a.btn-gold:hover { background: #fbbf24; }
 .btn-green, a.btn-green:link, a.btn-green:visited { background: var(--green-dim); color: var(--green); -webkit-text-fill-color: var(--green); border-color: rgba(52,211,153,0.42); }
 .btn-blue, a.btn-blue:link, a.btn-blue:visited { background: var(--blue-dim); color: var(--blue); -webkit-text-fill-color: var(--blue); border-color: rgba(125,211,252,0.45); }
 .btn-purple, a.btn-purple:link, a.btn-purple:visited { background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.42); }
 .btn-rose, a.btn-rose:link, a.btn-rose:visited { background: var(--rose-dim); color: var(--rose); -webkit-text-fill-color: var(--rose); border-color: rgba(253,164,175,0.42); }
-.btn-sm, a.btn-sm:link, a.btn-sm:visited { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+.btn-sm, a.btn-sm:link, a.btn-sm:visited { height: 32px; padding: 0 10px; font-size: 11.6px; border-radius: 8px; gap: 5px; }
+.btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 9px; flex-shrink: 0; }
 .btn-drone.playing { background: var(--green); color: #052e16; -webkit-text-fill-color: #052e16; border-color: var(--green); box-shadow: 0 0 14px rgba(52,211,153,0.4); }
 
+/* Unified Inputs & Selects (identical rendering across Safari iOS & Chrome iOS) */
 input, select, textarea {
   width: 100%; max-width: 100%; min-width: 0;
   background: var(--bg); color: var(--text); border: 1px solid var(--border);
-  border-radius: 9px; padding: 9px 11px; font-size: 13.5px; font-family: var(--font); outline: none;
+  border-radius: 9px; font-size: 13.5px; font-family: var(--font); outline: none;
+  box-shadow: none;
 }
-.sel-compact { width: auto; padding: 5px 8px; font-size: 12px; }
+input:not([type="checkbox"]):not([type="file"]), select {
+  height: 40px; padding: 0 12px; line-height: 1.2;
+  -webkit-appearance: none; appearance: none;
+}
+input[type="date"] {
+  display: inline-flex; align-items: center; padding: 0 10px;
+}
+input[type="file"] {
+  height: 38px; padding: 5px 8px; font-size: 12px; display: inline-flex; align-items: center;
+}
+select {
+  background-image: var(--sel-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 13px 13px;
+  padding-right: 30px;
+  cursor: pointer;
+}
+.sel-compact { width: auto; height: 34px !important; padding: 0 28px 0 10px !important; font-size: 12px; }
 @media (max-width: 720px) {
-  input, select, textarea, .sel-compact { font-size: 16px; }
-  .sel-compact { padding: 4px 7px; }
-  .filters select { padding: 7px 9px; }
+  input:not([type="checkbox"]):not([type="file"]), select, textarea { font-size: 16px; }
+  .sel-compact { font-size: 14.5px; }
+  #fPageSize.sel-compact, #planFilter.sel-compact { font-size: 16px; height: 36px !important; }
 }
 input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-textarea { resize: vertical; min-height: 88px; }
-label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px; color: var(--muted); margin-bottom: 4px; }
+textarea { resize: vertical; min-height: 88px; padding: 9px 11px; line-height: 1.45; }
+label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px; color: var(--muted); margin-bottom: 5px; }
 
+/* Lock Screen */
 .lock-shell {
   min-height: 100vh; min-height: 100dvh;
   display: flex; flex-direction: column; justify-content: center;
@@ -99,12 +135,12 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #f5b942, #d97706);
   color: #0b0e14; font-weight: 900; font-size: 20px; display: grid; place-items: center; flex-shrink: 0;
 }
-.brand-row h1 { margin: 0; font-size: 18px; font-weight: 800; }
+.brand-row h1 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; }
 .brand-row .sub { font-size: 11.5px; color: var(--muted); }
 .ver-tag {
   display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--gold);
   background: var(--gold-dim); border: 1px solid rgba(245,185,66,0.35);
-  padding: 1px 6px; border-radius: 999px; margin-left: 5px; vertical-align: middle;
+  padding: 2px 7px; border-radius: 999px; margin-left: 5px; vertical-align: middle; line-height: 1.1;
 }
 .public-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
 @media (min-width: 560px) { .public-kpis { grid-template-columns: repeat(4, 1fr); } }
@@ -119,46 +155,80 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d97706, #f5b942); }
 .bar-num { width: 34px; text-align: right; font-weight: 700; flex-shrink: 0; }
 .pin-box { background: rgba(245,185,66,0.06); border: 1px solid rgba(245,185,66,0.32); border-radius: 14px; padding: 15px; }
-.pin-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.pin-input { font-size: 16px; letter-spacing: 1px; font-weight: 700; flex: 1; min-width: 150px; }
+.pin-box-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--gold); }
+.pin-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.pin-input-group { display: flex; gap: 6px; flex: 1; min-width: 210px; align-items: center; }
+.pin-input { height: 42px !important; letter-spacing: 0.8px; font-weight: 700; flex: 1; min-width: 140px; }
+#togglePinBtn { height: 42px; padding: 0 12px; flex-shrink: 0; }
+#btnUnlock { height: 42px; min-width: 165px; flex: 1 0 165px; }
 .err-msg { color: var(--rose); font-size: 12px; margin-top: 7px; font-weight: 600; min-height: 16px; }
 
+/* Solid Topbar — eliminates KPI bleed-through on Safari iOS & Chrome iOS */
 .topbar {
-  position: sticky; top: 0; z-index: 50; background: rgba(11,14,20,0.94);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 50;
+  background: #0b0e14;
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
   width: 100%; max-width: 100%;
 }
 .topbar-inner {
-  max-width: 1240px; width: 100%; margin: 0 auto; padding: 9px 14px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
+  max-width: 1240px; width: 100%; margin: 0 auto; padding: 10px 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; min-width: 0;
 }
-.top-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.top-brand .logo { width: 33px; height: 33px; font-size: 16px; border-radius: 9px; }
-.top-brand h1 { margin: 0; font-size: 14.5px; font-weight: 800; }
-.top-brand .sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.top-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.top-brand .logo { width: 36px; height: 36px; font-size: 17px; border-radius: 10px; }
+.top-brand h1 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.2; display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
+.top-brand .sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; line-height: 1.1; }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--green); box-shadow: 0 0 7px var(--green); flex-shrink: 0; }
 .dot.warn { background: var(--amber); box-shadow: none; }
 .dot.err { background: var(--rose); box-shadow: none; }
-.top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
 
-.qlinks { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; max-width: 100%; }
-.qlinks::-webkit-scrollbar { display: none; }
-.qlink {
-  flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 9px;
-  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
-  display: inline-flex; align-items: center; gap: 5px;
+/* Balanced Equal-Height Top Action Row */
+.top-actions {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
 }
-.qlink:hover { color: var(--text); border-color: var(--gold); }
+.top-actions .btn { height: 36px; font-size: 12px; }
+.top-actions .btn-icon { width: 36px; height: 36px; padding: 0; }
+@media (max-width: 720px) {
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 9px; padding: 10px 12px; }
+  .top-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px 36px 36px;
+    gap: 6px;
+    width: 100%;
+  }
+  .top-actions .btn { width: 100%; padding: 0 8px; }
+  .top-actions .btn-icon { width: 36px; padding: 0; }
+}
 
+/* Quick Links — uniform 34px height & crisp inline SVGs */
+.qlinks {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  padding: 2px 0 9px; scrollbar-width: none; max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.qlinks::-webkit-scrollbar { display: none; }
+.qlink, a.qlink:link, a.qlink:visited {
+  flex-shrink: 0; height: 34px; font-size: 11.5px; font-weight: 700; line-height: 1;
+  padding: 0 11px; border-radius: 9px;
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.qlink:hover { color: var(--text); -webkit-text-fill-color: var(--text); border-color: var(--gold); }
+
+/* Compact Sync Strip */
 .sync-strip {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
   padding: 8px 11px; margin-bottom: 10px; font-size: 11.5px; min-width: 0; max-width: 100%;
 }
-.sync-pills { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.sync-pills { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; align-items: center; }
 .spill {
-  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  height: 28px; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  line-height: 1; font-family: var(--font);
   cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
 }
 .spill.synced { color: var(--green); border-color: rgba(52,211,153,0.35); background: var(--green-dim); }
 .spill.pending { color: var(--amber); border-color: rgba(251,191,36,0.4); background: var(--amber-dim); }
@@ -166,65 +236,94 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .spill.conflict { color: var(--rose); border-color: rgba(251,113,133,0.45); background: var(--rose-dim); }
 .spill.active { outline: 2px solid var(--gold); outline-offset: 1px; }
 
+/* Balanced 4-Tile KPI Grid */
 .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 9px; }
 @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kpi {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 9px 11px; cursor: pointer; transition: border-color 0.15s; min-width: 0;
+  padding: 10px 12px; cursor: pointer; transition: border-color 0.15s; min-width: 0;
 }
 .kpi:hover { border-color: var(--gold); }
 .kpi .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
-.kpi .val { font-size: 20px; font-weight: 800; margin-top: 1px; }
-.kpi .hint { font-size: 10.5px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 800; margin-top: 2px; line-height: 1.2; }
+.kpi .hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 .c-gold { color: var(--gold); } .c-green { color: var(--green); } .c-blue { color: var(--blue); } .c-purple { color: var(--purple); } .c-rose { color: var(--rose); } .c-amber { color: var(--amber); }
 
-.lang-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 9px; scrollbar-width: none; max-width: 100%; }
+/* Language Strip & Main Tabs — uniform height, centered SVG icons */
+.lang-strip {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  padding: 2px 0 5px; margin-bottom: 8px; scrollbar-width: none; max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
 .lang-strip::-webkit-scrollbar { display: none; }
 .pill {
-  flex-shrink: 0; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
-  background: var(--bg-card); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  flex-shrink: 0; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  line-height: 1; background: var(--bg-card); border: 1px solid var(--border); color: var(--muted);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
 }
 .pill.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
 
-.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; max-width: 100%; }
+.tabs {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  padding: 2px 0 7px; margin-bottom: 9px; scrollbar-width: none; max-width: 100%;
+  -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+}
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  flex-shrink: 0; padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+  flex-shrink: 0; height: 38px; padding: 0 12px; border-radius: 10px; font-size: 12.2px; font-weight: 800;
+  line-height: 1; font-family: var(--font);
   background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+  scroll-snap-align: start;
 }
 .tab.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
-.tab-badge { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(0,0,0,0.22); }
+.tab-badge {
+  font-size: 10.5px; height: 18px; min-width: 18px; padding: 0 6px; border-radius: 999px;
+  background: rgba(255,255,255,0.1); display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+}
+.tab.active .tab-badge { background: rgba(0,0,0,0.2); }
 
+/* Filters — EXACT 40px height on search input, Reset button & all 6 dropdowns */
 .filters {
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 10px; margin-bottom: 9px; display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 7px; min-width: 0; max-width: 100%;
+  padding: 10px; margin-bottom: 10px; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; min-width: 0; max-width: 100%;
 }
+@media (min-width: 780px) { .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1060px) { .filters { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .filters > * { min-width: 0; max-width: 100%; }
-.filters .search-wrap { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.filters .search-wrap { grid-column: 1 / -1; display: flex; gap: 7px; align-items: center; min-width: 0; }
 .search-input-box { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; }
-.search-input-box input { padding-right: 32px; }
+.search-input-box input { height: 40px; padding: 0 38px 0 12px; }
 .search-clr {
-  position: absolute; right: 7px; border: none; background: transparent; color: var(--muted);
-  font-size: 15px; cursor: pointer; padding: 4px 6px; line-height: 1;
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: none; background: transparent; color: var(--muted);
+  cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 7px;
 }
+.search-clr:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+#btnResetFilters { height: 40px; padding: 0 14px; flex-shrink: 0; }
+.filters select { height: 40px; padding: 0 28px 0 11px; }
+
 .results-meta {
   font-size: 12px; color: var(--muted); margin-bottom: 9px;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
 }
+.results-meta-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
 .pager-bar {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
   margin-top: 14px; padding: 10px; background: var(--bg-elev); border: 1px solid var(--border);
   border-radius: 12px; max-width: 100%;
 }
+.pager-bar .btn { height: 34px; padding: 0 11px; }
 .page-num {
-  min-width: 34px; height: 32px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 800;
-  border: 1px solid var(--border); background: var(--bg-card); color: var(--muted); cursor: pointer;
+  min-width: 34px; height: 34px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 800;
+  line-height: 1; border: 1px solid var(--border); background: var(--bg-card); color: var(--muted);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
 .page-num.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
 .page-ellipsis { color: var(--muted); padding: 0 4px; font-weight: 700; }
 
+/* Song Cards */
 .cards-grid {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; max-width: 100%;
 }
@@ -233,7 +332,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .card {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 9px 11px; display: flex; flex-direction: column; gap: 5px;
+  padding: 10px 11px; display: flex; flex-direction: column; gap: 6px;
   min-width: 0; max-width: 100%; overflow: hidden; transition: border-color 0.14s;
 }
 .card:hover { border-color: #3d5178; }
@@ -260,9 +359,9 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 1px; min-width: 0; max-width: 100%; }
 .badge {
-  font-size: 9.8px; font-weight: 700; padding: 2px 6px; border-radius: 5px; line-height: 1.24;
+  font-size: 9.8px; font-weight: 700; min-height: 20px; padding: 2px 6px; border-radius: 5px; line-height: 1.15;
   background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
-  white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+  display: inline-flex; align-items: center; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
 }
 .b-stage-ready { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.35); }
 .b-learning { background: var(--blue-dim); color: var(--blue); border-color: rgba(125,211,252,0.38); }
@@ -273,19 +372,19 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 
 .card-actions {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
-  margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(38,51,77,0.7);
+  margin-top: auto; padding-top: 7px; border-top: 1px solid rgba(38,51,77,0.7);
   min-width: 0; max-width: 100%;
 }
 .act-btn, a.act-btn:link, a.act-btn:visited {
   border: 1px solid #3a4c6e; background: #1e2940; color: var(--text);
   -webkit-text-fill-color: var(--text);
-  border-radius: 8px; padding: 7px 2px; min-height: 30px; font-family: var(--font); cursor: pointer;
+  border-radius: 8px; height: 34px; padding: 0 2px; font-family: var(--font); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  min-width: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1px; line-height: 1.1;
+  min-width: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1px; line-height: 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background 0.14s, border-color 0.14s;
 }
-@media (max-width: 390px) { .act-btn, a.act-btn:link, a.act-btn:visited { font-size: 10.2px; padding: 7px 1px; } }
+@media (max-width: 390px) { .act-btn, a.act-btn:link, a.act-btn:visited { font-size: 10.3px; } }
 .act-btn:hover, a.act-btn:hover { background: #263452; border-color: #4f6794; }
 .act-btn:active { transform: scale(0.96); }
 .act-btn.act-green, a.act-btn.act-green:link, a.act-btn.act-green:visited {
@@ -307,21 +406,22 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.46);
 }
 
+/* Pre-Record, Planner, Sets & Sync Panels */
 .prerecord-box {
   background: linear-gradient(135deg, rgba(251,113,133,0.09), rgba(245,185,66,0.07));
   border: 1px solid rgba(251,113,133,0.35); border-radius: var(--radius); padding: 13px; margin-bottom: 14px;
 }
 .prerecord-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
-.prerecord-title { font-size: 13px; font-weight: 800; color: var(--rose); }
+.prerecord-title { font-size: 13px; font-weight: 800; color: var(--rose); display: flex; align-items: center; gap: 6px; }
 .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; }
 .chk-item {
-  display: flex; align-items: center; gap: 8px; background: rgba(11,14,20,0.65);
-  border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; cursor: pointer; font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; gap: 9px; background: rgba(11,14,20,0.65);
+  border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; cursor: pointer; font-size: 12px; font-weight: 600;
 }
 .chk-item.done { border-color: var(--green); color: var(--green); background: rgba(52,211,153,0.08); }
-.chk-item input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+.chk-item input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); flex-shrink: 0; }
 
-.riyaaz-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.riyaaz-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 4px; }
 .day-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
 .day-card.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .day-card.forge { background: linear-gradient(160deg, #1b1730, #171f30); border-color: rgba(192,132,252,0.45); }
@@ -335,8 +435,15 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-width: 0;
 }
 .plan-row.done { opacity: 0.65; border-color: rgba(52,211,153,0.35); }
+.panel-hdr-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.panel-hdr-row h3 { margin: 0; }
+.panel-ctrl-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.panel-ctrl-row .btn, .panel-ctrl-row select { height: 36px; }
 .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; max-width: 100%; overflow: hidden; }
-.panel h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--gold); }
+.panel h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+.csv-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.csv-row input[type="file"] { max-width: 340px; flex: 1 1 210px; }
+.csv-row .btn { height: 38px; }
 .small-muted { font-size: 11.5px; color: var(--muted); }
 .dup-warn { margin-top: 7px; padding: 9px 11px; border-radius: 9px; font-size: 12px; background: var(--rose-dim); border: 1px solid rgba(251,113,133,0.45); color: var(--rose); }
 
@@ -348,43 +455,68 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .diff-table th, .diff-table td { text-align: left; padding: 5px 7px; border-bottom: 1px solid rgba(38,51,77,0.7); word-break: break-word; }
 .diff-table th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; }
 
+/* Modals — Identical Framing on BOTH Safari iOS & Chrome iOS (100svh avoids bottom-bar clipping!) */
 .modal-bg {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0; height: 100vh; height: 100dvh; z-index: 100;
-  background: rgba(5,8,14,0.84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 100;
+  background: rgba(5,8,14,0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   display: flex; align-items: center; justify-content: center;
-  padding: max(12px, env(safe-area-inset-top, 0px)) 10px max(12px, env(safe-area-inset-bottom, 0px));
+  padding: max(12px, env(safe-area-inset-top, 0px)) 10px max(14px, env(safe-area-inset-bottom, 0px));
   overscroll-behavior: contain;
 }
 .modal {
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: 18px;
-  width: 100%; max-width: 720px; max-height: 86vh;
-  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px);
-  display: flex; flex-direction: column; overflow: hidden; padding: 15px 15px 0;
+  width: 100%; max-width: 720px;
+  max-height: 84vh;
+  max-height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 28px);
+  display: flex; flex-direction: column; overflow: hidden;
+  padding: 15px 15px 14px;
   box-shadow: 0 24px 70px rgba(0,0,0,0.65); min-width: 0;
 }
 .modal-head {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-  margin-bottom: 10px; flex-shrink: 0; min-width: 0;
+  margin-bottom: 11px; flex-shrink: 0; min-width: 0;
 }
 .modal-head h2 {
-  margin: 2px 0 0; font-size: 15.8px; font-weight: 700; line-height: 1.42;
+  margin: 2px 0 0; font-size: 15.8px; font-weight: 700; line-height: 1.4;
   overflow-wrap: anywhere; word-break: break-word;
 }
-.modal-tabs {
-  display: flex; gap: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
-  padding-bottom: 9px; flex-shrink: 0; flex-wrap: wrap;
+.modal-close {
+  width: 34px; height: 34px; padding: 0; border-radius: 9px; flex-shrink: 0;
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
 }
+.modal-close:hover { background: var(--bg-hover); border-color: #3d5178; }
+.modal-close:active { transform: scale(0.95); }
+
+/* Equal-width 3-column modal tabs */
+.modal-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 11px; border-bottom: 1px solid var(--border);
+  padding-bottom: 10px; flex-shrink: 0;
+}
+.modal-tabs .btn { height: 36px; padding: 0 6px; font-size: 12px; width: 100%; }
+
 .modal-body {
   flex: 1 1 auto; min-height: 0; min-width: 0; overflow-y: auto;
-  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 18px;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding-bottom: 18px;
 }
 .modal-launch-bar {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 11px;
 }
+.modal-footer-actions {
+  margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: space-between; align-items: center;
+}
+.modal-footer-right { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.modal-footer-actions .btn { height: 38px; padding: 0 14px; }
+
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; min-width: 0; }
 .grid-2 > * { min-width: 0; }
 .date-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
-.date-row input { flex: 1; min-width: 0; }
+.date-row input { flex: 1; min-width: 0; height: 40px; }
+.date-row .btn { height: 40px; padding: 0 13px; flex-shrink: 0; }
+
 .ro-section-hdr {
   font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
   color: var(--gold); margin: 13px 0 5px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
@@ -398,14 +530,20 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .ro-table td:first-child { width: 39%; color: var(--muted); font-weight: 700; font-size: 11.6px; }
 .ro-link-missing { color: var(--muted); font-size: 11.5px; font-style: italic; }
 
+/* Aligned 1-Row Lyrics Toolbar (Refresh | Copy | Obsidian | A- | A+) */
 .lyr-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 7px; margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 40px 40px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 9px;
 }
-.lyr-bar-btns { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.lyr-bar .btn, .lyr-bar a.btn:link, .lyr-bar a.btn:visited {
+  height: 34px; width: 100%; padding: 0 6px; font-size: 11.6px; border-radius: 8px;
+}
 .lyr-canvas {
   background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-  padding: 13px 14px; font-family: var(--font); font-size: 14.5px; line-height: 1.72;
+  padding: 13px 14px 16px; margin-bottom: 6px; font-family: var(--font); font-size: 14.5px; line-height: 1.72;
   color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
 }
 .lyr-stanza-hdr {
@@ -417,13 +555,14 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   background: var(--bg); border: 1px dashed var(--border); border-radius: 12px;
   padding: 20px 14px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.55;
 }
-.lyr-meta { font-size: 11px; color: var(--muted); }
-.preset-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.lyr-meta { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; align-items: center; }
+.preset-chips .btn { height: 34px; }
 
 .toast {
   position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
   z-index: 200; background: #10b981; color: #052e16; font-weight: 800; font-size: 12px;
-  line-height: 1.3; padding: 9px 15px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  line-height: 1.3; padding: 10px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
   max-width: 92vw; text-align: center;
 }
 .toast.err { background: var(--rose); color: #fff; }
@@ -436,7 +575,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.4.2</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.4.3</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -452,23 +591,29 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     </div>
 
     <div class="pin-box">
-      <div style="font-size:13px;font-weight:800;color:var(--gold);">🔐 Owner Passcode Required</div>
-      <div class="small-muted" style="margin-top:2px;">Zero song data is stored in this HTML file. Passcode verifies via secure POST (never in URLs).</div>
+      <div class="pin-box-title">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Owner Passcode Required
+      </div>
+      <div class="small-muted" style="margin-top:3px;">Zero song data is stored in this HTML file. Passcode verifies via secure POST (never in URLs).</div>
       <div class="pin-row">
-        <div style="display:flex;gap:6px;flex:1;min-width:200px;">
+        <div class="pin-input-group">
           <input id="pinInput" class="pin-input" type="password" placeholder="Enter app passcode" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
           <button type="button" id="togglePinBtn" class="btn btn-sm" onclick="togglePinVis()" title="Show/Hide">Show</button>
         </div>
-        <button id="btnUnlock" class="btn btn-gold" onclick="attemptUnlock()" style="min-width:165px;">Unlock Repertoire</button>
+        <button id="btnUnlock" class="btn btn-gold" onclick="attemptUnlock()">Unlock Repertoire</button>
       </div>
-      <label style="display:flex;align-items:center;gap:7px;margin-top:9px;font-size:11.5px;color:var(--muted);cursor:pointer;">
-        <input id="rememberPinChk" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--gold);">
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--muted);cursor:pointer;">
+        <input id="rememberPinChk" type="checkbox" checked style="width:16px;height:16px;accent-color:var(--gold);flex-shrink:0;">
         Keep unlocked on this device (also lets Nambik LyricLab sync automatically)
       </label>
       <div id="pinErr" class="err-msg"></div>
       <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span class="small-muted" id="lockSyncHint">Bridge v3.3 ready • Vault: Nambik_Vocal_Vault</span>
-        <button class="btn btn-sm" onclick="openSettingsModal()">⚙ Bridge &amp; Vault</button>
+        <button type="button" class="btn btn-sm" onclick="openSettingsModal()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Bridge &amp; Vault
+        </button>
       </div>
     </div>
   </div>
@@ -479,17 +624,29 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     <div class="topbar-inner">
       <div class="top-brand">
         <div class="logo">N</div>
-        <div>
-          <h1>Nambik Repertoire <span class="ver-tag">v3.4.2</span></h1>
+        <div style="min-width:0;">
+          <h1>Nambik Repertoire <span class="ver-tag">v3.4.3</span></h1>
           <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
         </div>
       </div>
       <div class="top-actions">
-        <button id="droneBtn" class="btn btn-sm btn-drone" onclick="toggleDrone()">🪕 C# Drone</button>
-        <button class="btn btn-sm btn-gold" onclick="openCaptureModal()">+ New Song</button>
-        <button class="btn btn-sm" id="btnRefresh" onclick="pullLiveFromCloud(true)" title="Refresh live sheet">↻</button>
-        <button class="btn btn-sm" onclick="openSettingsModal()" title="Settings">⚙</button>
-        <button class="btn btn-sm btn-rose" onclick="lockApp()" title="Lock Repertoire">🔒</button>
+        <button type="button" id="droneBtn" class="btn btn-drone" onclick="toggleDrone()" aria-label="Toggle C# Tanpura Drone">
+          <svg class="ico" id="droneIco" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span id="droneLbl">C# Drone</span>
+        </button>
+        <button type="button" class="btn btn-gold" onclick="openCaptureModal()" aria-label="Add New Song">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New Song</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btnRefresh" onclick="pullLiveFromCloud(true)" title="Refresh live sheet" aria-label="Refresh live sheet">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" onclick="openSettingsModal()" title="Settings" aria-label="Settings">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-rose" onclick="lockApp()" title="Lock Repertoire" aria-label="Lock Repertoire">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -506,21 +663,38 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     <div class="lang-strip" id="langStrip"></div>
 
     <div class="tabs">
-      <button class="tab active" data-tab="repertoire" onclick="switchTab('repertoire')">🎵 Repertoire</button>
-      <button class="tab" data-tab="reels" onclick="switchTab('reels')">🎬 Weekend Reels</button>
-      <button class="tab" data-tab="planner" onclick="switchTab('planner')">📅 Routine &amp; Planner</button>
-      <button class="tab" data-tab="sets" onclick="switchTab('sets')">🎭 Sets &amp; Medleys <span class="tab-badge" id="setsTabCount">0</span></button>
-      <button class="tab" data-tab="sync" onclick="switchTab('sync')">🔄 Sync &amp; Vault <span class="tab-badge" id="syncTabBadge">0</span></button>
+      <button type="button" class="tab active" data-tab="repertoire" onclick="switchTab('repertoire')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Repertoire
+      </button>
+      <button type="button" class="tab" data-tab="reels" onclick="switchTab('reels')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="8" y1="4" x2="6" y2="9"/><line x1="16" y1="4" x2="14" y2="9"/></svg>
+        Weekend Reels
+      </button>
+      <button type="button" class="tab" data-tab="planner" onclick="switchTab('planner')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Routine &amp; Planner
+      </button>
+      <button type="button" class="tab" data-tab="sets" onclick="switchTab('sets')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Sets &amp; Medleys <span class="tab-badge" id="setsTabCount">0</span>
+      </button>
+      <button type="button" class="tab" data-tab="sync" onclick="switchTab('sync')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.36 6.36"/><polyline points="3 21 3 15 9 15"/><path d="M3 12a9 9 0 0 1 15.36-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        Sync &amp; Vault <span class="tab-badge" id="syncTabBadge">0</span>
+      </button>
     </div>
 
     <section id="tab-repertoire">
       <div class="filters">
         <div class="search-wrap">
           <div class="search-input-box">
-            <input id="qSearch" type="search" placeholder="Search song, ID, singer (SPB, C Ashwath, PBS), film, raaga, taal..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="onSearchInput()" onsearch="onSearchInput()" onkeyup="onSearchKeyup(event)">
-            <button id="qClearBtn" type="button" class="search-clr hidden" onclick="clearSearchOnly()" title="Clear">✕</button>
+            <input id="qSearch" type="search" placeholder="Search song, ID, singer, film, raaga..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="onSearchInput()" onsearch="onSearchInput()" onkeyup="onSearchKeyup(event)">
+            <button id="qClearBtn" type="button" class="search-clr hidden" onclick="clearSearchOnly()" title="Clear" aria-label="Clear search">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
-          <button type="button" class="btn btn-sm" onclick="resetFilters()">Reset</button>
+          <button type="button" id="btnResetFilters" class="btn" onclick="resetFilters()">Reset</button>
         </div>
         <select id="fStage" onchange="resetPageAndRender()"><option value="">All Stage Status</option></select>
         <select id="fReel" onchange="resetPageAndRender()"><option value="">All Reel Status</option></select>
@@ -542,7 +716,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       </div>
       <div class="results-meta">
         <span id="resCount">Showing 0 songs</span>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="results-meta-right">
           <span class="small-muted">Tap card for Read-Only &amp; Lyrics</span>
           <select id="fPageSize" class="sel-compact" onchange="changePageSize(this.value)">
             <option value="50" selected>50 / page</option>
@@ -557,10 +731,13 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     <section id="tab-reels" class="hidden">
       <div class="prerecord-box">
         <div class="prerecord-head">
-          <div class="prerecord-title">🎛️ 5-Tick Pre-Record Guardrail (Rode NT1 + URX22C)</div>
+          <div class="prerecord-title">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            5-Tick Pre-Record Guardrail (Rode NT1 + URX22C)
+          </div>
           <div style="display:flex;gap:8px;align-items:center;">
             <span id="preRecBadge" class="badge b-warn">0/5 Ready</span>
-            <button class="btn btn-sm" onclick="resetPreRec()">Reset</button>
+            <button type="button" class="btn btn-sm" onclick="resetPreRec()">Reset</button>
           </div>
         </div>
         <div class="check-grid" id="preRecGrid"></div>
@@ -572,23 +749,26 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       <div id="reelsCards" class="cards-grid" style="margin-bottom:12px;"></div>
       <div id="reelsPager" class="pager-bar hidden" style="margin-bottom:14px;"></div>
       <div class="panel">
-        <h3>📋 Reels Tracker Pipeline</h3>
+        <h3>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          Reels Tracker Pipeline
+        </h3>
         <div id="reelsTrackerList" class="plan-list"></div>
       </div>
     </section>
 
     <section id="tab-planner" class="hidden">
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">🔥 Locked 7-Day Riyaaz Split (Sa = C# • Tue &amp; Sat Deep Forge)</h3>
+        <div class="panel-hdr-row">
+          <h3>Locked 7-Day Riyaaz Split (Sa = C# • Tue &amp; Sat Deep Forge)</h3>
           <span class="badge b-key">Today Highlighted</span>
         </div>
         <div class="riyaaz-strip" id="riyaazStrip"></div>
       </div>
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">📅 Weekly &amp; Monthly Creation / Rehearsal Schedule</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div class="panel-hdr-row">
+          <h3>Weekly &amp; Monthly Creation / Rehearsal Schedule</h3>
+          <div class="panel-ctrl-row">
             <select id="planFilter" class="sel-compact" onchange="renderPlanner()">
               <option value="all">All Plans</option>
               <option value="Weekly">Weekly Only</option>
@@ -596,7 +776,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
               <option value="Planned">Planned / Active</option>
               <option value="Done">Completed</option>
             </select>
-            <button class="btn btn-sm btn-gold" onclick="openScheduleModal()">+ Add Plan</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="openScheduleModal()">+ Add Plan</button>
           </div>
         </div>
         <div id="planList" class="plan-list"></div>
@@ -609,25 +789,25 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 
     <section id="tab-sync" class="hidden">
       <div class="panel" id="conflictPanel">
-        <h3>⚠️ Sync Conflicts (Side-by-Side Diff Resolver)</h3>
+        <h3>Sync Conflicts (Side-by-Side Diff Resolver)</h3>
         <p class="small-muted" style="margin-top:0;">Conflicts occur only if Obsidian pushed edits while Intake already had unpulled Repertoire/Sheet changes. Compare fields and pick the winner.</p>
         <div id="conflictList"></div>
       </div>
 
       <div class="panel">
-        <h3>📥 Obsidian Bases CSV → Intake Bulk Merge (10K Batch-Optimized)</h3>
+        <h3>Obsidian Bases CSV → Intake Bulk Merge (10K Batch-Optimized)</h3>
         <p class="small-muted" style="margin-top:0;">Export <code>01_Bases/Master_Repertoire.base</code> as CSV from Obsidian and upload below. Matched strictly by <code>song_id</code>, written atomically in one batch, and conflict-guarded.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <input type="file" id="csvFile" accept=".csv,text/csv" style="max-width:340px;">
-          <button class="btn btn-gold" onclick="runCsvReconcile()">Upload &amp; Reconcile CSV</button>
-          <button class="btn btn-blue" onclick="exportMasterCsv()">⬇ Export Master CSV Backup</button>
+        <div class="csv-row">
+          <input type="file" id="csvFile" accept=".csv,text/csv">
+          <button type="button" class="btn btn-gold" onclick="runCsvReconcile()">Upload &amp; Reconcile CSV</button>
+          <button type="button" class="btn btn-blue" onclick="exportMasterCsv()">Export Master CSV</button>
         </div>
         <div id="csvResult" class="small-muted" style="margin-top:9px;"></div>
       </div>
 
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;">⏳ Pending Obsidian Pull Queue (<span id="pendingQueueCount">0</span>)</h3>
+        <div class="panel-hdr-row">
+          <h3>Pending Obsidian Pull Queue (<span id="pendingQueueCount">0</span>)</h3>
           <span class="small-muted">Run <strong>QuickAdd: Nambik Pull Sync</strong> on iPhone/Mac to sync safely</span>
         </div>
         <div id="pendingQueueGrid" class="cards-grid"></div>
@@ -644,12 +824,14 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
         <div id="mSongId" class="card-id"></div>
         <h2 id="mSongTitle"></h2>
       </div>
-      <button class="btn btn-sm" onclick="closeModal('songModal')" aria-label="Close">✕</button>
+      <button type="button" class="modal-close" onclick="closeModal('songModal')" aria-label="Close">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="modal-tabs">
-      <button id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">Read-Only Card</button>
-      <button id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
-      <button id="mtabLyrics" class="btn btn-sm" onclick="setModalMode('lyrics')">Lyrics</button>
+      <button type="button" id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">Read-Only Card</button>
+      <button type="button" id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
+      <button type="button" id="mtabLyrics" class="btn btn-sm" onclick="setModalMode('lyrics')">Lyrics</button>
     </div>
     <div class="modal-body" id="songModalBody">
       <div id="mReadPane"></div>
@@ -663,7 +845,9 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   <div class="modal">
     <div class="modal-head">
       <h2>+ Add New Song → Intake (new_card)</h2>
-      <button class="btn btn-sm" onclick="closeModal('captureModal')" aria-label="Close">✕</button>
+      <button type="button" class="modal-close" onclick="closeModal('captureModal')" aria-label="Close">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="captureModalBody">
       <p class="small-muted" style="margin-top:0;">Auto-checks duplicates (normalized title + YouTube ID), mints the sequential <code>song_id</code>, and queues <code>new_card</code> for Obsidian Pull Sync.</p>
@@ -686,9 +870,12 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
           <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="cRef" type="url" placeholder="https://youtu.be/..."></div>
           <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="cKaraoke" type="url" placeholder="https://..."></div>
         </div>
-        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn" onclick="closeModal('captureModal')">Cancel</button>
-          <button type="submit" class="btn btn-gold" id="btnCaptureSubmit">Save to Song_Intake</button>
+        <div class="modal-footer-actions">
+          <span></span>
+          <div class="modal-footer-right">
+            <button type="button" class="btn" onclick="closeModal('captureModal')">Cancel</button>
+            <button type="submit" class="btn btn-gold" id="btnCaptureSubmit">Save to Song_Intake</button>
+          </div>
         </div>
       </form>
     </div>
@@ -698,8 +885,10 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 <div id="scheduleModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('scheduleModal')">
   <div class="modal">
     <div class="modal-head">
-      <h2>📅 Add Routine / Rehearsal Plan</h2>
-      <button class="btn btn-sm" onclick="closeModal('scheduleModal')" aria-label="Close">✕</button>
+      <h2>Add Routine / Rehearsal Plan</h2>
+      <button type="button" class="modal-close" onclick="closeModal('scheduleModal')" aria-label="Close">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="scheduleModalBody">
       <div class="grid-2">
@@ -709,14 +898,17 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
         <div><label class="fld-lbl">Goal Type</label><select id="pGoal"><option>Reel-Shoot</option><option>Stage-Set</option><option>Rehearsal</option><option>Riyaaz</option><option>Lyrics-Add</option></select></div>
         <div style="grid-column:1/-1;">
           <label class="fld-lbl">Filter &amp; Link Song (Optional)</label>
-          <input id="pSongFilter" type="search" placeholder="Type to filter songs..." oninput="populatePlanSongs()" style="margin-bottom:6px;">
+          <input id="pSongFilter" type="search" placeholder="Type to filter songs..." oninput="populatePlanSongs()" style="margin-bottom:7px;">
           <select id="pSong"></select>
         </div>
         <div style="grid-column:1/-1;"><label class="fld-lbl">Notes / Focus</label><textarea id="pNotes" rows="3" placeholder="e.g., Fan OFF check, 50+15+50 Deep Forge, smooth meend on antara"></textarea></div>
       </div>
-      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
-        <button class="btn" onclick="closeModal('scheduleModal')">Cancel</button>
-        <button class="btn btn-gold" onclick="saveScheduleItem()">Commit Plan Item</button>
+      <div class="modal-footer-actions">
+        <span></span>
+        <div class="modal-footer-right">
+          <button type="button" class="btn" onclick="closeModal('scheduleModal')">Cancel</button>
+          <button type="button" class="btn btn-gold" onclick="saveScheduleItem()">Commit Plan Item</button>
+        </div>
       </div>
     </div>
   </div>
@@ -725,12 +917,14 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 <div id="settingsModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="modal">
     <div class="modal-head">
-      <h2>⚙ Bridge, Vault &amp; Cache Settings</h2>
-      <button class="btn btn-sm" onclick="closeModal('settingsModal')" aria-label="Close">✕</button>
+      <h2>Bridge, Vault &amp; Cache Settings</h2>
+      <button type="button" class="modal-close" onclick="closeModal('settingsModal')" aria-label="Close">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="settingsModalBody">
       <p class="small-muted" style="margin-top:0;">Settings are stored in browser <code>localStorage</code> and shared with Nambik LyricLab (<code>stage.html</code>). Metadata lives in <code>nambik_v3_idb</code> and lazy lyrics cache lives in <code>nambik_cloud_lyrics_idb</code>.</p>
-      <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-direction:column;gap:11px;">
         <div>
           <label class="fld-lbl">Apps Script Bridge URL (/exec)</label>
           <input id="sApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
@@ -744,14 +938,15 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
           <input id="sStageUrl" type="text" placeholder="stage.html">
           <div class="preset-chips">
             <button type="button" class="btn btn-sm" onclick="document.getElementById('sStageUrl').value='stage.html'">stage.html (Root)</button>
+            <button type="button" class="btn btn-sm btn-green" onclick="testStageUrl()">Test Link</button>
           </div>
         </div>
       </div>
-      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
-        <button class="btn btn-rose" onclick="clearIdbCache()">Clear Local Caches</button>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" onclick="closeModal('settingsModal')">Cancel</button>
-          <button class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-rose" onclick="clearIdbCache()">Clear Local Caches</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn" onclick="closeModal('settingsModal')">Cancel</button>
+          <button type="button" class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
         </div>
       </div>
     </div>
@@ -769,6 +964,10 @@ const IDB_KEY = "master_v3_2";
 
 const IDB_LYR_NAME = "nambik_cloud_lyrics_idb";
 const IDB_LYR_STORE = "lyrics_by_id";
+
+const SVG_REFRESH = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
+const SVG_DRONE_OFF = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
+const SVG_DRONE_ON = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
 
 const DEFAULT_LINKS = {
   apiUrl: "https://script.google.com/macros/s/AKfycbwMNxFlJzYlWP9PLVKy7BiE8raUUK6R87WuuJe4u2AmY-FHpSPqjoyMilpHcgMJTHOE/exec",
@@ -797,11 +996,11 @@ const DEFAULT_LOVS = {
 
 const RIYAAZ_WEEK = [
   { dow: 1, label: "Mon", theme: "Core & Foundation", desc: "Farinelli breath, C# Kharaj, Core Alankaars & Messa", forge: false },
-  { dow: 2, label: "Tue", theme: "🔥 2-Hr Deep Forge", desc: "50+15+50: 4-Swara Merukhand + Passaggio + 5-Song Set", forge: true },
+  { dow: 2, label: "Tue", theme: "2-Hr Deep Forge", desc: "50+15+50: 4-Swara Merukhand + Passaggio + 5-Song Set", forge: true },
   { dow: 3, label: "Wed", theme: "Classical Agility", desc: "Pendulum Paltas, 3/4 Merukhand, Meend, Murki, Gamaka", forge: false },
   { dow: 4, label: "Thu", theme: "Active Recovery (30m)", desc: "Lax Vox water-straw + 20% Upanshu mapping + Lyrics", forge: false },
   { dow: 5, label: "Fri", theme: "Studio & Diction", desc: "12m Warm-up + Multi-Language Mic Polish (NT1)", forge: false },
-  { dow: 6, label: "Sat", theme: "🔥 2-Hr Deep Forge", desc: "50+15+50: Full Merukhand + Orchestra Sim + Benchmarks", forge: true },
+  { dow: 6, label: "Sat", theme: "2-Hr Deep Forge", desc: "50+15+50: Full Merukhand + Orchestra Sim + Benchmarks", forge: true },
   { dow: 0, label: "Sun", theme: "Mandatory Full Rest", desc: "Zero singing • Hydrate & Pashyanti silent listening", forge: false }
 ];
 
@@ -844,7 +1043,10 @@ let STATE = {
   lastUpdated: null
 };
 
-// Auto-migrate BOTH stageUrl and dashboardUrl to permanent Root files (prevents bouncing back to v3.3.2 / v6.5.2)
+// Auto-migrate bare filenames, leading-slash paths, ./ paths & full URLs to permanent Root files
+const LEGACY_STAGE_RE = /(?:^|\/)Nambik_Stage_Studio_v6_[0-9_]+\.html(?:[?#].*)?$/i;
+const LEGACY_DASH_RE = /(?:^|\/)Nambik_Dashboard_v3_[0-9_]+\.html(?:[?#].*)?$/i;
+
 function getConfig() {
   let c = {};
   try { c = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}"); } catch (e) {}
@@ -857,12 +1059,12 @@ function getConfig() {
     changed = true;
   }
   let stageUrl = (c.stageUrl || DEFAULT_LINKS.stageUrl).trim();
-  if (/^Nambik_Stage_Studio_v6_[0-9_]+\.html$/i.test(stageUrl)) {
+  if (LEGACY_STAGE_RE.test(stageUrl)) {
     stageUrl = DEFAULT_LINKS.stageUrl;
     c.stageUrl = stageUrl;
     changed = true;
   }
-  if (c.dashboardUrl && /^Nambik_Dashboard_v3_[0-9_]+\.html$/i.test(c.dashboardUrl.trim())) {
+  if (c.dashboardUrl && LEGACY_DASH_RE.test(c.dashboardUrl.trim())) {
     c.dashboardUrl = "index.html";
     changed = true;
   }
@@ -1210,7 +1412,8 @@ async function attemptUnlock(autoPin) {
 
 async function pullLiveFromCloud(showToast) {
   const btn = document.getElementById("btnRefresh");
-  btn.disabled = true; btn.textContent = "…";
+  btn.disabled = true;
+  btn.classList.add("is-spinning");
   try {
     const data = await postBridge("getAll", { format: "compact" });
     if (!data || !data.ok) throw new Error((data && data.error) || "Refresh failed");
@@ -1223,7 +1426,8 @@ async function pullLiveFromCloud(showToast) {
     updateSyncBanner("Offline / Error: " + e.message);
     if (showToast) toast("Refresh failed: " + e.message, true);
   } finally {
-    btn.disabled = false; btn.textContent = "↻";
+    btn.disabled = false;
+    btn.classList.remove("is-spinning");
   }
 }
 
@@ -1325,17 +1529,18 @@ function updateSyncBanner(errText) {
 
 function renderQuickLinks() {
   const cfg = getConfig();
+  const ic = (p) => `<svg class="ico ico-sm" viewBox="0 0 24 24">${p}</svg>`;
   const links = [
-    { label: "🎼 Nambik LyricLab", href: cfg.stageUrl },
-    { label: "📑 Intake Sheet", href: DEFAULT_LINKS.sheetUrl },
-    { label: "✈️ Flight Deck PDF", href: DEFAULT_LINKS.flightDeckUrl },
-    { label: "📘 Master Handbook", href: DEFAULT_LINKS.handbookUrl },
-    { label: "📁 Architecture v3", href: DEFAULT_LINKS.archUrl },
-    { label: "🎵 Drive Assets", href: DEFAULT_LINKS.assetsUrl },
-    { label: "📖 Obsidian Vault", href: "obsidian://open?vault=" + encodeURIComponent(cfg.vaultName) }
+    { ico: ic('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'), label: "Nambik LyricLab", href: cfg.stageUrl },
+    { ico: ic('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>'), label: "Intake Sheet", href: DEFAULT_LINKS.sheetUrl },
+    { ico: ic('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>'), label: "Flight Deck PDF", href: DEFAULT_LINKS.flightDeckUrl },
+    { ico: ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'), label: "Master Handbook", href: DEFAULT_LINKS.handbookUrl },
+    { ico: ic('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'), label: "Architecture v3", href: DEFAULT_LINKS.archUrl },
+    { ico: ic('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'), label: "Drive Assets", href: DEFAULT_LINKS.assetsUrl },
+    { ico: ic('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'), label: "Obsidian Vault", href: "obsidian://open?vault=" + encodeURIComponent(cfg.vaultName) }
   ];
   document.getElementById("quickLinksBar").innerHTML = links.map(l =>
-    `<a class="qlink" href="${esc(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ''}>${l.label}</a>`
+    `<a class="qlink" href="${esc(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ''}>${l.ico}<span>${esc(l.label)}</span></a>`
   ).join("");
 }
 
@@ -1353,7 +1558,7 @@ function renderSyncPills() {
     { key: "sync_conflict", cls: "conflict", label: `Conflicts: ${sc.sync_conflict.toLocaleString()}` }
   ];
   document.getElementById("syncPills").innerHTML = pills.map(p =>
-    `<button class="spill ${p.cls} ${STATE.syncFilter === p.key ? "active" : ""}" onclick="setSyncFilter('${p.key}')">${p.label}</button>`
+    `<button type="button" class="spill ${p.cls} ${STATE.syncFilter === p.key ? "active" : ""}" onclick="setSyncFilter('${p.key}')">${p.label}</button>`
   ).join("");
 }
 
@@ -1380,7 +1585,7 @@ function renderKpisAndLangs() {
 
   const langs = [["All", s.totalSongs], ...Object.entries(s.byLanguage).sort((a, b) => b[1] - a[1])];
   document.getElementById("langStrip").innerHTML = langs.map(([l, c]) =>
-    `<div class="pill ${STATE.langFilter === l ? "active" : ""}" onclick="setLang('${esc(l)}')">${esc(l)} (${c.toLocaleString()})</div>`
+    `<button type="button" class="pill ${STATE.langFilter === l ? "active" : ""}" onclick="setLang('${esc(l)}')">${esc(l)} (${c.toLocaleString()})</button>`
   ).join("");
 }
 
@@ -1474,14 +1679,14 @@ function buildPagerHtml(curPage, totalItems, pageSize, goFnName) {
   if (totalPages <= 1) return "";
   const pages = new Set([1, totalPages, curPage - 1, curPage, curPage + 1].filter(p => p >= 1 && p <= totalPages));
   const sorted = [...pages].sort((a, b) => a - b);
-  let btns = `<button class="btn btn-sm" ${curPage <= 1 ? "disabled" : ""} onclick="${goFnName}(${curPage - 1})">← Prev</button>`;
+  let btns = `<button type="button" class="btn btn-sm" ${curPage <= 1 ? "disabled" : ""} onclick="${goFnName}(${curPage - 1})">← Prev</button>`;
   let prev = 0;
   for (const p of sorted) {
     if (prev && p - prev > 1) btns += `<span class="page-ellipsis">…</span>`;
-    btns += `<button class="page-num ${p === curPage ? "active" : ""}" onclick="${goFnName}(${p})">${p}</button>`;
+    btns += `<button type="button" class="page-num ${p === curPage ? "active" : ""}" onclick="${goFnName}(${p})">${p}</button>`;
     prev = p;
   }
-  btns += `<button class="btn btn-sm" ${curPage >= totalPages ? "disabled" : ""} onclick="${goFnName}(${curPage + 1})">Next →</button>`;
+  btns += `<button type="button" class="btn btn-sm" ${curPage >= totalPages ? "disabled" : ""} onclick="${goFnName}(${curPage + 1})">Next →</button>`;
   btns += `<span class="small-muted" style="margin-left:6px;">Page ${curPage} of ${totalPages}</span>`;
   return btns;
 }
@@ -1596,7 +1801,7 @@ function renderRepertoire() {
     if (qNorm && hasExtraFilters) {
       const globalMatches = STATE.songs.filter(s => matchesQuery(s, qNorm)).length;
       if (globalMatches > 0) {
-        hintHtml = `No matches inside current filter, but found <strong>${globalMatches}</strong> matches across All Songs.<br><br><button class="btn btn-gold btn-sm" onclick="clearFiltersKeepQuery()">Show ${globalMatches} Matches Across All Songs</button>`;
+        hintHtml = `No matches inside current filter, but found <strong>${globalMatches}</strong> matches across All Songs.<br><br><button type="button" class="btn btn-gold btn-sm" onclick="clearFiltersKeepQuery()">Show ${globalMatches} Matches Across All Songs</button>`;
       }
     }
     grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">${hintHtml}</div>`;
@@ -1657,7 +1862,7 @@ function renderReelsTab() {
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
           <span class="badge b-reel">${esc(r.status || "Planned")}</span>
-          ${r.song_id ? `<button class="btn btn-sm" onclick="openSongModal('${esc(r.song_id)}','read')">Open Card</button>` : ""}
+          ${r.song_id ? `<button type="button" class="btn btn-sm" onclick="openSongModal('${esc(r.song_id)}','read')">Open Card</button>` : ""}
         </div>
       </div>`).join("")
     : `<div class="small-muted">No rows in Reels_Tracker yet.</div>`;
@@ -1694,10 +1899,10 @@ function renderPlanner() {
           <div style="font-weight:800;font-size:13.8px;">${p.song_id ? `<span style="color:var(--gold);">${esc(p.song_id)}</span> — ` : ""}${esc(p.song_title || "General Session")}</div>
           <div class="small-muted">${esc(p.notes || "")}</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          ${p.song_id ? `<button class="btn btn-sm" onclick="openSongModal('${esc(p.song_id)}','read')">Card</button>` : ""}
-          <button class="btn btn-sm ${p.status === "Done" ? "btn-green" : "btn-gold"}" onclick="togglePlanDone('${esc(p.plan_id)}')">${p.status === "Done" ? "✓ Done" : "Mark Done"}</button>
-          <button class="btn btn-sm btn-rose" onclick="deletePlanItem('${esc(p.plan_id)}')">Delete</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          ${p.song_id ? `<button type="button" class="btn btn-sm" onclick="openSongModal('${esc(p.song_id)}','read')">Card</button>` : ""}
+          <button type="button" class="btn btn-sm ${p.status === "Done" ? "btn-green" : "btn-gold"}" onclick="togglePlanDone('${esc(p.plan_id)}')">${p.status === "Done" ? "✓ Done" : "Mark Done"}</button>
+          <button type="button" class="btn btn-sm btn-rose" onclick="deletePlanItem('${esc(p.plan_id)}')">Delete</button>
         </div>
       </div>`).join("")
     : `<div class="small-muted">No schedule items in this filter. Tap "+ Add Plan" to schedule your week or month.</div>`;
@@ -1775,7 +1980,7 @@ function renderSets() {
   document.getElementById("setsGrid").innerHTML = STATE.compilations.length
     ? STATE.compilations.map(c => {
       const ids = String(c.song_sequence || "").split("->").map(x => x.trim()).filter(Boolean);
-      const idPills = ids.map(id => `<button class="btn btn-sm" onclick="openSongModal('${esc(id)}','read')">${esc(id)}</button>`).join(" ");
+      const idPills = ids.map(id => `<button type="button" class="btn btn-sm" onclick="openSongModal('${esc(id)}','read')">${esc(id)}</button>`).join(" ");
       return `
       <article class="card">
         <div class="card-id">${esc(c.compilation_id)} • ${esc(c.compilation_type)}</div>
@@ -1815,10 +2020,10 @@ function renderSyncTab() {
           <span class="badge b-warn">sync_conflict</span>
         </div>
         ${diffTable}
-        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
-          <button class="btn btn-sm btn-gold" onclick="resolveConflict('${esc(s.song_id)}','sheet')">Keep Sheet (Queue Pull)</button>
-          ${diffs.length ? `<button class="btn btn-sm btn-green" onclick="resolveConflict('${esc(s.song_id)}','obsidian')">Accept Obsidian Version</button>` : ""}
-          <button class="btn btn-sm" onclick="openSongModal('${esc(s.song_id)}','read')">Open Card</button>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+          <button type="button" class="btn btn-sm btn-gold" onclick="resolveConflict('${esc(s.song_id)}','sheet')">Keep Sheet (Queue Pull)</button>
+          ${diffs.length ? `<button type="button" class="btn btn-sm btn-green" onclick="resolveConflict('${esc(s.song_id)}','obsidian')">Accept Obsidian Version</button>` : ""}
+          <button type="button" class="btn btn-sm" onclick="openSongModal('${esc(s.song_id)}','read')">Open Card</button>
         </div>
       </div>`;
     }).join("");
@@ -1921,15 +2126,11 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg) {
 
   document.getElementById("mLyricsPane").innerHTML = `
     <div class="lyr-bar">
-      <div class="lyr-bar-btns">
-        <button type="button" class="btn btn-sm" onclick="loadLyricsTab('${esc(song.song_id)}', true)">↻ Refresh</button>
-        <button type="button" class="btn btn-sm btn-green" ${hasText ? "" : "disabled"} onclick="copyActiveLyrics()">Copy</button>
-        <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
-      </div>
-      <div class="lyr-bar-btns">
-        <button type="button" class="btn btn-sm" onclick="adjustLyricsFont(-1)" title="Smaller text">A-</button>
-        <button type="button" class="btn btn-sm" onclick="adjustLyricsFont(1)" title="Larger text">A+</button>
-      </div>
+      <button type="button" id="btnLyrRefresh" class="btn btn-sm" onclick="loadLyricsTab('${esc(song.song_id)}', true)">${SVG_REFRESH}<span>Refresh</span></button>
+      <button type="button" class="btn btn-sm btn-green" ${hasText ? "" : "disabled"} onclick="copyActiveLyrics()">Copy</button>
+      <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
+      <button type="button" class="btn btn-sm" onclick="adjustLyricsFont(-1)" title="Smaller text" aria-label="Decrease lyrics text size">A-</button>
+      <button type="button" class="btn btn-sm" onclick="adjustLyricsFont(1)" title="Larger text" aria-label="Increase lyrics text size">A+</button>
     </div>
     <div class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
     ${bodyHtml}
@@ -1950,6 +2151,8 @@ async function loadLyricsTab(songId, forceRefresh) {
   } else {
     renderLyricsPaneState(song, null, "Checking Lyrics_Store…", "");
   }
+  const refBtn = document.getElementById("btnLyrRefresh");
+  if (refBtn) refBtn.classList.add("is-spinning");
 
   try {
     const knownHash = (!forceRefresh && cached && cached.content_hash) ? cached.content_hash : "";
@@ -2120,7 +2323,7 @@ function renderEditPane(s) {
         <label class="fld-lbl">Last Practiced</label>
         <div class="date-row">
           <input id="e_last_practiced" type="date" value="${esc(s.last_practiced || "")}">
-          <button type="button" class="btn btn-sm btn-green" onclick="setTodayPracticed()">Today</button>
+          <button type="button" class="btn btn-green" onclick="setTodayPracticed()">Today</button>
         </div>
       </div>
       <div><label class="fld-lbl">Repertoire Tier</label>${selHtml("e_repertoire_tier", s.repertoire_tier, getLov("Repertoire Tier"))}</div>
@@ -2147,9 +2350,9 @@ function renderEditPane(s) {
       <div style="grid-column:1/-1;"><label class="fld-lbl">Facebook Short Link</label><input id="e_fb_short_link" type="url" value="${esc(s.fb_short_link || "")}"></div>
     </div>
 
-    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
+    <div class="modal-footer-actions">
       ${s.media_link ? "<span></span>" : `<button type="button" class="btn btn-blue" id="btnModalDrive" onclick="createDriveFolderFromModal('${esc(s.song_id)}')">+ Auto-Create Drive Folder</button>`}
-      <div style="display:flex;gap:8px;">
+      <div class="modal-footer-right">
         <button type="button" class="btn" onclick="setModalMode('read')">Cancel</button>
         <button type="button" class="btn btn-gold" id="btnSaveEdit" onclick="saveSongEdits('${esc(s.song_id)}')">Save to Intake</button>
       </div>
@@ -2244,7 +2447,7 @@ function checkCaptureDuplicate() {
   if (q.length < 4) { warn.classList.add("hidden"); return; }
   const hits = STATE.songs.filter(s => matchesQuery(s, q)).slice(0, 3);
   if (hits.length) {
-    warn.innerHTML = "⚠️ Possible match in catalog: " + hits.map(h => `<strong>${esc(h.song_id)}</strong> (${esc(h.title)})`).join(" • ");
+    warn.innerHTML = "Possible match in catalog: " + hits.map(h => `<strong>${esc(h.song_id)}</strong> (${esc(h.title)})`).join(" • ");
     warn.classList.remove("hidden");
   } else {
     warn.classList.add("hidden");
@@ -2369,6 +2572,21 @@ function exportMasterCsv() {
   toast(`Exported ${STATE.songs.length.toLocaleString()}-song CSV backup`);
 }
 
+async function testStageUrl() {
+  const val = document.getElementById("sStageUrl").value.trim() || DEFAULT_LINKS.stageUrl;
+  if (!/^https?:$/i.test(window.location.protocol)) {
+    toast("Host on GitHub Pages to test relative LyricLab links", true);
+    return;
+  }
+  try {
+    const r = await fetch(val, { method: "HEAD", cache: "no-store" });
+    if (r.ok) toast(`✓ Found ${val} (HTTP ${r.status})`);
+    else toast(`✗ ${val} returned HTTP ${r.status}`, true);
+  } catch (e) {
+    toast(`Could not reach ${val}: ${e.message}`, true);
+  }
+}
+
 function openSettingsModal() {
   const cfg = getConfig();
   document.getElementById("sApiUrl").value = cfg.url;
@@ -2412,7 +2630,9 @@ function toggleDrone() {
     droneNodes.push(osc);
   });
   const btn = document.getElementById("droneBtn");
-  btn.classList.add("playing"); btn.textContent = "⏹ C# ON";
+  btn.classList.add("playing");
+  document.getElementById("droneIco").innerHTML = SVG_DRONE_ON;
+  document.getElementById("droneLbl").textContent = "C# ON";
 }
 function stopDrone() {
   if (!droneCtx) return;
@@ -2421,7 +2641,11 @@ function stopDrone() {
   try { droneCtx.close(); } catch (e) {}
   droneCtx = null;
   const btn = document.getElementById("droneBtn");
-  if (btn) { btn.classList.remove("playing"); btn.textContent = "🪕 C# Drone"; }
+  if (btn) {
+    btn.classList.remove("playing");
+    document.getElementById("droneIco").innerHTML = SVG_DRONE_OFF;
+    document.getElementById("droneLbl").textContent = "C# Drone";
+  }
 }
 
 function switchTab(name) {
