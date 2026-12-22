@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nambik Repertoire">
+<title>Nambik Repertoire v3.4 — Vocal Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
+<style>
+:root {
+  --bg: #0b0e14;
+  --bg-elev: #121826;
+  --bg-card: #171f30;
+  --bg-hover: #1e2940;
+  --border: #26334d;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --gold: #f5b942;
+  --gold-dim: rgba(245,185,66,0.16);
+  --green: #34d399;
+  --green-dim: rgba(52,211,153,0.16);
+  --blue: #7dd3fc;
+  --blue-dim: rgba(56,189,248,0.16);
+  --teal: #5eead4;
+  --teal-dim: rgba(45,212,191,0.16);
+  --purple: #d8b4fe;
+  --purple-dim: rgba(192,132,252,0.16);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251,191,36,0.15);
+  --rose: #fda4af;
+  --rose-dim: rgba(251,113,133,0.16);
+  --radius: 13px;
+  /* Native UI Latin font first, Indic fonts second (balanced baselines for Marathi, Hindi & Kannada) */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Tamil", "Tamil Sangam MN", "Noto Sans Telugu", "Telugu Sangam MN", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
+  line-height: 1.42; padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+body.modal-open { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+.hidden { display: none !important; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 12px; min-width: 0; }
+@media (max-width: 420px) { .wrap { padding: 10px; } }
+
+/* Buttons (explicit :link/:visited rules prevent iOS Safari dark-blue tint) */
+.btn, a.btn:link, a.btn:visited {
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+  -webkit-text-fill-color: var(--text);
+  padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 700;
+  font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center;
+  justify-content: center; gap: 5px; transition: background 0.14s, border-color 0.14s; white-space: nowrap;
+}
+.btn:hover, a.btn:hover { background: var(--bg-hover); border-color: #3d5178; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-gold, a.btn-gold:link, a.btn-gold:visited { background: var(--gold); color: #0b0e14; -webkit-text-fill-color: #0b0e14; border-color: var(--gold); }
+.btn-gold:hover, a.btn-gold:hover { background: #fbbf24; }
+.btn-green, a.btn-green:link, a.btn-green:visited { background: var(--green-dim); color: var(--green); -webkit-text-fill-color: var(--green); border-color: rgba(52,211,153,0.42); }
+.btn-blue, a.btn-blue:link, a.btn-blue:visited { background: var(--blue-dim); color: var(--blue); -webkit-text-fill-color: var(--blue); border-color: rgba(125,211,252,0.45); }
+.btn-purple, a.btn-purple:link, a.btn-purple:visited { background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.42); }
+.btn-rose, a.btn-rose:link, a.btn-rose:visited { background: var(--rose-dim); color: var(--rose); -webkit-text-fill-color: var(--rose); border-color: rgba(253,164,175,0.42); }
+.btn-sm, a.btn-sm:link, a.btn-sm:visited { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+.btn-drone.playing { background: var(--green); color: #052e16; -webkit-text-fill-color: #052e16; border-color: var(--green); box-shadow: 0 0 14px rgba(52,211,153,0.4); }
+
+input, select, textarea {
+  width: 100%; max-width: 100%; min-width: 0;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; padding: 9px 11px; font-size: 13.5px; font-family: var(--font); outline: none;
+}
+.sel-compact { width: auto; padding: 5px 8px; font-size: 12px; }
+/* Prevent iOS Safari & iOS Chrome auto-zoom on input/select focus (requires >=16px) */
+@media (max-width: 720px) {
+  input, select, textarea, .sel-compact { font-size: 16px; }
+  .sel-compact { padding: 4px 7px; }
+  .filters select { padding: 7px 9px; }
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+textarea { resize: vertical; min-height: 88px; }
+label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px; color: var(--muted); margin-bottom: 4px; }
+
+/* Lock Screen */
+.lock-shell {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 20px 14px; max-width: 700px; width: 100%; margin: 0 auto;
+}
+.lock-hero {
+  background: linear-gradient(145deg, #131b2e, #0e1422); border: 1px solid var(--border);
+  border-radius: 20px; padding: 22px 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #f5b942, #d97706);
+  color: #0b0e14; font-weight: 900; font-size: 20px; display: grid; place-items: center; flex-shrink: 0;
+}
+.brand-row h1 { margin: 0; font-size: 18px; font-weight: 800; }
+.brand-row .sub { font-size: 11.5px; color: var(--muted); }
+.ver-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--gold);
+  background: var(--gold-dim); border: 1px solid rgba(245,185,66,0.35);
+  padding: 1px 6px; border-radius: 999px; margin-left: 5px; vertical-align: middle;
+}
+.public-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
+@media (min-width: 560px) { .public-kpis { grid-template-columns: repeat(4, 1fr); } }
+.pkpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 11px; min-width: 0; }
+.pkpi .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+.pkpi .val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+.lang-bars { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-lbl { width: 76px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.bar-track { flex: 1; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; min-width: 0; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d97706, #f5b942); }
+.bar-num { width: 34px; text-align: right; font-weight: 700; flex-shrink: 0; }
+.pin-box { background: rgba(245,185,66,0.06); border: 1px solid rgba(245,185,66,0.32); border-radius: 14px; padding: 15px; }
+.pin-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pin-input { font-size: 16px; letter-spacing: 1px; font-weight: 700; flex: 1; min-width: 150px; }
+.err-msg { color: var(--rose); font-size: 12px; margin-top: 7px; font-weight: 600; min-height: 16px; }
+
+/* Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 50; background: rgba(11,14,20,0.94);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  width: 100%; max-width: 100%;
+}
+.topbar-inner {
+  max-width: 1240px; width: 100%; margin: 0 auto; padding: 9px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
+}
+.top-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.top-brand .logo { width: 33px; height: 33px; font-size: 16px; border-radius: 9px; }
+.top-brand h1 { margin: 0; font-size: 14.5px; font-weight: 800; }
+.top-brand .sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--green); box-shadow: 0 0 7px var(--green); flex-shrink: 0; }
+.dot.warn { background: var(--amber); box-shadow: none; }
+.dot.err { background: var(--rose); box-shadow: none; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+
+/* Quick Links */
+.qlinks { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; max-width: 100%; }
+.qlinks::-webkit-scrollbar { display: none; }
+.qlink {
+  flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 9px;
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.qlink:hover { color: var(--text); border-color: var(--gold); }
+
+/* Compact Sync Strip */
+.sync-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
+  padding: 8px 11px; margin-bottom: 10px; font-size: 11.5px; min-width: 0; max-width: 100%;
+}
+.sync-pills { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.spill {
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--muted);
+}
+.spill.synced { color: var(--green); border-color: rgba(52,211,153,0.35); background: var(--green-dim); }
+.spill.pending { color: var(--amber); border-color: rgba(251,191,36,0.4); background: var(--amber-dim); }
+.spill.newcard { color: var(--blue); border-color: rgba(125,211,252,0.4); background: var(--blue-dim); }
+.spill.conflict { color: var(--rose); border-color: rgba(251,113,133,0.45); background: var(--rose-dim); }
+.spill.active { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* Balanced 4-Tile KPI Grid */
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 9px; }
+@media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kpi {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 9px 11px; cursor: pointer; transition: border-color 0.15s; min-width: 0;
+}
+.kpi:hover { border-color: var(--gold); }
+.kpi .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+.kpi .val { font-size: 20px; font-weight: 800; margin-top: 1px; }
+.kpi .hint { font-size: 10.5px; color: var(--muted); }
+.c-gold { color: var(--gold); } .c-green { color: var(--green); } .c-blue { color: var(--blue); } .c-purple { color: var(--purple); } .c-rose { color: var(--rose); } .c-amber { color: var(--amber); }
+
+/* Language Strip & Tabs */
+.lang-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 9px; scrollbar-width: none; max-width: 100%; }
+.lang-strip::-webkit-scrollbar { display: none; }
+.pill {
+  flex-shrink: 0; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--bg-card); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+}
+.pill.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; max-width: 100%; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tab.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
+.tab-badge { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(0,0,0,0.22); }
+
+/* Filters & Pagination Bar */
+.filters {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px; margin-bottom: 9px; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 7px; min-width: 0; max-width: 100%;
+}
+.filters > * { min-width: 0; max-width: 100%; }
+.filters .search-wrap { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.search-input-box { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; }
+.search-input-box input { padding-right: 32px; }
+.search-clr {
+  position: absolute; right: 7px; border: none; background: transparent; color: var(--muted);
+  font-size: 15px; cursor: pointer; padding: 4px 6px; line-height: 1;
+}
+.results-meta {
+  font-size: 12px; color: var(--muted); margin-bottom: 9px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.pager-bar {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
+  margin-top: 14px; padding: 10px; background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 12px; max-width: 100%;
+}
+.page-num {
+  min-width: 34px; height: 32px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 800;
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--muted); cursor: pointer;
+}
+.page-num.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
+.page-ellipsis { color: var(--muted); padding: 0 4px; font-weight: 700; }
+
+/* Compact Decluttered Song Cards (strict width containment + Indic matra safety) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 660px) {
+  .cards-grid { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+}
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 5px;
+  min-width: 0; max-width: 100%; overflow: hidden;
+  transition: border-color 0.14s;
+}
+.card:hover { border-color: #3d5178; }
+.card-open-zone {
+  cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+  min-width: 0; max-width: 100%;
+}
+.card-top-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  min-width: 0; max-width: 100%;
+}
+.card-id {
+  font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1;
+}
+.card-top-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.card-title {
+  font-size: 13.8px; font-weight: 700; margin: 0; line-height: 1.48;
+  padding: 2px 3px 3px 5px;
+  margin-inline: -5px -3px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
+}
+.card-sub {
+  font-size: 11.2px; color: var(--muted); line-height: 1.38; padding-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  min-width: 0; max-width: 100%;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 1px; min-width: 0; max-width: 100%; }
+.badge {
+  font-size: 9.8px; font-weight: 700; padding: 2px 6px; border-radius: 5px; line-height: 1.24;
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.b-stage-ready { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.35); }
+.b-learning { background: var(--blue-dim); color: var(--blue); border-color: rgba(125,211,252,0.38); }
+.b-reel { background: var(--purple-dim); color: var(--purple); border-color: rgba(216,180,254,0.38); }
+.b-key { background: var(--gold-dim); color: var(--gold); border-color: rgba(245,185,66,0.38); }
+.b-amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,0.4); }
+.b-warn { background: var(--rose-dim); color: var(--rose); border-color: rgba(253,164,175,0.4); }
+
+/* Text-only color-coded 5-column action bar */
+.card-actions {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
+  margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(38,51,77,0.7);
+  min-width: 0; max-width: 100%;
+}
+.act-btn, a.act-btn:link, a.act-btn:visited {
+  border: 1px solid #3a4c6e; background: #1e2940; color: var(--text);
+  -webkit-text-fill-color: var(--text);
+  border-radius: 8px; padding: 7px 2px; min-height: 30px; font-family: var(--font); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1px; line-height: 1.1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background 0.14s, border-color 0.14s;
+}
+@media (max-width: 390px) { .act-btn, a.act-btn:link, a.act-btn:visited { font-size: 10.2px; padding: 7px 1px; } }
+.act-btn:hover, a.act-btn:hover { background: #263452; border-color: #4f6794; }
+.act-btn:active { transform: scale(0.96); }
+.act-btn.act-green, a.act-btn.act-green:link, a.act-btn.act-green:visited {
+  background: var(--green-dim); color: var(--green); -webkit-text-fill-color: var(--green); border-color: rgba(52,211,153,0.45);
+}
+.act-btn.act-rose, a.act-btn.act-rose:link, a.act-btn.act-rose:visited {
+  background: var(--rose-dim); color: var(--rose); -webkit-text-fill-color: var(--rose); border-color: rgba(253,164,175,0.45);
+}
+.act-btn.act-gold, a.act-btn.act-gold:link, a.act-btn.act-gold:visited {
+  background: var(--gold-dim); color: var(--gold); -webkit-text-fill-color: var(--gold); border-color: rgba(245,185,66,0.5);
+}
+.act-btn.act-blue, a.act-btn.act-blue:link, a.act-btn.act-blue:visited {
+  background: var(--blue-dim); color: var(--blue); -webkit-text-fill-color: var(--blue); border-color: rgba(125,211,252,0.48);
+}
+.act-btn.act-teal, a.act-btn.act-teal:link, a.act-btn.act-teal:visited {
+  background: var(--teal-dim); color: var(--teal); -webkit-text-fill-color: var(--teal); border-color: rgba(94,234,212,0.46); border-style: dashed;
+}
+.act-btn.act-purple, a.act-btn.act-purple:link, a.act-btn.act-purple:visited {
+  background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.46);
+}
+
+/* Pre-Record & Planner & Panels */
+.prerecord-box {
+  background: linear-gradient(135deg, rgba(251,113,133,0.09), rgba(245,185,66,0.07));
+  border: 1px solid rgba(251,113,133,0.35); border-radius: var(--radius); padding: 13px; margin-bottom: 14px;
+}
+.prerecord-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+.prerecord-title { font-size: 13px; font-weight: 800; color: var(--rose); }
+.check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; }
+.chk-item {
+  display: flex; align-items: center; gap: 8px; background: rgba(11,14,20,0.65);
+  border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; cursor: pointer; font-size: 12px; font-weight: 600;
+}
+.chk-item.done { border-color: var(--green); color: var(--green); background: rgba(52,211,153,0.08); }
+.chk-item input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+
+.riyaaz-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.day-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
+.day-card.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.day-card.forge { background: linear-gradient(160deg, #1b1730, #171f30); border-color: rgba(192,132,252,0.45); }
+.day-card .d-name { font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+.day-card .d-theme { font-size: 11.5px; color: var(--gold); font-weight: 700; margin-top: 3px; }
+.day-card .d-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.plan-list { display: flex; flex-direction: column; gap: 9px; }
+.plan-row {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-width: 0;
+}
+.plan-row.done { opacity: 0.65; border-color: rgba(52,211,153,0.35); }
+.panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; max-width: 100%; overflow: hidden; }
+.panel h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--gold); }
+.small-muted { font-size: 11.5px; color: var(--muted); }
+.dup-warn { margin-top: 7px; padding: 9px 11px; border-radius: 9px; font-size: 12px; background: var(--rose-dim); border: 1px solid rgba(251,113,133,0.45); color: var(--rose); }
+
+.conflict-card {
+  background: var(--bg-elev); border: 1px solid rgba(251,113,133,0.5); border-radius: 12px;
+  padding: 12px; margin-bottom: 10px; overflow-x: auto;
+}
+.diff-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0; table-layout: fixed; }
+.diff-table th, .diff-table td { text-align: left; padding: 5px 7px; border-bottom: 1px solid rgba(38,51,77,0.7); word-break: break-word; }
+.diff-table th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; }
+
+/* Modals — pinned header + dynamic viewport height (100dvh) fixes Chrome iOS bar clipping */
+.modal-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 100;
+  background: rgba(5,8,14,0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top, 0px)) 10px max(12px, env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
+}
+.modal {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 86vh;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px 15px 0;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+  min-width: 0;
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  margin-bottom: 10px; flex-shrink: 0; min-width: 0;
+}
+.modal-head h2 {
+  margin: 2px 0 0; font-size: 15.8px; font-weight: 700; line-height: 1.42;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.modal-tabs {
+  display: flex; gap: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
+  padding-bottom: 9px; flex-shrink: 0; flex-wrap: wrap;
+}
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 18px;
+}
+.modal-launch-bar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; min-width: 0; }
+.grid-2 > * { min-width: 0; }
+.date-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.date-row input { flex: 1; min-width: 0; }
+.ro-section-hdr {
+  font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+  color: var(--gold); margin: 13px 0 5px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+}
+.ro-section-hdr:first-child { margin-top: 2px; }
+.ro-table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+.ro-table td {
+  padding: 6px 5px; border-bottom: 1px solid rgba(38,51,77,0.55); vertical-align: middle;
+  line-height: 1.42; overflow-wrap: anywhere; word-break: break-word;
+}
+.ro-table td:first-child { width: 39%; color: var(--muted); font-weight: 700; font-size: 11.6px; }
+.ro-link-missing { color: var(--muted); font-size: 11.5px; font-style: italic; }
+
+/* Minimal Lazy Lyrics Tab (Read-Only Mirror from Obsidian -> Lyrics_Store) */
+.lyr-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 7px; margin-bottom: 10px;
+}
+.lyr-bar-btns { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.lyr-canvas {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 13px 14px; font-family: var(--font); font-size: 14.5px; line-height: 1.72;
+  color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+}
+.lyr-empty {
+  background: var(--bg); border: 1px dashed var(--border); border-radius: 12px;
+  padding: 20px 14px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.55;
+}
+.lyr-meta { font-size: 11px; color: var(--muted); }
+.preset-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+.toast {
+  position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 200; background: #10b981; color: #052e16; font-weight: 800; font-size: 12px;
+  line-height: 1.3; padding: 9px 15px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  max-width: 92vw; text-align: center;
+}
+.toast.err { background: var(--rose); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ==================== LOCK / PUBLIC SNAPSHOT VIEW ==================== -->
+<div id="lockView" class="lock-shell">
+  <div class="lock-hero">
+    <div class="brand-row">
+      <div class="logo">N</div>
+      <div>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.4</span></h1>
+        <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
+      </div>
+    </div>
+
+    <div class="public-kpis" id="pubKpis">
+      <div class="pkpi"><div class="lbl">Total Repertoire</div><div class="val c-gold">—</div></div>
+      <div class="pkpi"><div class="lbl">Stage Ready</div><div class="val c-green">—</div></div>
+      <div class="pkpi"><div class="lbl">Reels Active</div><div class="val c-purple">—</div></div>
+      <div class="pkpi"><div class="lbl">Sets &amp; Medleys</div><div class="val c-blue">—</div></div>
+    </div>
+    <div class="lang-bars" id="pubLangBars">
+      <div class="small-muted">Loading live public snapshot from Google Sheets...</div>
+    </div>
+
+    <div class="pin-box">
+      <div style="font-size:13px;font-weight:800;color:var(--gold);">🔐 Owner Passcode Required</div>
+      <div class="small-muted" style="margin-top:2px;">Zero song data is stored in this HTML file. Passcode verifies via secure POST (never in URLs).</div>
+      <div class="pin-row">
+        <div style="display:flex;gap:6px;flex:1;min-width:200px;">
+          <input id="pinInput" class="pin-input" type="password" placeholder="Enter app passcode" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+          <button type="button" id="togglePinBtn" class="btn btn-sm" onclick="togglePinVis()" title="Show/Hide">Show</button>
+        </div>
+        <button id="btnUnlock" class="btn btn-gold" onclick="attemptUnlock()" style="min-width:165px;">Unlock Repertoire</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:7px;margin-top:9px;font-size:11.5px;color:var(--muted);cursor:pointer;">
+        <input id="rememberPinChk" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--gold);">
+        Keep unlocked on this device (also lets Nambik LyricLab sync automatically)
+      </label>
+      <div id="pinErr" class="err-msg"></div>
+      <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span class="small-muted" id="lockSyncHint">Bridge v3.3 ready • Vault: Nambik_Vocal_Vault</span>
+        <button class="btn btn-sm" onclick="openSettingsModal()">⚙ Bridge &amp; Vault</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== UNLOCKED COMMAND CENTER ==================== -->
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-brand">
+        <div class="logo">N</div>
+        <div>
+          <h1>Nambik Repertoire <span class="ver-tag">v3.4</span></h1>
+          <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="droneBtn" class="btn btn-sm btn-drone" onclick="toggleDrone()">🪕 C# Drone</button>
+        <button class="btn btn-sm btn-gold" onclick="openCaptureModal()">+ New Song</button>
+        <button class="btn btn-sm" id="btnRefresh" onclick="pullLiveFromCloud(true)" title="Refresh live sheet">↻</button>
+        <button class="btn btn-sm" onclick="openSettingsModal()" title="Settings">⚙</button>
+        <button class="btn btn-sm btn-rose" onclick="lockApp()" title="Lock Repertoire">🔒</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="qlinks" id="quickLinksBar"></div>
+
+    <div class="sync-strip">
+      <span class="small-muted" id="syncTruthHint">Truth: Intake Sheet ↔ Obsidian YAML • Lyrics: Obsidian → Lyrics_Store</span>
+      <div class="sync-pills" id="syncPills"></div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="lang-strip" id="langStrip"></div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="repertoire" onclick="switchTab('repertoire')">🎵 Repertoire</button>
+      <button class="tab" data-tab="reels" onclick="switchTab('reels')">🎬 Weekend Reels</button>
+      <button class="tab" data-tab="planner" onclick="switchTab('planner')">📅 Routine &amp; Planner</button>
+      <button class="tab" data-tab="sets" onclick="switchTab('sets')">🎭 Sets &amp; Medleys <span class="tab-badge" id="setsTabCount">0</span></button>
+      <button class="tab" data-tab="sync" onclick="switchTab('sync')">🔄 Sync &amp; Vault <span class="tab-badge" id="syncTabBadge">0</span></button>
+    </div>
+
+    <!-- TAB 1: REPERTOIRE (PAGINATED) -->
+    <section id="tab-repertoire">
+      <div class="filters">
+        <div class="search-wrap">
+          <div class="search-input-box">
+            <input id="qSearch" type="search" placeholder="Search song, ID, singer (SPB, C Ashwath, PBS), film, raaga, taal..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="onSearchInput()" onsearch="onSearchInput()" onkeyup="onSearchKeyup(event)">
+            <button id="qClearBtn" type="button" class="search-clr hidden" onclick="clearSearchOnly()" title="Clear">✕</button>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="resetFilters()">Reset</button>
+        </div>
+        <select id="fStage" onchange="resetPageAndRender()"><option value="">All Stage Status</option></select>
+        <select id="fReel" onchange="resetPageAndRender()"><option value="">All Reel Status</option></select>
+        <select id="fSlot" onchange="resetPageAndRender()"><option value="">All Set Slots</option></select>
+        <select id="fLoad" onchange="resetPageAndRender()"><option value="">All Vocal Loads</option></select>
+        <select id="fRef" onchange="resetPageAndRender()">
+          <option value="">YT Ref: All</option>
+          <option value="missing">Missing YouTube Link</option>
+          <option value="has">Has YouTube Link</option>
+        </select>
+        <select id="fSort" onchange="resetPageAndRender()">
+          <option value="id">Sort: Song ID</option>
+          <option value="least_practiced">Sort: Least Practiced (Riyaaz)</option>
+          <option value="practiced">Sort: Recently Practiced</option>
+          <option value="title">Sort: Title A–Z</option>
+          <option value="bpm">Sort: BPM</option>
+          <option value="stage">Sort: Stage Readiness</option>
+        </select>
+      </div>
+      <div class="results-meta">
+        <span id="resCount">Showing 0 songs</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="small-muted">Tap card for Read-Only &amp; Lyrics</span>
+          <select id="fPageSize" class="sel-compact" onchange="changePageSize(this.value)">
+            <option value="50" selected>50 / page</option>
+            <option value="100">100 / page</option>
+          </select>
+        </div>
+      </div>
+      <div id="cardsGrid" class="cards-grid"></div>
+      <div id="repPager" class="pager-bar hidden"></div>
+    </section>
+
+    <!-- TAB 2: WEEKEND REELS -->
+    <section id="tab-reels" class="hidden">
+      <div class="prerecord-box">
+        <div class="prerecord-head">
+          <div class="prerecord-title">🎛️ 5-Tick Pre-Record Guardrail (Rode NT1 + URX22C)</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="preRecBadge" class="badge b-warn">0/5 Ready</span>
+            <button class="btn btn-sm" onclick="resetPreRec()">Reset</button>
+          </div>
+        </div>
+        <div class="check-grid" id="preRecGrid"></div>
+      </div>
+      <div class="results-meta">
+        <span id="reelsCountLabel" style="font-weight:800;color:var(--purple);">Active Reel Queue</span>
+        <span class="small-muted">3-Ready to Record • 4-In Progress • 5-Published</span>
+      </div>
+      <div id="reelsCards" class="cards-grid" style="margin-bottom:12px;"></div>
+      <div id="reelsPager" class="pager-bar hidden" style="margin-bottom:14px;"></div>
+      <div class="panel">
+        <h3>📋 Reels Tracker Pipeline</h3>
+        <div id="reelsTrackerList" class="plan-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROUTINE & PLANNER -->
+    <section id="tab-planner" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">🔥 Locked 7-Day Riyaaz Split (Sa = C# • Tue &amp; Sat Deep Forge)</h3>
+          <span class="badge b-key">Today Highlighted</span>
+        </div>
+        <div class="riyaaz-strip" id="riyaazStrip"></div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">📅 Weekly &amp; Monthly Creation / Rehearsal Schedule</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="planFilter" class="sel-compact" onchange="renderPlanner()">
+              <option value="all">All Plans</option>
+              <option value="Weekly">Weekly Only</option>
+              <option value="Monthly">Monthly Only</option>
+              <option value="Planned">Planned / Active</option>
+              <option value="Done">Completed</option>
+            </select>
+            <button class="btn btn-sm btn-gold" onclick="openScheduleModal()">+ Add Plan</button>
+          </div>
+        </div>
+        <div id="planList" class="plan-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETS & MEDLEYS -->
+    <section id="tab-sets" class="hidden">
+      <div id="setsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 5: SYNC & VAULT -->
+    <section id="tab-sync" class="hidden">
+      <div class="panel" id="conflictPanel">
+        <h3>⚠️ Sync Conflicts (Side-by-Side Diff Resolver)</h3>
+        <p class="small-muted" style="margin-top:0;">Conflicts occur only if Obsidian pushed edits while Intake already had unpulled Repertoire/Sheet changes. Compare fields and pick the winner.</p>
+        <div id="conflictList"></div>
+      </div>
+
+      <div class="panel">
+        <h3>📥 Obsidian Bases CSV → Intake Bulk Merge (10K Batch-Optimized)</h3>
+        <p class="small-muted" style="margin-top:0;">Export <code>01_Bases/Master_Repertoire.base</code> as CSV from Obsidian and upload below. Matched strictly by <code>song_id</code>, written atomically in one batch, and conflict-guarded.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input type="file" id="csvFile" accept=".csv,text/csv" style="max-width:340px;">
+          <button class="btn btn-gold" onclick="runCsvReconcile()">Upload &amp; Reconcile CSV</button>
+          <button class="btn btn-blue" onclick="exportMasterCsv()">⬇ Export Master CSV Backup</button>
+        </div>
+        <div id="csvResult" class="small-muted" style="margin-top:9px;"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">⏳ Pending Obsidian Pull Queue (<span id="pendingQueueCount">0</span>)</h3>
+          <span class="small-muted">Run <strong>QuickAdd: Nambik Pull Sync</strong> on iPhone/Mac to sync safely</span>
+        </div>
+        <div id="pendingQueueGrid" class="cards-grid"></div>
+        <div id="pendingPager" class="pager-bar hidden"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== SONG DETAIL MODAL (READ-ONLY | EDIT | LYRICS) ==================== -->
+<div id="songModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('songModal')">
+  <div class="modal" id="songModalBox">
+    <div class="modal-head">
+      <div style="min-width:0;flex:1;">
+        <div id="mSongId" class="card-id"></div>
+        <h2 id="mSongTitle"></h2>
+      </div>
+      <button class="btn btn-sm" onclick="closeModal('songModal')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">Read-Only Card</button>
+      <button id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
+      <button id="mtabLyrics" class="btn btn-sm" onclick="setModalMode('lyrics')">Lyrics</button>
+    </div>
+    <div class="modal-body" id="songModalBody">
+      <div id="mReadPane"></div>
+      <div id="mEditPane" class="hidden"></div>
+      <div id="mLyricsPane" class="hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADD NEW SONG MODAL ==================== -->
+<div id="captureModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('captureModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>+ Add New Song → Intake (new_card)</h2>
+      <button class="btn btn-sm" onclick="closeModal('captureModal')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="captureModalBody">
+      <p class="small-muted" style="margin-top:0;">Auto-checks duplicates (normalized title + YouTube ID), mints the sequential <code>song_id</code>, and queues <code>new_card</code> for Obsidian Pull Sync.</p>
+      <div id="cServerDupWarn" class="dup-warn hidden"></div>
+      <form id="captureForm" onsubmit="submitCaptureSong(event, false)">
+        <div class="grid-2">
+          <div style="grid-column:1/-1;">
+            <label class="fld-lbl">Song Title (Native + English) *</label>
+            <input id="cTitle" required placeholder="e.g., ನಲ್ಲೆ ನಿನ್ನ ಮರೆಯಲು (Nalle Ninna Mareyalu)" oninput="checkCaptureDuplicate()">
+            <div id="cDupWarn" class="dup-warn hidden"></div>
+          </div>
+          <div><label class="fld-lbl">Language *</label><select id="cLang" required></select></div>
+          <div><label class="fld-lbl">Song Origin *</label><select id="cOrigin" required></select></div>
+          <div><label class="fld-lbl">My Vocal Key</label><select id="cKey"></select></div>
+          <div><label class="fld-lbl">Set Slot</label><select id="cSlot"></select></div>
+          <div><label class="fld-lbl">Stage Status</label><select id="cStage"></select></div>
+          <div><label class="fld-lbl">Reel Status</label><select id="cReel"></select></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">Genres (comma-separated, blank = Origin)</label><input id="cGenres" placeholder="e.g., Bhaavageet, Regional/Old-Mysuru"></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">Main Singer(s)</label><input id="cSingers" placeholder="e.g., C. Ashwath / S. P. Balasubrahmanyam"></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="cRef" type="url" placeholder="https://youtu.be/..."></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="cKaraoke" type="url" placeholder="https://..."></div>
+        </div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeModal('captureModal')">Cancel</button>
+          <button type="submit" class="btn btn-gold" id="btnCaptureSubmit">Save to Song_Intake</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SCHEDULE MODAL ==================== -->
+<div id="scheduleModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('scheduleModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📅 Add Routine / Rehearsal Plan</h2>
+      <button class="btn btn-sm" onclick="closeModal('scheduleModal')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="scheduleModalBody">
+      <div class="grid-2">
+        <div><label class="fld-lbl">Period Type</label><select id="pPeriod"><option>Weekly</option><option>Monthly</option><option>Stage-Gig</option><option>Reel-Sprint</option></select></div>
+        <div><label class="fld-lbl">Target Date</label><input id="pDate" type="date"></div>
+        <div><label class="fld-lbl">Day / Slot Label</label><input id="pSlot" placeholder="e.g., Tue — Deep Forge (2 Hr)"></div>
+        <div><label class="fld-lbl">Goal Type</label><select id="pGoal"><option>Reel-Shoot</option><option>Stage-Set</option><option>Rehearsal</option><option>Riyaaz</option><option>Lyrics-Add</option></select></div>
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Filter &amp; Link Song (Optional)</label>
+          <input id="pSongFilter" type="search" placeholder="Type to filter songs..." oninput="populatePlanSongs()" style="margin-bottom:6px;">
+          <select id="pSong"></select>
+        </div>
+        <div style="grid-column:1/-1;"><label class="fld-lbl">Notes / Focus</label><textarea id="pNotes" rows="3" placeholder="e.g., Fan OFF check, 50+15+50 Deep Forge, smooth meend on antara"></textarea></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('scheduleModal')">Cancel</button>
+        <button class="btn btn-gold" onclick="saveScheduleItem()">Commit Plan Item</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SETTINGS MODAL ==================== -->
+<div id="settingsModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('settingsModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>⚙ Bridge, Vault &amp; Cache Settings</h2>
+      <button class="btn btn-sm" onclick="closeModal('settingsModal')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="settingsModalBody">
+      <p class="small-muted" style="margin-top:0;">Settings are stored in browser <code>localStorage</code> and shared with Nambik LyricLab (<code>stage.html</code>). Metadata lives in <code>nambik_v3_idb</code> and lazy lyrics cache lives in <code>nambik_cloud_lyrics_idb</code>.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label class="fld-lbl">Apps Script Bridge URL (/exec)</label>
+          <input id="sApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div>
+          <label class="fld-lbl">Obsidian Vault Name (fixed, unversioned folder in iCloud Drive)</label>
+          <input id="sVaultName" type="text" placeholder="Nambik_Vocal_Vault">
+        </div>
+        <div>
+          <label class="fld-lbl">Nambik LyricLab File / URL</label>
+          <input id="sStageUrl" type="text" placeholder="stage.html">
+          <div class="preset-chips">
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('sStageUrl').value='stage.html'">stage.html (Root)</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('sStageUrl').value='Nambik_Stage_Studio_v6_5_2.html'">v6.5.2</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+        <button class="btn btn-rose" onclick="clearIdbCache()">Clear Local Caches</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="closeModal('settingsModal')">Cancel</button>
+          <button class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const STORAGE_CFG = "nambik_v3_cfg";
+const STORAGE_LYR_FONT = "nambik_repertoire_lyr_px";
+const IDB_NAME = "nambik_v3_idb";
+const IDB_STORE = "snapshots";
+const IDB_KEY = "master_v3_2";
+
+// Isolated IndexedDB for lazy Lyrics_Store mirror (never bumps nambik_v3_idb version)
+const IDB_LYR_NAME = "nambik_cloud_lyrics_idb";
+const IDB_LYR_STORE = "lyrics_by_id";
+
+const DEFAULT_LINKS = {
+  apiUrl: "https://script.google.com/macros/s/AKfycbwMNxFlJzYlWP9PLVKy7BiE8raUUK6R87WuuJe4u2AmY-FHpSPqjoyMilpHcgMJTHOE/exec",
+  stageUrl: "stage.html",
+  vaultName: "Nambik_Vocal_Vault",
+  sheetUrl: "https://docs.google.com/spreadsheets/d/1ce9M2vv_3hr5d8zpWOd8HSVTlXvSoSCML5XlsaJMJv0/edit",
+  archUrl: "https://drive.google.com/drive/folders/19ccon02Z1vWm0F8SE65kD7wMM5dtfeo7",
+  assetsUrl: "https://drive.google.com/drive/folders/1xxPFGdakOkowBNnZyT234Vu-bDNqzDTR",
+  flightDeckUrl: "https://drive.google.com/file/d/1TRuJnb_BbYf5m61b0SkIz0Rt1HExWFco/view",
+  handbookUrl: "https://drive.google.com/file/d/1_K1gfHWuM5k4exckX3dk9hrPMV_9OGti/view"
+};
+
+const DEFAULT_LOVS = {
+  "Language Name": ["Kannada","Hindi","Marathi","Tamil","Telugu","Sanskrit","Malayalam","English","Other"],
+  "Song Origin": ["Film","Bhaavageet","Bhakti-Devotional","Janapada-Folk","Tatwapad","Classical-SemiClassical","Indie-Pop","Patriotic-Anthem","Natyasangeet","Western-International","Original"],
+  "My Vocal Key": ["C# Major","C# Minor","C Major","C Minor","D Major","D Minor"],
+  "Stage Status": ["0-Not Planned","1-Backlog","2-Wishlist","3-Learning","4-In Progress","5-Stage Ready"],
+  "Reel Status": ["0-Not Planned","1-Backlog","2-Wishlist","3-Ready to Record","4-In Progress","5-Published"],
+  "Track Status": ["0-Not Needed","1-Pending","2-YT Link","3-Needs Shift","4-Offline Ready"],
+  "Promo Status": ["0-Not Planned","1-Backlog","2-Wishlist","3-Ready to Record","4-In Progress","5-Ready"],
+  "Set Slot": ["1-Opener","2-Core","3-Mashup","4-Crowd-Collab","5-Closer"],
+  "Vocal Load": ["1-Light","2-Moderate","3-Demanding","4-Heavy","5-Peak-Extreme"],
+  "Repertoire Tier": ["Tier-1-Core","Tier-2-Active","Tier-3-Development","Tier-4-Wishlist","Tier-5-Archived"],
+  "Backing Track": ["Custom-DAW","Karaoke","Acoustic-Live","Tanpura-Only","Tanpura-Manjira","Pending"]
+};
+
+const RIYAAZ_WEEK = [
+  { dow: 1, label: "Mon", theme: "Core & Foundation", desc: "Farinelli breath, C# Kharaj, Core Alankaars & Messa", forge: false },
+  { dow: 2, label: "Tue", theme: "🔥 2-Hr Deep Forge", desc: "50+15+50: 4-Swara Merukhand + Passaggio + 5-Song Set", forge: true },
+  { dow: 3, label: "Wed", theme: "Classical Agility", desc: "Pendulum Paltas, 3/4 Merukhand, Meend, Murki, Gamaka", forge: false },
+  { dow: 4, label: "Thu", theme: "Active Recovery (30m)", desc: "Lax Vox water-straw + 20% Upanshu mapping + Lyrics", forge: false },
+  { dow: 5, label: "Fri", theme: "Studio & Diction", desc: "12m Warm-up + Multi-Language Mic Polish (NT1)", forge: false },
+  { dow: 6, label: "Sat", theme: "🔥 2-Hr Deep Forge", desc: "50+15+50: Full Merukhand + Orchestra Sim + Benchmarks", forge: true },
+  { dow: 0, label: "Sun", theme: "Mandatory Full Rest", desc: "Zero singing • Hydrate & Pashyanti silent listening", forge: false }
+];
+
+const PRERECORD_CHECKS = [
+  "Ceiling Fan / AC OFF (zero hum!)",
+  "48V Phantom ON & URX22C 0.00 dB",
+  "Vocal Peaks Checked (-12 to -6 dB)",
+  "iTablaPro Sa = C# (Manjira -35%)",
+  "3-Sec Silent Room Tone Checked"
+];
+
+let STATE = {
+  pin: "",
+  unlocked: false,
+  isLive: false,
+  summary: null,
+  songs: [],
+  filtered: [],
+  compilations: [],
+  reels: [],
+  schedule: [],
+  lov: {},
+  conflicts: {},
+  syncCounts: { card_synced: 0, pending_sync: 0, new_card: 0, sync_conflict: 0 },
+  langFilter: "All",
+  syncFilter: "",
+  pageSize: 50,
+  repPage: 1,
+  reelsPage: 1,
+  pendingPage: 1,
+  activeSongId: null,
+  activeLyricsRec: null,
+  lyricsReqSeq: 0,
+  lyricsFontPx: (() => {
+    try {
+      const n = parseFloat(localStorage.getItem(STORAGE_LYR_FONT) || "14.5");
+      return (n >= 12 && n <= 24) ? n : 14.5;
+    } catch (e) { return 14.5; }
+  })(),
+  lastUpdated: null
+};
+
+// ============================================================================
+// CONFIG & AUTO-MIGRATION TO PERMANENT ROOT FILENAMES + INDEXEDDB CACHES
+// ============================================================================
+function getConfig() {
+  let c = {};
+  try { c = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}"); } catch (e) {}
+  let changed = false;
+
+  let vaultName = (c.vaultName || DEFAULT_LINKS.vaultName).trim();
+  if (vaultName === "Nambik_Vocal_Vault_v3_1" || vaultName === "Nambik_Vocal_Vault_v3_2") {
+    vaultName = "Nambik_Vocal_Vault";
+    c.vaultName = vaultName;
+    changed = true;
+  }
+  let stageUrl = (c.stageUrl || DEFAULT_LINKS.stageUrl).trim();
+  if (/^Nambik_Stage_Studio_v6_[0-9_]+\.html$/i.test(stageUrl)) {
+    stageUrl = DEFAULT_LINKS.stageUrl;
+    c.stageUrl = stageUrl;
+    changed = true;
+  }
+  if (changed) {
+    try { localStorage.setItem(STORAGE_CFG, JSON.stringify(c)); } catch (e) {}
+  }
+
+  return {
+    url: (c.url || DEFAULT_LINKS.apiUrl).trim(),
+    pin: (c.pin || "").trim(),
+    vaultName,
+    stageUrl
+  };
+}
+
+function saveConfigPatch(patch) {
+  const cur = getConfig();
+  const merged = Object.assign({}, cur, patch);
+  localStorage.setItem(STORAGE_CFG, JSON.stringify(merged));
+}
+
+function openIdb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function openLyricsIdb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+    const req = indexedDB.open(IDB_LYR_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_LYR_STORE)) {
+        req.result.createObjectStore(IDB_LYR_STORE, { keyPath: "song_id" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGet(key) {
+  const db = await openIdb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readonly");
+    const req = tx.objectStore(IDB_STORE).get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSet(key, val) {
+  const db = await openIdb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put(val, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function idbGetLyrics(songId) {
+  try {
+    const db = await openLyricsIdb();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(IDB_LYR_STORE, "readonly");
+      const req = tx.objectStore(IDB_LYR_STORE).get(songId);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  } catch (e) { return null; }
+}
+
+async function idbPutLyrics(rec) {
+  try {
+    const db = await openLyricsIdb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_LYR_STORE, "readwrite");
+      tx.objectStore(IDB_LYR_STORE).put(rec);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+}
+
+async function idbDeleteLyrics(songId) {
+  try {
+    const db = await openLyricsIdb();
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_LYR_STORE, "readwrite");
+      tx.objectStore(IDB_LYR_STORE).delete(songId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch (e) {}
+}
+
+async function clearIdbCache() {
+  try {
+    const db = await openIdb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+  try {
+    const ldb = await openLyricsIdb();
+    await new Promise((resolve, reject) => {
+      const tx = ldb.transaction(IDB_LYR_STORE, "readwrite");
+      tx.objectStore(IDB_LYR_STORE).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+  toast("Metadata & Lyrics caches cleared");
+  if (STATE.unlocked) pullLiveFromCloud(true);
+}
+
+async function saveSnapshotToIdb() {
+  try {
+    const cleanSongs = STATE.songs.map(s => {
+      const c = Object.assign({}, s);
+      delete c._hay;
+      return c;
+    });
+    await idbSet(IDB_KEY, {
+      songs: cleanSongs,
+      compilations: STATE.compilations,
+      reels: STATE.reels,
+      schedule: STATE.schedule,
+      lov: STATE.lov,
+      conflicts: STATE.conflicts,
+      syncCounts: STATE.syncCounts,
+      timestamp: STATE.lastUpdated || new Date().toISOString()
+    });
+  } catch (e) {
+    console.warn("IDB save skipped:", e);
+  }
+}
+
+// ============================================================================
+// SHARDED OBSIDIAN PATH BUILDER (1:1 MATCH WITH nambik_pull_sync.js)
+// ============================================================================
+function sanitizeFilename(title, songId) {
+  const clean = String(title || songId)
+    .replace(/[\\/:*?"<>|#^\[\]]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return clean || songId;
+}
+
+function computeBucketName(songId, bucketSize) {
+  const size = Math.max(100, Number(bucketSize) || 500);
+  const m = String(songId || "").trim().match(/^([A-Z]+-[A-Z]+)-(\d+)$/);
+  if (!m) return "MISC_0001-0500";
+  const prefix = m[1];
+  const num = Math.max(1, parseInt(m[2], 10));
+  const start = Math.floor((num - 1) / size) * size + 1;
+  const end = start + size - 1;
+  const pad = end >= 10000 ? 5 : 4;
+  return `${prefix}_${String(start).padStart(pad, "0")}-${String(end).padStart(pad, "0")}`;
+}
+
+function buildObsidianSongUri(song) {
+  const cfg = getConfig();
+  const lang = String(song.language || "Other").trim() || "Other";
+  const bucket = computeBucketName(song.song_id, 500);
+  const fname = sanitizeFilename(song.title, song.song_id);
+  const relPath = `02_Songs/${lang}/${bucket}/${fname}.md`;
+  return `obsidian://open?vault=${encodeURIComponent(cfg.vaultName)}&file=${encodeURIComponent(relPath)}`;
+}
+
+// ============================================================================
+// SEARCH NORMALIZATION & ALIASES
+// ============================================================================
+function normSearch(str) {
+  let s = String(str || "").toLowerCase();
+  try {
+    s = s.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, ch => ch.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+  } catch (e) {}
+  return s.replace(/[.\-_'"’‘`()\[\]{},;:!?/\\|•—–]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function indexSong(s) {
+  const raw = [
+    s.song_id, s.title, s.language, s.main_singers, s.composer, s.lyricist,
+    s.film_album, s.raaga_or_scale, s.taal, s.my_key, s.original_key,
+    s.genres, s.vibe_energy, s.events, s.song_origin, s.stage_status,
+    s.reel_status, s.set_slot, s.repertoire_tier, s.quick_cues_sargam, s.music_label
+  ].join(" ");
+  let norm = normSearch(raw);
+  if (norm.includes("balasubrahmanyam")) norm += " spb s p b";
+  if (norm.includes("sreenivas") || norm.includes("srinivas")) norm += " pbs p b s";
+  if (norm.includes("r d burman")) norm += " rd rdb pancham";
+  if (norm.includes("s d burman")) norm += " sd sdb";
+  if (norm.includes("c ashwath")) norm += " ashwath cashwath";
+  if (norm.includes("rajkumar")) norm += " annavru dr raj";
+  if (norm.includes("a r rahman")) norm += " arr rahman";
+  s._hay = norm;
+  return s;
+}
+
+function matchesQuery(song, queryNorm) {
+  if (!queryNorm) return true;
+  const hay = song._hay || "";
+  const compactHay = hay.replace(/\s+/g, "");
+  const tokens = queryNorm.split(" ").filter(Boolean);
+  return tokens.every(tok => hay.includes(tok) || (tok.length >= 3 && compactHay.includes(tok)));
+}
+
+function getLov(key) {
+  const live = STATE.lov && STATE.lov[key];
+  if (Array.isArray(live) && live.length > 0) return live;
+  return DEFAULT_LOVS[key] || [];
+}
+
+function unpackCompactMatrix(headers, rows) {
+  const out = new Array(rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const obj = {};
+    for (let j = 0; j < headers.length; j++) {
+      if (headers[j]) obj[headers[j]] = r[j] || "";
+    }
+    out[i] = indexSong(obj);
+  }
+  return out;
+}
+
+// ============================================================================
+// NETWORK BRIDGE (ALL AUTH OVER POST — ZERO PIN IN URLs!)
+// ============================================================================
+async function postBridge(action, extra, overridePin) {
+  const cfg = getConfig();
+  const pin = overridePin !== undefined ? overridePin : STATE.pin;
+  if (!cfg.url) throw new Error("Bridge URL missing");
+  if (!pin) throw new Error("Passcode missing");
+  const resp = await fetch(cfg.url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action, pin }, extra || {}))
+  });
+  return await resp.json();
+}
+
+async function refreshPublicSummary() {
+  const cfg = getConfig();
+  if (!cfg.url) return;
+  try {
+    const resp = await fetch(`${cfg.url}?action=publicSummary`);
+    const data = await resp.json();
+    if (data && data.ok && data.summary) {
+      STATE.summary = data.summary;
+      renderPublicLockScreen(data.summary);
+    }
+  } catch (e) {
+    document.getElementById("pubLangBars").innerHTML = `<div class="small-muted">Offline — enter your passcode to open cached IndexedDB snapshot.</div>`;
+  }
+}
+
+function renderPublicLockScreen(s) {
+  if (!s) return;
+  document.getElementById("pubKpis").innerHTML = `
+    <div class="pkpi"><div class="lbl">Total Repertoire</div><div class="val c-gold">${(s.totalSongs || 0).toLocaleString()}</div></div>
+    <div class="pkpi"><div class="lbl">Stage Ready</div><div class="val c-green">${(s.stageReady || 0).toLocaleString()}</div></div>
+    <div class="pkpi"><div class="lbl">Reels Active</div><div class="val c-purple">${(s.reelsActive || 0).toLocaleString()}</div></div>
+    <div class="pkpi"><div class="lbl">Sets &amp; Medleys</div><div class="val c-blue">${(s.compilations || 0).toLocaleString()}</div></div>
+  `;
+  const langs = Object.entries(s.byLanguage || {}).sort((a, b) => b[1] - a[1]);
+  const maxV = langs.length ? langs[0][1] : 1;
+  document.getElementById("pubLangBars").innerHTML =
+    `<div style="font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Language Distribution</div>` +
+    langs.map(([l, c]) => `
+      <div class="bar-row">
+        <div class="bar-lbl">${esc(l)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c / maxV * 100)}%"></div></div>
+        <div class="bar-num">${c}</div>
+      </div>
+    `).join("");
+}
+
+function togglePinVis() {
+  const inp = document.getElementById("pinInput");
+  const btn = document.getElementById("togglePinBtn");
+  const showing = inp.type === "text";
+  inp.type = showing ? "password" : "text";
+  btn.textContent = showing ? "Show" : "Hide";
+}
+
+function formatRefreshStatusToast(prefix) {
+  const sc = STATE.syncCounts || {};
+  const pendObs = (sc.pending_sync || 0) + (sc.new_card || 0);
+  const conf = sc.sync_conflict || 0;
+  let msg = `${prefix} ${STATE.songs.length.toLocaleString()} songs from Sheet`;
+  if (pendObs > 0) msg += ` • ${pendObs} pending Obsidian pull`;
+  if (conf > 0) msg += ` • ${conf} conflict${conf === 1 ? "" : "s"}`;
+  if (pendObs === 0 && conf === 0) msg += ` • All synced`;
+  return msg;
+}
+
+async function attemptUnlock(autoPin) {
+  const pin = (autoPin !== undefined ? autoPin : document.getElementById("pinInput").value).trim();
+  const errEl = document.getElementById("pinErr");
+  errEl.textContent = "";
+  if (!pin) { errEl.textContent = "Please enter your app passcode."; return; }
+
+  const btn = document.getElementById("btnUnlock");
+  btn.disabled = true; btn.textContent = "Verifying...";
+  errEl.style.color = "var(--gold)";
+  errEl.textContent = "Connecting to Intake Sheet via POST...";
+
+  try {
+    const data = await postBridge("getAll", { format: "compact" }, pin);
+    if (!data || !data.ok) {
+      errEl.style.color = "var(--rose)";
+      errEl.textContent = (data && data.error) || "Invalid passcode.";
+      return;
+    }
+
+    STATE.pin = pin;
+    STATE.isLive = true;
+    const remember = autoPin !== undefined ? true : document.getElementById("rememberPinChk").checked;
+    if (remember) saveConfigPatch({ pin });
+    else saveConfigPatch({ pin: "" });
+
+    hydrateApp(data);
+    await saveSnapshotToIdb();
+    showUnlocked();
+    if (autoPin === undefined) toast(formatRefreshStatusToast("Loaded"));
+  } catch (e) {
+    const cached = await idbGet(IDB_KEY).catch(() => null);
+    const cfg = getConfig();
+    if (cached && Array.isArray(cached.songs) && cfg.pin && cfg.pin === pin) {
+      STATE.pin = pin;
+      STATE.isLive = false;
+      hydrateApp(cached);
+      showUnlocked();
+      toast("Offline mode: loaded IndexedDB snapshot");
+    } else {
+      errEl.style.color = "var(--rose)";
+      errEl.textContent = "Connection error: " + e.message;
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = "Unlock Repertoire";
+  }
+}
+
+async function pullLiveFromCloud(showToast) {
+  const btn = document.getElementById("btnRefresh");
+  btn.disabled = true; btn.textContent = "…";
+  try {
+    const data = await postBridge("getAll", { format: "compact" });
+    if (!data || !data.ok) throw new Error((data && data.error) || "Refresh failed");
+    STATE.isLive = true;
+    hydrateApp(data);
+    await saveSnapshotToIdb();
+    if (showToast) toast(formatRefreshStatusToast("Refreshed"));
+  } catch (e) {
+    STATE.isLive = false;
+    updateSyncBanner("Offline / Error: " + e.message);
+    if (showToast) toast("Refresh failed: " + e.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = "↻";
+  }
+}
+
+function hydrateApp(data) {
+  if (data.format === "compact" && Array.isArray(data.headers) && Array.isArray(data.rows)) {
+    STATE.songs = unpackCompactMatrix(data.headers, data.rows);
+  } else {
+    STATE.songs = (data.songs || []).map(indexSong);
+  }
+  STATE.compilations = data.compilations || [];
+  STATE.reels = data.reels || [];
+  STATE.schedule = data.schedule || [];
+  STATE.lov = data.lov || {};
+  STATE.conflicts = data.conflicts || {};
+  STATE.lastUpdated = data.timestamp || new Date().toISOString();
+  STATE.unlocked = true;
+
+  populateDropdowns();
+  renderQuickLinks();
+  recomputeAndRenderAll();
+}
+
+function recomputeAndRenderAll() {
+  STATE.syncCounts = computeSyncCounts(STATE.songs);
+  updateSyncBanner();
+  renderSyncPills();
+  renderKpisAndLangs();
+  renderRepertoire();
+  renderReelsTab();
+  renderPlanner();
+  renderSets();
+  renderSyncTab();
+}
+
+function showUnlocked() {
+  document.getElementById("lockView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  document.getElementById("pinInput").value = "";
+}
+
+function lockApp() {
+  STATE.unlocked = false;
+  STATE.pin = "";
+  saveConfigPatch({ pin: "" });
+  stopDrone();
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("lockView").classList.remove("hidden");
+  renderPublicLockScreen(computeSummaryFromSongs());
+}
+
+function computeSyncCounts(songs) {
+  const c = { card_synced: 0, pending_sync: 0, new_card: 0, sync_conflict: 0 };
+  for (let i = 0; i < songs.length; i++) {
+    const st = songs[i].sync_status;
+    if (c.hasOwnProperty(st)) c[st]++;
+  }
+  return c;
+}
+
+function computeSummaryFromSongs() {
+  const byLang = {};
+  let stageReady = 0, stageLearning = 0, reelsReady = 0, reelsInProgress = 0, reelsPublished = 0;
+  for (let i = 0; i < STATE.songs.length; i++) {
+    const s = STATE.songs[i];
+    const l = s.language || "Other";
+    byLang[l] = (byLang[l] || 0) + 1;
+    if (s.stage_status === "5-Stage Ready") stageReady++;
+    if (s.stage_status === "3-Learning" || s.stage_status === "4-In Progress") stageLearning++;
+    if (s.reel_status === "3-Ready to Record") reelsReady++;
+    if (s.reel_status === "4-In Progress") reelsInProgress++;
+    if (s.reel_status === "5-Published") reelsPublished++;
+  }
+  return {
+    totalSongs: STATE.songs.length,
+    stageReady, stageLearning, reelsReady, reelsInProgress, reelsPublished,
+    reelsActive: reelsReady + reelsInProgress + reelsPublished,
+    compilations: STATE.compilations.length,
+    byLanguage: byLang
+  };
+}
+
+function updateSyncBanner(errText) {
+  const dot = document.getElementById("syncDot");
+  const txt = document.getElementById("syncStatusText");
+  if (errText) {
+    dot.className = "dot err";
+    txt.textContent = errText;
+    return;
+  }
+  const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  if (STATE.isLive) {
+    dot.className = "dot";
+    txt.textContent = `Live • ${STATE.songs.length.toLocaleString()} songs • ${timeStr}`;
+  } else {
+    dot.className = "dot warn";
+    txt.textContent = `IndexedDB Cache (${STATE.songs.length.toLocaleString()} songs)`;
+  }
+}
+
+function renderQuickLinks() {
+  const cfg = getConfig();
+  const links = [
+    { label: "🎼 Nambik LyricLab", href: cfg.stageUrl },
+    { label: "📑 Intake Sheet", href: DEFAULT_LINKS.sheetUrl },
+    { label: "✈️ Flight Deck PDF", href: DEFAULT_LINKS.flightDeckUrl },
+    { label: "📘 Master Handbook", href: DEFAULT_LINKS.handbookUrl },
+    { label: "📁 Architecture v3", href: DEFAULT_LINKS.archUrl },
+    { label: "🎵 Drive Assets", href: DEFAULT_LINKS.assetsUrl },
+    { label: "📖 Obsidian Vault", href: "obsidian://open?vault=" + encodeURIComponent(cfg.vaultName) }
+  ];
+  document.getElementById("quickLinksBar").innerHTML = links.map(l =>
+    `<a class="qlink" href="${esc(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ''}>${l.label}</a>`
+  ).join("");
+}
+
+function renderSyncPills() {
+  const sc = STATE.syncCounts;
+  const pendingTotal = sc.pending_sync + sc.new_card;
+  document.getElementById("syncTabBadge").textContent = (pendingTotal + sc.sync_conflict).toLocaleString();
+  document.getElementById("setsTabCount").textContent = STATE.compilations.length.toLocaleString();
+
+  const pills = [
+    { key: "", cls: "", label: `All (${STATE.songs.length.toLocaleString()})` },
+    { key: "card_synced", cls: "synced", label: `Synced: ${sc.card_synced.toLocaleString()}` },
+    { key: "pending_sync", cls: "pending", label: `Pending: ${sc.pending_sync.toLocaleString()}` },
+    { key: "new_card", cls: "newcard", label: `New: ${sc.new_card.toLocaleString()}` },
+    { key: "sync_conflict", cls: "conflict", label: `Conflicts: ${sc.sync_conflict.toLocaleString()}` }
+  ];
+  document.getElementById("syncPills").innerHTML = pills.map(p =>
+    `<button class="spill ${p.cls} ${STATE.syncFilter === p.key ? "active" : ""}" onclick="setSyncFilter('${p.key}')">${p.label}</button>`
+  ).join("");
+}
+
+function setSyncFilter(val) {
+  STATE.syncFilter = val;
+  STATE.repPage = 1;
+  switchTab("repertoire");
+  renderSyncPills();
+  renderRepertoire();
+}
+
+function renderKpisAndLangs() {
+  const s = computeSummaryFromSongs();
+  const sc = STATE.syncCounts;
+  const missingRef = STATE.songs.filter(x => !x.ref_link).length;
+  const pendingTotal = sc.pending_sync + sc.new_card;
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi" onclick="quickFilter('all')"><div class="lbl">Total Songs</div><div class="val c-gold">${s.totalSongs.toLocaleString()}</div><div class="hint">${sc.card_synced.toLocaleString()} synced${pendingTotal ? ` • ${pendingTotal} pending` : ""}</div></div>
+    <div class="kpi" onclick="quickFilter('stageReady')"><div class="lbl">Stage Ready</div><div class="val c-green">${s.stageReady.toLocaleString()}</div><div class="hint">${s.stageLearning.toLocaleString()} learning / active</div></div>
+    <div class="kpi" onclick="switchTab('reels')"><div class="lbl">Reels Active</div><div class="val c-purple">${s.reelsActive.toLocaleString()}</div><div class="hint">${s.reelsReady} ready • ${s.reelsInProgress} in prog</div></div>
+    <div class="kpi" onclick="quickFilter('missingRef')"><div class="lbl">Missing YT Link</div><div class="val c-rose">${missingRef.toLocaleString()}</div><div class="hint">Tap to fill quickly</div></div>
+  `;
+
+  const langs = [["All", s.totalSongs], ...Object.entries(s.byLanguage).sort((a, b) => b[1] - a[1])];
+  document.getElementById("langStrip").innerHTML = langs.map(([l, c]) =>
+    `<div class="pill ${STATE.langFilter === l ? "active" : ""}" onclick="setLang('${esc(l)}')">${esc(l)} (${c.toLocaleString()})</div>`
+  ).join("");
+}
+
+function setLang(l) {
+  STATE.langFilter = l;
+  STATE.repPage = 1;
+  renderKpisAndLangs();
+  switchTab("repertoire");
+  renderRepertoire();
+}
+
+function quickFilter(mode) {
+  resetFilters(true);
+  if (mode === "stageReady") document.getElementById("fStage").value = "5-Stage Ready";
+  if (mode === "missingRef") document.getElementById("fRef").value = "missing";
+  switchTab("repertoire");
+  renderKpisAndLangs();
+  renderSyncPills();
+  renderRepertoire();
+}
+
+function populateDropdowns() {
+  const fill = (id, arr, firstLabel) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = (firstLabel !== null ? `<option value="">${firstLabel}</option>` : "") +
+      (arr || []).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    if (prev && (arr || []).includes(prev)) el.value = prev;
+  };
+  fill("fStage", getLov("Stage Status"), "All Stage Status");
+  fill("fReel", getLov("Reel Status"), "All Reel Status");
+  fill("fSlot", getLov("Set Slot"), "All Set Slots");
+  fill("fLoad", getLov("Vocal Load"), "All Vocal Loads");
+  fill("cLang", getLov("Language Name"), null);
+  fill("cOrigin", getLov("Song Origin"), null);
+  fill("cKey", getLov("My Vocal Key"), null);
+  fill("cSlot", getLov("Set Slot"), null);
+  fill("cStage", getLov("Stage Status"), null);
+  fill("cReel", getLov("Reel Status"), null);
+}
+
+// ============================================================================
+// REPERTOIRE SEARCH, SORT & TRUE PAGE PAGINATION (50 / 100 PER PAGE)
+// ============================================================================
+let searchTimer = null;
+function onSearchInput() {
+  const val = document.getElementById("qSearch").value;
+  document.getElementById("qClearBtn").classList.toggle("hidden", !val);
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { STATE.repPage = 1; renderRepertoire(); }, 180);
+}
+function onSearchKeyup(ev) {
+  if (ev.key === "Enter") {
+    document.getElementById("qSearch").blur();
+    clearTimeout(searchTimer);
+    STATE.repPage = 1;
+    renderRepertoire();
+  }
+}
+function clearSearchOnly() {
+  document.getElementById("qSearch").value = "";
+  document.getElementById("qClearBtn").classList.add("hidden");
+  STATE.repPage = 1;
+  renderRepertoire();
+}
+function clearFiltersKeepQuery() {
+  STATE.langFilter = "All";
+  STATE.syncFilter = "";
+  ["fStage", "fReel", "fSlot", "fLoad", "fRef"].forEach(id => document.getElementById(id).value = "");
+  STATE.repPage = 1;
+  renderKpisAndLangs();
+  renderSyncPills();
+  renderRepertoire();
+}
+function resetFilters(silent) {
+  STATE.langFilter = "All";
+  STATE.syncFilter = "";
+  ["qSearch", "fStage", "fReel", "fSlot", "fLoad", "fRef"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("qClearBtn").classList.add("hidden");
+  document.getElementById("fSort").value = "id";
+  STATE.repPage = 1;
+  if (!silent) { renderKpisAndLangs(); renderSyncPills(); renderRepertoire(); }
+}
+function resetPageAndRender() {
+  STATE.repPage = 1;
+  renderRepertoire();
+}
+function changePageSize(val) {
+  STATE.pageSize = Math.max(20, parseInt(val, 10) || 50);
+  STATE.repPage = 1;
+  STATE.reelsPage = 1;
+  STATE.pendingPage = 1;
+  renderRepertoire();
+  renderReelsTab();
+  renderSyncTab();
+}
+
+function buildPagerHtml(curPage, totalItems, pageSize, goFnName) {
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  if (totalPages <= 1) return "";
+  const pages = new Set([1, totalPages, curPage - 1, curPage, curPage + 1].filter(p => p >= 1 && p <= totalPages));
+  const sorted = [...pages].sort((a, b) => a - b);
+  let btns = `<button class="btn btn-sm" ${curPage <= 1 ? "disabled" : ""} onclick="${goFnName}(${curPage - 1})">← Prev</button>`;
+  let prev = 0;
+  for (const p of sorted) {
+    if (prev && p - prev > 1) btns += `<span class="page-ellipsis">…</span>`;
+    btns += `<button class="page-num ${p === curPage ? "active" : ""}" onclick="${goFnName}(${p})">${p}</button>`;
+    prev = p;
+  }
+  btns += `<button class="btn btn-sm" ${curPage >= totalPages ? "disabled" : ""} onclick="${goFnName}(${curPage + 1})">Next →</button>`;
+  btns += `<span class="small-muted" style="margin-left:6px;">Page ${curPage} of ${totalPages}</span>`;
+  return btns;
+}
+
+function goRepPage(p) {
+  STATE.repPage = p;
+  renderRepertoire();
+  document.getElementById("tab-repertoire").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function goReelsPage(p) {
+  STATE.reelsPage = p;
+  renderReelsTab();
+  document.getElementById("tab-reels").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function goPendingPage(p) {
+  STATE.pendingPage = p;
+  renderSyncTab();
+}
+
+function syncBadgeHtml(st) {
+  const map = {
+    card_synced: ["b-stage-ready", "synced"],
+    pending_sync: ["b-amber", "pending_sync"],
+    new_card: ["b-learning", "new_card"],
+    sync_conflict: ["b-warn", "conflict"]
+  };
+  const [cls, lbl] = map[st] || ["", st || "—"];
+  return `<span class="badge ${cls}">${esc(lbl)}</span>`;
+}
+
+// Compact decluttered 5-button song card
+function buildSongCardHtml(s) {
+  const cfg = getConfig();
+  const stageCls = s.stage_status === "5-Stage Ready" ? "b-stage-ready" : (s.stage_status === "3-Learning" || s.stage_status === "4-In Progress" ? "b-learning" : "");
+  const reelActive = ["3-Ready to Record", "4-In Progress", "5-Published"].includes(s.reel_status);
+  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
+  const listenBtn = s.ref_link
+    ? `<a class="act-btn act-green" href="${esc(s.ref_link)}" target="_blank" rel="noopener" aria-label="Listen on YouTube">Listen</a>`
+    : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener" aria-label="Find on YouTube">Find YT</a>`;
+  const stageHref = cfg.stageUrl + "?song=" + encodeURIComponent(s.song_id);
+  const obsHref = buildObsidianSongUri(s);
+  const driveBtn = s.media_link
+    ? `<a class="act-btn" href="${esc(s.media_link)}" target="_blank" rel="noopener" aria-label="Open Drive Folder">Drive</a>`
+    : `<button type="button" class="act-btn act-teal" onclick="createDriveFolder('${esc(s.song_id)}')" aria-label="Create Sharded Drive Folder">+ Drive</button>`;
+
+  return `
+  <article class="card">
+    <div class="card-open-zone" onclick="openSongModal('${esc(s.song_id)}','read')">
+      <div class="card-top-row">
+        <div class="card-id">${esc(s.song_id)} • ${esc(s.language || "")}</div>
+        <div class="card-top-badges">
+          ${s.my_key ? `<span class="badge b-key">${esc(s.my_key)}</span>` : ""}
+          ${syncBadgeHtml(s.sync_status)}
+        </div>
+      </div>
+      <div class="card-title">${esc(s.title)}</div>
+      <div class="card-sub">${esc(s.main_singers || "—")}${s.film_album ? " • " + esc(s.film_album) : ""}</div>
+      <div class="badges">
+        ${s.stage_status ? `<span class="badge ${stageCls}">Stage: ${esc(s.stage_status)}</span>` : ""}
+        ${s.reel_status && s.reel_status !== "0-Not Planned" ? `<span class="badge ${reelActive ? "b-reel" : ""}">Reel: ${esc(s.reel_status)}</span>` : ""}
+        ${s.set_slot ? `<span class="badge">${esc(s.set_slot)}</span>` : ""}
+      </div>
+    </div>
+    <div class="card-actions">
+      ${listenBtn}
+      <button type="button" class="act-btn act-gold" onclick="openSongModal('${esc(s.song_id)}','edit')" aria-label="Edit Song">Edit</button>
+      <a class="act-btn act-blue" href="${esc(stageHref)}" aria-label="Open Nambik LyricLab">Stage</a>
+      <a class="act-btn act-purple" href="${esc(obsHref)}" aria-label="Open in Obsidian">Obsidian</a>
+      ${driveBtn}
+    </div>
+  </article>`;
+}
+
+function renderRepertoire() {
+  const qRaw = document.getElementById("qSearch").value.trim();
+  const qNorm = normSearch(qRaw);
+  const fStage = document.getElementById("fStage").value;
+  const fReel = document.getElementById("fReel").value;
+  const fSlot = document.getElementById("fSlot").value;
+  const fLoad = document.getElementById("fLoad").value;
+  const fRef = document.getElementById("fRef").value;
+  const fSort = document.getElementById("fSort").value;
+  const hasExtraFilters = STATE.langFilter !== "All" || !!STATE.syncFilter || !!(fStage || fReel || fSlot || fLoad || fRef);
+
+  let list = STATE.songs.filter(s => {
+    if (STATE.langFilter !== "All" && s.language !== STATE.langFilter) return false;
+    if (STATE.syncFilter && s.sync_status !== STATE.syncFilter) return false;
+    if (fStage && s.stage_status !== fStage) return false;
+    if (fReel && s.reel_status !== fReel) return false;
+    if (fSlot && s.set_slot !== fSlot) return false;
+    if (fLoad && s.vocal_load !== fLoad) return false;
+    if (fRef === "missing" && s.ref_link) return false;
+    if (fRef === "has" && !s.ref_link) return false;
+    if (qNorm && !matchesQuery(s, qNorm)) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (fSort === "title") return (a.title || "").localeCompare(b.title || "");
+    if (fSort === "practiced") return (b.last_practiced || "").localeCompare(a.last_practiced || "");
+    if (fSort === "least_practiced") return (a.last_practiced || "0000-00-00").localeCompare(b.last_practiced || "0000-00-00");
+    if (fSort === "bpm") return (parseFloat(a.bpm) || 999) - (parseFloat(b.bpm) || 999);
+    if (fSort === "stage") return (b.stage_status || "").localeCompare(a.stage_status || "");
+    return (a.song_id || "").localeCompare(b.song_id || "");
+  });
+
+  STATE.filtered = list;
+  const totalPages = Math.max(1, Math.ceil(list.length / STATE.pageSize));
+  if (STATE.repPage > totalPages) STATE.repPage = totalPages;
+  const start = (STATE.repPage - 1) * STATE.pageSize;
+  const slice = list.slice(start, start + STATE.pageSize);
+
+  const rangeStr = list.length ? `${start + 1}–${start + slice.length} of ${list.length.toLocaleString()}` : "0";
+  document.getElementById("resCount").textContent =
+    `Showing ${rangeStr} (${STATE.songs.length.toLocaleString()} total)` +
+    (STATE.syncFilter ? ` • ${STATE.syncFilter}` : "") +
+    (qRaw ? ` • "${qRaw}"` : "");
+
+  const grid = document.getElementById("cardsGrid");
+  if (slice.length) {
+    grid.innerHTML = slice.map(buildSongCardHtml).join("");
+  } else {
+    let hintHtml = `No songs match these filters.`;
+    if (qNorm && hasExtraFilters) {
+      const globalMatches = STATE.songs.filter(s => matchesQuery(s, qNorm)).length;
+      if (globalMatches > 0) {
+        hintHtml = `No matches inside current filter, but found <strong>${globalMatches}</strong> matches across All Songs.<br><br><button class="btn btn-gold btn-sm" onclick="clearFiltersKeepQuery()">Show ${globalMatches} Matches Across All Songs</button>`;
+      }
+    }
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">${hintHtml}</div>`;
+  }
+
+  const pagerEl = document.getElementById("repPager");
+  const pagerHtml = buildPagerHtml(STATE.repPage, list.length, STATE.pageSize, "goRepPage");
+  pagerEl.innerHTML = pagerHtml;
+  pagerEl.classList.toggle("hidden", !pagerHtml);
+}
+
+// ============================================================================
+// WEEKEND REELS, PLANNER, SETS & SYNC TABS
+// ============================================================================
+function getPreRecKey() { return "nambik_prerec_" + new Date().toISOString().slice(0, 10); }
+function getPreRecState() { try { return JSON.parse(localStorage.getItem(getPreRecKey()) || "[]"); } catch { return []; } }
+function togglePreRec(idx) {
+  const cur = new Set(getPreRecState());
+  if (cur.has(idx)) cur.delete(idx); else cur.add(idx);
+  localStorage.setItem(getPreRecKey(), JSON.stringify([...cur]));
+  renderPreRec();
+}
+function resetPreRec() { localStorage.removeItem(getPreRecKey()); renderPreRec(); }
+function renderPreRec() {
+  const checked = new Set(getPreRecState());
+  const badge = document.getElementById("preRecBadge");
+  badge.textContent = `${checked.size}/${PRERECORD_CHECKS.length} Ready`;
+  badge.className = "badge " + (checked.size === PRERECORD_CHECKS.length ? "b-stage-ready" : "b-warn");
+  document.getElementById("preRecGrid").innerHTML = PRERECORD_CHECKS.map((txt, i) => `
+    <label class="chk-item ${checked.has(i) ? "done" : ""}">
+      <input type="checkbox" ${checked.has(i) ? "checked" : ""} onchange="togglePreRec(${i})">
+      <span>${esc(txt)}</span>
+    </label>
+  `).join("");
+}
+
+function renderReelsTab() {
+  renderPreRec();
+  const active = STATE.songs.filter(s => ["3-Ready to Record", "4-In Progress", "5-Published"].includes(s.reel_status));
+  document.getElementById("reelsCountLabel").textContent = `Active Reel Queue (${active.length.toLocaleString()} songs)`;
+  const totalPages = Math.max(1, Math.ceil(active.length / STATE.pageSize));
+  if (STATE.reelsPage > totalPages) STATE.reelsPage = totalPages;
+  const start = (STATE.reelsPage - 1) * STATE.pageSize;
+  const slice = active.slice(start, start + STATE.pageSize);
+  document.getElementById("reelsCards").innerHTML = slice.length
+    ? slice.map(buildSongCardHtml).join("")
+    : `<div class="panel small-muted" style="grid-column:1/-1;text-align:center;">No reels currently active.</div>`;
+
+  const rpEl = document.getElementById("reelsPager");
+  const rpHtml = buildPagerHtml(STATE.reelsPage, active.length, STATE.pageSize, "goReelsPage");
+  rpEl.innerHTML = rpHtml;
+  rpEl.classList.toggle("hidden", !rpHtml);
+
+  document.getElementById("reelsTrackerList").innerHTML = STATE.reels.length
+    ? STATE.reels.map(r => `
+      <div class="plan-row">
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--purple);">${esc(r.reel_id)} • ${esc(r.song_id)} • ${esc(r.platform || "IG-Reels")}</div>
+          <div style="font-weight:700;">${esc(r.title)}</div>
+          <div class="small-muted">${esc(r.notes || "")}</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="badge b-reel">${esc(r.status || "Planned")}</span>
+          ${r.song_id ? `<button class="btn btn-sm" onclick="openSongModal('${esc(r.song_id)}','read')">Open Card</button>` : ""}
+        </div>
+      </div>`).join("")
+    : `<div class="small-muted">No rows in Reels_Tracker yet.</div>`;
+}
+
+function renderPlanner() {
+  const todayDow = new Date().getDay();
+  document.getElementById("riyaazStrip").innerHTML = RIYAAZ_WEEK.map(d => `
+    <div class="day-card ${d.forge ? "forge" : ""} ${d.dow === todayDow ? "today" : ""}">
+      <div class="d-name"><span>${d.label}</span>${d.dow === todayDow ? '<span class="badge b-key">TODAY</span>' : ""}</div>
+      <div class="d-theme">${d.theme}</div>
+      <div class="d-desc">${d.desc}</div>
+    </div>
+  `).join("");
+
+  const pf = document.getElementById("planFilter").value;
+  const rows = STATE.schedule.filter(p => {
+    if (pf === "Weekly" || pf === "Monthly") return p.period_type === pf;
+    if (pf === "Planned") return p.status !== "Done";
+    if (pf === "Done") return p.status === "Done";
+    return true;
+  });
+
+  document.getElementById("planList").innerHTML = rows.length
+    ? rows.map(p => `
+      <div class="plan-row ${p.status === "Done" ? "done" : ""}">
+        <div style="flex:1;min-width:210px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:3px;">
+            <span class="badge b-key">${esc(p.period_type || "Weekly")}</span>
+            <span class="badge">${esc(p.target_date || "—")}</span>
+            <span class="badge b-reel">${esc(p.goal_type || "Rehearsal")}</span>
+            <span class="small-muted" style="font-weight:700;">${esc(p.day_slot || "")}</span>
+          </div>
+          <div style="font-weight:800;font-size:13.8px;">${p.song_id ? `<span style="color:var(--gold);">${esc(p.song_id)}</span> — ` : ""}${esc(p.song_title || "General Session")}</div>
+          <div class="small-muted">${esc(p.notes || "")}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${p.song_id ? `<button class="btn btn-sm" onclick="openSongModal('${esc(p.song_id)}','read')">Card</button>` : ""}
+          <button class="btn btn-sm ${p.status === "Done" ? "btn-green" : "btn-gold"}" onclick="togglePlanDone('${esc(p.plan_id)}')">${p.status === "Done" ? "✓ Done" : "Mark Done"}</button>
+          <button class="btn btn-sm btn-rose" onclick="deletePlanItem('${esc(p.plan_id)}')">Delete</button>
+        </div>
+      </div>`).join("")
+    : `<div class="small-muted">No schedule items in this filter. Tap "+ Add Plan" to schedule your week or month.</div>`;
+}
+
+function populatePlanSongs() {
+  const q = normSearch(document.getElementById("pSongFilter").value);
+  const matches = STATE.songs.filter(s => !q || matchesQuery(s, q)).slice(0, 150);
+  document.getElementById("pSong").innerHTML = `<option value="">— No specific song (General Riyaaz) —</option>` +
+    matches.map(s => `<option value="${esc(s.song_id)}">${esc(s.song_id)} — ${esc(s.title)}</option>`).join("");
+}
+
+function openScheduleModal() {
+  document.getElementById("pDate").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("pSlot").value = "";
+  document.getElementById("pNotes").value = "";
+  document.getElementById("pSongFilter").value = "";
+  populatePlanSongs();
+  openModalById("scheduleModal", "scheduleModalBody");
+}
+
+async function saveScheduleItem() {
+  const sid = document.getElementById("pSong").value;
+  const songObj = STATE.songs.find(x => x.song_id === sid);
+  const payload = {
+    period_type: document.getElementById("pPeriod").value,
+    target_date: document.getElementById("pDate").value,
+    day_slot: document.getElementById("pSlot").value.trim() || document.getElementById("pPeriod").value,
+    song_id: sid,
+    song_title: songObj ? songObj.title : "Vocal Session",
+    goal_type: document.getElementById("pGoal").value,
+    status: "Planned",
+    notes: document.getElementById("pNotes").value.trim()
+  };
+  try {
+    const res = await postBridge("upsertSchedule", { payload });
+    if (!res.ok) throw new Error(res.error || "Failed");
+    STATE.schedule.push(res.item);
+    await saveSnapshotToIdb();
+    renderPlanner();
+    closeModal("scheduleModal");
+    toast("Schedule item committed to Google Sheets");
+  } catch (e) {
+    toast("Schedule save failed: " + e.message, true);
+  }
+}
+
+async function togglePlanDone(planId) {
+  const item = STATE.schedule.find(p => p.plan_id === planId);
+  if (!item) return;
+  item.status = item.status === "Done" ? "Planned" : "Done";
+  renderPlanner();
+  try {
+    await postBridge("upsertSchedule", { payload: item });
+    await saveSnapshotToIdb();
+    toast("Updated schedule status");
+  } catch (e) {
+    toast("Sync error: " + e.message, true);
+  }
+}
+
+async function deletePlanItem(planId) {
+  STATE.schedule = STATE.schedule.filter(p => p.plan_id !== planId);
+  renderPlanner();
+  try {
+    await postBridge("deleteSchedule", { plan_id: planId });
+    await saveSnapshotToIdb();
+    toast("Removed from Schedule_Planner");
+  } catch (e) {
+    toast("Delete failed: " + e.message, true);
+  }
+}
+
+function renderSets() {
+  document.getElementById("setsGrid").innerHTML = STATE.compilations.length
+    ? STATE.compilations.map(c => {
+      const ids = String(c.song_sequence || "").split("->").map(x => x.trim()).filter(Boolean);
+      const idPills = ids.map(id => `<button class="btn btn-sm" onclick="openSongModal('${esc(id)}','read')">${esc(id)}</button>`).join(" ");
+      return `
+      <article class="card">
+        <div class="card-id">${esc(c.compilation_id)} • ${esc(c.compilation_type)}</div>
+        <div class="card-title">${esc(c.title)}</div>
+        <div class="badges">
+          <span class="badge b-key">${esc(c.root_key || "C#")}</span>
+          <span class="badge">${esc(c.taal || "—")} • ${esc(c.est_duration_min || "—")}m</span>
+          <span class="badge b-reel">${esc(c.bhaava_rasa || "—")}</span>
+          <span class="badge">${esc(c.status || "1-Concept")}</span>
+        </div>
+        <div class="small-muted"><strong>BPM Arc:</strong> ${esc(c.bpm_arc || "—")}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0;">${idPills}</div>
+        <div class="small-muted"><strong>Transitions:</strong> ${esc(c.transition_notes || "—")}</div>
+      </article>`;
+    }).join("")
+    : `<div class="panel" style="grid-column:1/-1;text-align:center;">No compilations or medleys yet.</div>`;
+}
+
+function renderSyncTab() {
+  const conflicts = STATE.songs.filter(s => s.sync_status === "sync_conflict");
+  const cEl = document.getElementById("conflictList");
+  if (!conflicts.length) {
+    cEl.innerHTML = `<div style="color:var(--green);font-size:13px;font-weight:700;">✓ Zero sync conflicts!</div>`;
+  } else {
+    cEl.innerHTML = conflicts.map(s => {
+      const detail = STATE.conflicts && STATE.conflicts[s.song_id];
+      const diffs = (detail && Array.isArray(detail.diffs)) ? detail.diffs : [];
+      const diffTable = diffs.length
+        ? `<table class="diff-table"><thead><tr><th>Field</th><th>Sheet (Current)</th><th>Obsidian (Incoming)</th></tr></thead><tbody>` +
+          diffs.map(d => `<tr><td><strong>${esc(d.field)}</strong></td><td>${esc(d.sheet || "—")}</td><td style="color:var(--purple);">${esc(d.obsidian || "—")}</td></tr>`).join("") +
+          `</tbody></table>`
+        : `<div class="small-muted" style="margin:6px 0;">No stored diff details — run Push Current from Obsidian or choose Keep Sheet.</div>`;
+      return `
+      <div class="conflict-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div><strong>${esc(s.title)}</strong> <span class="card-id">(${esc(s.song_id)})</span></div>
+          <span class="badge b-warn">sync_conflict</span>
+        </div>
+        ${diffTable}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn btn-sm btn-gold" onclick="resolveConflict('${esc(s.song_id)}','sheet')">Keep Sheet (Queue Pull)</button>
+          ${diffs.length ? `<button class="btn btn-sm btn-green" onclick="resolveConflict('${esc(s.song_id)}','obsidian')">Accept Obsidian Version</button>` : ""}
+          <button class="btn btn-sm" onclick="openSongModal('${esc(s.song_id)}','read')">Open Card</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  const pending = STATE.songs.filter(s => s.sync_status === "new_card" || s.sync_status === "pending_sync");
+  document.getElementById("pendingQueueCount").textContent = pending.length.toLocaleString();
+  const totalPages = Math.max(1, Math.ceil(pending.length / STATE.pageSize));
+  if (STATE.pendingPage > totalPages) STATE.pendingPage = totalPages;
+  const start = (STATE.pendingPage - 1) * STATE.pageSize;
+  const slice = pending.slice(start, start + STATE.pageSize);
+  document.getElementById("pendingQueueGrid").innerHTML = slice.length
+    ? slice.map(buildSongCardHtml).join("")
+    : `<div class="small-muted" style="grid-column:1/-1;padding:14px 0;">✓ All songs are synced with Obsidian!</div>`;
+
+  const ppEl = document.getElementById("pendingPager");
+  const ppHtml = buildPagerHtml(STATE.pendingPage, pending.length, STATE.pageSize, "goPendingPage");
+  ppEl.innerHTML = ppHtml;
+  ppEl.classList.toggle("hidden", !ppHtml);
+}
+
+// ============================================================================
+// MODAL HELPERS (SCROLL LOCK FOR CHROME/SAFARI iOS)
+// ============================================================================
+function syncBodyModalLock() {
+  const anyOpen = !!document.querySelector(".modal-bg:not(.hidden)");
+  document.body.classList.toggle("modal-open", anyOpen);
+}
+
+function openModalById(modalId, bodyId) {
+  document.getElementById(modalId).classList.remove("hidden");
+  if (bodyId) {
+    const bodyEl = document.getElementById(bodyId);
+    if (bodyEl) bodyEl.scrollTop = 0;
+  }
+  syncBodyModalLock();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+  syncBodyModalLock();
+}
+
+// ============================================================================
+// SONG DETAIL MODAL (READ-ONLY | EDIT | LAZY LYRICS)
+// ============================================================================
+function openSongModal(songId, mode) {
+  const s = STATE.songs.find(x => x.song_id === songId);
+  if (!s) { toast("Song " + songId + " not found", true); return; }
+  STATE.activeSongId = songId;
+  STATE.activeLyricsRec = null;
+  document.getElementById("mSongId").textContent = `${s.song_id} • ${s.language || ""}`;
+  document.getElementById("mSongTitle").textContent = s.title;
+  renderReadPane(s);
+  renderEditPane(s);
+  setModalMode(mode || "read");
+  openModalById("songModal", "songModalBody");
+}
+
+function setModalMode(mode) {
+  const isRead = mode === "read";
+  const isEdit = mode === "edit";
+  const isLyrics = mode === "lyrics";
+  document.getElementById("mReadPane").classList.toggle("hidden", !isRead);
+  document.getElementById("mEditPane").classList.toggle("hidden", !isEdit);
+  document.getElementById("mLyricsPane").classList.toggle("hidden", !isLyrics);
+  document.getElementById("mtabRead").className = "btn btn-sm " + (isRead ? "btn-gold" : "");
+  document.getElementById("mtabEdit").className = "btn btn-sm " + (isEdit ? "btn-gold" : "");
+  document.getElementById("mtabLyrics").className = "btn btn-sm " + (isLyrics ? "btn-gold" : "");
+  const bodyEl = document.getElementById("songModalBody");
+  if (bodyEl) bodyEl.scrollTop = 0;
+  if (isLyrics && STATE.activeSongId) {
+    loadLyricsTab(STATE.activeSongId, false);
+  }
+}
+
+// ============================================================================
+// MINIMAL LAZY LYRICS TAB (OBSIDIAN MASTER -> LYRICS_STORE READ-ONLY MIRROR)
+// ============================================================================
+function formatLyricsDate(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+  } catch (e) { return iso; }
+}
+
+function renderLyricsPaneState(song, rec, statusNote, errMsg) {
+  const cfg = getConfig();
+  const obsHref = buildObsidianSongUri(song);
+  const stageHref = cfg.stageUrl + "?song=" + encodeURIComponent(song.song_id);
+  const hasText = Boolean(rec && rec.lyrics_text);
+  const metaTxt = errMsg
+    ? `<span style="color:var(--rose);">${esc(errMsg)}</span>`
+    : (statusNote || (hasText ? `Mirrored ${formatLyricsDate(rec.updated_at)} • Read-only (Master: Obsidian)` : "Obsidian ## Lyrics → Lyrics_Store"));
+
+  const bodyHtml = hasText
+    ? `<div id="lyrCanvas" class="lyr-canvas" style="font-size:${STATE.lyricsFontPx}px;">${esc(rec.lyrics_text)}</div>`
+    : `<div class="lyr-empty">
+        <div style="font-weight:700;color:var(--text);margin-bottom:5px;">No lyrics mirrored yet for ${esc(song.song_id)}</div>
+        Paste clean lyrics under <code>## Lyrics</code> in Obsidian (via Nambik LyricLab) and run <strong>QuickAdd: Nambik Push Lyrics</strong> to mirror them here for instant phone viewing.
+        <div style="margin-top:11px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-blue" href="${esc(stageHref)}">Open LyricLab</a>
+          <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Open in Obsidian</a>
+        </div>
+      </div>`;
+
+  document.getElementById("mLyricsPane").innerHTML = `
+    <div class="lyr-bar">
+      <div class="lyr-bar-btns">
+        <button type="button" class="btn btn-sm" onclick="loadLyricsTab('${esc(song.song_id)}', true)">↻ Refresh</button>
+        <button type="button" class="btn btn-sm btn-green" ${hasText ? "" : "disabled"} onclick="copyActiveLyrics()">Copy</button>
+        <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
+      </div>
+      <div class="lyr-bar-btns">
+        <button type="button" class="btn btn-sm" onclick="adjustLyricsFont(-1)" title="Smaller text">A-</button>
+        <button type="button" class="btn btn-sm" onclick="adjustLyricsFont(1)" title="Larger text">A+</button>
+      </div>
+    </div>
+    <div class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
+    ${bodyHtml}
+  `;
+}
+
+async function loadLyricsTab(songId, forceRefresh) {
+  const song = STATE.songs.find(x => x.song_id === songId);
+  if (!song) return;
+  const reqId = ++STATE.lyricsReqSeq;
+
+  const cached = await idbGetLyrics(songId);
+  if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
+
+  STATE.activeLyricsRec = cached;
+  if (cached && cached.lyrics_text) {
+    renderLyricsPaneState(song, cached, forceRefresh ? "Checking Lyrics_Store…" : `Cached • Checking Lyrics_Store…`, "");
+  } else {
+    renderLyricsPaneState(song, null, "Checking Lyrics_Store…", "");
+  }
+
+  try {
+    const knownHash = (!forceRefresh && cached && cached.content_hash) ? cached.content_hash : "";
+    const res = await postBridge("getLyrics", { song_id: songId, known_hash: knownHash });
+    if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
+
+    if (!res || !res.ok) {
+      const msg = (res && res.error) || "Lyrics fetch failed";
+      if (/Unknown POST action/i.test(msg)) {
+        renderLyricsPaneState(song, cached, "", "Deploy Nambik_Apps_Script_Bridge_v3_3.js (same /exec URL) to enable cloud lyrics.");
+      } else {
+        renderLyricsPaneState(song, cached, "", msg);
+      }
+      return;
+    }
+
+    if (!res.found) {
+      if (cached) await idbDeleteLyrics(songId);
+      STATE.activeLyricsRec = null;
+      renderLyricsPaneState(song, null, "Not mirrored in Lyrics_Store yet.", "");
+      return;
+    }
+
+    if (res.unchanged && cached) {
+      renderLyricsPaneState(song, cached, `Up to date (${formatLyricsDate(res.updated_at || cached.updated_at)}) • Read-only`, "");
+      if (forceRefresh) toast("Lyrics already up to date");
+      return;
+    }
+
+    const freshRec = {
+      song_id: songId,
+      lyrics_text: res.lyrics_text || "",
+      updated_at: res.updated_at || new Date().toISOString(),
+      content_hash: res.content_hash || "",
+      cached_at: new Date().toISOString()
+    };
+    STATE.activeLyricsRec = freshRec;
+    await idbPutLyrics(freshRec);
+    renderLyricsPaneState(song, freshRec, `Live (${formatLyricsDate(freshRec.updated_at)}) • Cached offline`, "");
+    if (forceRefresh) toast("Lyrics refreshed from Lyrics_Store");
+  } catch (e) {
+    if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
+    if (cached && cached.lyrics_text) {
+      renderLyricsPaneState(song, cached, `Offline cache (${formatLyricsDate(cached.updated_at)})`, "");
+    } else {
+      renderLyricsPaneState(song, null, "", "Offline — connect once to load mirrored lyrics.");
+    }
+  }
+}
+
+function adjustLyricsFont(delta) {
+  STATE.lyricsFontPx = Math.max(12, Math.min(24, STATE.lyricsFontPx + delta));
+  try { localStorage.setItem(STORAGE_LYR_FONT, String(STATE.lyricsFontPx)); } catch (e) {}
+  const el = document.getElementById("lyrCanvas");
+  if (el) el.style.fontSize = STATE.lyricsFontPx + "px";
+}
+
+async function copyActiveLyrics() {
+  const txt = STATE.activeLyricsRec && STATE.activeLyricsRec.lyrics_text;
+  if (!txt) { toast("No lyrics to copy", true); return; }
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast("Copied lyrics!");
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = txt; document.body.appendChild(tmp); tmp.select();
+    document.execCommand("copy"); document.body.removeChild(tmp);
+    toast("Copied lyrics!");
+  }
+}
+
+function roLinkRowHtml(label, url, btnText, fallbackHtml) {
+  const valHtml = url
+    ? `<a class="btn btn-sm btn-blue" href="${esc(url)}" target="_blank" rel="noopener">${btnText} ↗</a>`
+    : (fallbackHtml || `<span class="ro-link-missing">Not added</span>`);
+  return `<tr><td>${esc(label)}</td><td>${valHtml}</td></tr>`;
+}
+
+function renderReadPane(s) {
+  const cfg = getConfig();
+  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
+  const stageHref = cfg.stageUrl + "?song=" + encodeURIComponent(s.song_id);
+  const obsHref = buildObsidianSongUri(s);
+  const relPath = `02_Songs/${s.language || "Other"}/${computeBucketName(s.song_id, 500)}/${sanitizeFilename(s.title, s.song_id)}.md`;
+
+  const topDriveHtml = s.media_link
+    ? `<a class="act-btn" href="${esc(s.media_link)}" target="_blank" rel="noopener">Drive</a>`
+    : `<div class="act-btn" style="opacity:0.45;cursor:default;">No Drive</div>`;
+
+  document.getElementById("mReadPane").innerHTML = `
+    <div class="modal-launch-bar">
+      ${s.ref_link
+        ? `<a class="act-btn act-green" href="${esc(s.ref_link)}" target="_blank" rel="noopener">Listen</a>`
+        : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">Find YT</a>`}
+      <a class="act-btn act-blue" href="${esc(stageHref)}">Stage</a>
+      <a class="act-btn act-purple" href="${esc(obsHref)}">Obsidian</a>
+      ${topDriveHtml}
+    </div>
+
+    <div class="ro-section-hdr">Statuses &amp; Practice</div>
+    <table class="ro-table">
+      <tr><td>Sync Status</td><td>${syncBadgeHtml(s.sync_status)}</td></tr>
+      <tr><td>Stage Status</td><td><strong>${esc(s.stage_status || "—")}</strong></td></tr>
+      <tr><td>Reel Status</td><td><strong>${esc(s.reel_status || "—")}</strong></td></tr>
+      <tr><td>Track Status</td><td>${esc(s.track_status || "—")}</td></tr>
+      <tr><td>Promo Status</td><td>${esc(s.promo_status || "—")}</td></tr>
+      <tr><td>Set Slot</td><td>${esc(s.set_slot || "—")}</td></tr>
+      <tr><td>Last Practiced</td><td>${esc(s.last_practiced || "Not logged yet")}</td></tr>
+      <tr><td>Repertoire Tier</td><td>${esc(s.repertoire_tier || "—")}</td></tr>
+    </table>
+
+    <div class="ro-section-hdr">Musical Details &amp; Credits</div>
+    <table class="ro-table">
+      <tr><td>My Vocal Key</td><td><strong style="color:var(--gold);">${esc(s.my_key || "—")}</strong> (Original: ${esc(s.original_key || "—")})</td></tr>
+      <tr><td>Vocal Load</td><td>${esc(s.vocal_load || "—")}</td></tr>
+      <tr><td>Backing Track</td><td>${esc(s.backing_track || "—")}</td></tr>
+      <tr><td>Genres / Origin</td><td>${esc(s.genres || s.song_origin || "—")}</td></tr>
+      <tr><td>Quick Sargam / Cues</td><td style="color:var(--gold);font-weight:700;">${esc(s.quick_cues_sargam || "—")}</td></tr>
+      <tr><td>Raaga / Scale</td><td>${esc(s.raaga_or_scale || "—")}</td></tr>
+      <tr><td>Taal / BPM / Duration</td><td>${esc(s.taal || "—")} • ${esc(s.bpm || "—")} BPM • ${esc(s.duration_min || "—")} min</td></tr>
+      <tr><td>Main Singer(s)</td><td>${esc(s.main_singers || "—")}</td></tr>
+      <tr><td>Film / Album</td><td>${esc(s.film_album || "—")}${s.release_year ? " (" + esc(s.release_year) + ")" : ""}</td></tr>
+      <tr><td>Composer / Lyricist</td><td>${esc(s.composer || "—")} / ${esc(s.lyricist || "—")}</td></tr>
+    </table>
+
+    <div class="ro-section-hdr">Links &amp; Shorts</div>
+    <table class="ro-table">
+      ${roLinkRowHtml(
+        "YouTube Reference",
+        s.ref_link,
+        "Listen YT",
+        `<span class="ro-link-missing">Not added</span> &nbsp;<a class="btn btn-sm btn-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">Find YT</a>`
+      )}
+      ${roLinkRowHtml("Karaoke Link", s.karaoke_link, "Karaoke")}
+      ${roLinkRowHtml("Google Drive Folder", s.media_link, "Drive Folder")}
+      ${roLinkRowHtml("Lyrics PDF Link", s.lyrics_pdf_link, "Lyrics PDF")}
+      ${roLinkRowHtml("Ref Reel Link", s.ref_reel_link, "Ref Reel")}
+      ${roLinkRowHtml("Instagram Short", s.insta_short_link, "IG Short")}
+      ${roLinkRowHtml("YouTube Short", s.yt_short_link, "YT Short")}
+      ${roLinkRowHtml("Facebook Short", s.fb_short_link, "FB Short")}
+    </table>
+
+    <div class="ro-section-hdr">Obsidian Vault Path</div>
+    <div class="small-muted" style="word-break:break-all;padding-top:3px;"><code>${esc(relPath)}</code></div>
+  `;
+}
+
+function selHtml(id, val, opts) {
+  const list = opts || [];
+  const hasVal = val && !list.includes(val);
+  return `<select id="${id}">` +
+    (hasVal ? `<option value="${esc(val)}" selected>${esc(val)}</option>` : "") +
+    `<option value="">—</option>` +
+    list.map(o => `<option value="${esc(o)}" ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("") +
+    `</select>`;
+}
+
+function renderEditPane(s) {
+  document.getElementById("mEditPane").innerHTML = `
+    <div class="ro-section-hdr">Statuses &amp; Practice</div>
+    <div class="grid-2">
+      <div><label class="fld-lbl">Stage Status</label>${selHtml("e_stage_status", s.stage_status, getLov("Stage Status"))}</div>
+      <div><label class="fld-lbl">Reel Status</label>${selHtml("e_reel_status", s.reel_status, getLov("Reel Status"))}</div>
+      <div><label class="fld-lbl">Track Status</label>${selHtml("e_track_status", s.track_status, getLov("Track Status"))}</div>
+      <div><label class="fld-lbl">Promo Status</label>${selHtml("e_promo_status", s.promo_status, getLov("Promo Status"))}</div>
+      <div><label class="fld-lbl">Set Slot</label>${selHtml("e_set_slot", s.set_slot, getLov("Set Slot"))}</div>
+      <div>
+        <label class="fld-lbl">Last Practiced</label>
+        <div class="date-row">
+          <input id="e_last_practiced" type="date" value="${esc(s.last_practiced || "")}">
+          <button type="button" class="btn btn-sm btn-green" onclick="setTodayPracticed()">Today</button>
+        </div>
+      </div>
+      <div><label class="fld-lbl">Repertoire Tier</label>${selHtml("e_repertoire_tier", s.repertoire_tier, getLov("Repertoire Tier"))}</div>
+    </div>
+
+    <div class="ro-section-hdr">Musical Key &amp; Cues</div>
+    <div class="grid-2">
+      <div><label class="fld-lbl">My Key</label>${selHtml("e_my_key", s.my_key, getLov("My Vocal Key"))}</div>
+      <div><label class="fld-lbl">Vocal Load</label>${selHtml("e_vocal_load", s.vocal_load, getLov("Vocal Load"))}</div>
+      <div><label class="fld-lbl">Backing Track</label>${selHtml("e_backing_track", s.backing_track, getLov("Backing Track"))}</div>
+      <div><label class="fld-lbl">Genres (comma-separated)</label><input id="e_genres" value="${esc(s.genres || "")}"></div>
+      <div style="grid-column:1/-1;"><label class="fld-lbl">Quick Sargam / Vocal Cues</label><input id="e_quick_cues_sargam" value="${esc(s.quick_cues_sargam || "")}"></div>
+    </div>
+
+    <div class="ro-section-hdr">Links &amp; Shorts</div>
+    <div class="grid-2">
+      <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="e_ref_link" type="url" value="${esc(s.ref_link || "")}" placeholder="https://youtu.be/..."></div>
+      <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="e_karaoke_link" type="url" value="${esc(s.karaoke_link || "")}"></div>
+      <div style="grid-column:1/-1;"><label class="fld-lbl">Google Drive Media Folder Link</label><input id="e_media_link" type="url" value="${esc(s.media_link || "")}"></div>
+      <div><label class="fld-lbl">Lyrics PDF Link</label><input id="e_lyrics_pdf_link" type="url" value="${esc(s.lyrics_pdf_link || "")}"></div>
+      <div><label class="fld-lbl">Ref Reel Link</label><input id="e_ref_reel_link" type="url" value="${esc(s.ref_reel_link || "")}"></div>
+      <div><label class="fld-lbl">Instagram Short Link</label><input id="e_insta_short_link" type="url" value="${esc(s.insta_short_link || "")}"></div>
+      <div><label class="fld-lbl">YouTube Short Link</label><input id="e_yt_short_link" type="url" value="${esc(s.yt_short_link || "")}"></div>
+      <div style="grid-column:1/-1;"><label class="fld-lbl">Facebook Short Link</label><input id="e_fb_short_link" type="url" value="${esc(s.fb_short_link || "")}"></div>
+    </div>
+
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
+      ${s.media_link ? "<span></span>" : `<button type="button" class="btn btn-blue" id="btnModalDrive" onclick="createDriveFolderFromModal('${esc(s.song_id)}')">+ Auto-Create Drive Folder</button>`}
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn" onclick="setModalMode('read')">Cancel</button>
+        <button type="button" class="btn btn-gold" id="btnSaveEdit" onclick="saveSongEdits('${esc(s.song_id)}')">Save to Intake</button>
+      </div>
+    </div>
+  `;
+}
+
+function setTodayPracticed() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const el = document.getElementById("e_last_practiced");
+  if (el) el.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+async function saveSongEdits(songId) {
+  const fields = [
+    "stage_status", "reel_status", "track_status", "promo_status", "set_slot", "last_practiced",
+    "my_key", "vocal_load", "repertoire_tier", "backing_track", "genres", "quick_cues_sargam",
+    "ref_link", "karaoke_link", "media_link", "lyrics_pdf_link", "ref_reel_link",
+    "insta_short_link", "yt_short_link", "fb_short_link"
+  ];
+  const updates = {};
+  fields.forEach(f => {
+    const el = document.getElementById("e_" + f);
+    if (el) updates[f] = el.value.trim();
+  });
+
+  const btn = document.getElementById("btnSaveEdit");
+  btn.disabled = true; btn.textContent = "Saving...";
+  try {
+    const res = await postBridge("updateSong", { song_id: songId, updates });
+    if (!res.ok) throw new Error(res.error || "Update failed");
+    const idx = STATE.songs.findIndex(x => x.song_id === songId);
+    if (idx >= 0) STATE.songs[idx] = indexSong(res.song);
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    renderReadPane(STATE.songs[idx]);
+    renderEditPane(STATE.songs[idx]);
+    setModalMode("read");
+    const st = res.song.sync_status;
+    toast(st === "pending_sync"
+      ? `Saved ${songId} to Sheet • Run Pull in Obsidian to sync`
+      : `Saved ${songId} → ${st}`);
+  } catch (e) {
+    toast("Save failed: " + e.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = "Save to Intake";
+  }
+}
+
+async function createDriveFolder(songId) {
+  try {
+    toast(`Creating sharded Drive folder for ${songId}...`);
+    const res = await postBridge("createMediaFolder", { song_id: songId });
+    if (!res.ok) throw new Error(res.error || "Failed");
+    const idx = STATE.songs.findIndex(x => x.song_id === songId);
+    if (idx >= 0 && res.song) STATE.songs[idx] = indexSong(res.song);
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    if (STATE.activeSongId === songId && idx >= 0) {
+      renderReadPane(STATE.songs[idx]);
+      renderEditPane(STATE.songs[idx]);
+    }
+    toast(`Created Drive folder in ${res.bucket} • Pending Obsidian pull`);
+    return res.folderUrl;
+  } catch (e) {
+    toast("Drive folder failed: " + e.message, true);
+    return null;
+  }
+}
+
+async function createDriveFolderFromModal(songId) {
+  const btn = document.getElementById("btnModalDrive");
+  if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
+  const url = await createDriveFolder(songId);
+  if (!url && btn) {
+    btn.disabled = false; btn.textContent = "+ Auto-Create Drive Folder";
+  }
+}
+
+// ============================================================================
+// ADD NEW SONG & CONFLICT RESOLUTION & CSV RECONCILE
+// ============================================================================
+function openCaptureModal() {
+  document.getElementById("captureForm").reset();
+  document.getElementById("cLang").value = "Kannada";
+  document.getElementById("cOrigin").value = "Film";
+  document.getElementById("cKey").value = "C# Major";
+  document.getElementById("cSlot").value = "2-Core";
+  document.getElementById("cStage").value = "2-Wishlist";
+  document.getElementById("cReel").value = "2-Wishlist";
+  document.getElementById("cDupWarn").classList.add("hidden");
+  document.getElementById("cServerDupWarn").classList.add("hidden");
+  openModalById("captureModal", "captureModalBody");
+}
+
+function checkCaptureDuplicate() {
+  const q = normSearch(document.getElementById("cTitle").value);
+  const warn = document.getElementById("cDupWarn");
+  if (q.length < 4) { warn.classList.add("hidden"); return; }
+  const hits = STATE.songs.filter(s => matchesQuery(s, q)).slice(0, 3);
+  if (hits.length) {
+    warn.innerHTML = "⚠️ Possible match in catalog: " + hits.map(h => `<strong>${esc(h.song_id)}</strong> (${esc(h.title)})`).join(" • ");
+    warn.classList.remove("hidden");
+  } else {
+    warn.classList.add("hidden");
+  }
+}
+
+async function submitCaptureSong(ev, force) {
+  if (ev) ev.preventDefault();
+  const payload = {
+    title: document.getElementById("cTitle").value.trim(),
+    language: document.getElementById("cLang").value,
+    song_origin: document.getElementById("cOrigin").value,
+    genres: document.getElementById("cGenres").value.trim() || document.getElementById("cOrigin").value,
+    my_key: document.getElementById("cKey").value || "C# Major",
+    set_slot: document.getElementById("cSlot").value || "2-Core",
+    stage_status: document.getElementById("cStage").value || "2-Wishlist",
+    reel_status: document.getElementById("cReel").value || "2-Wishlist",
+    main_singers: document.getElementById("cSingers").value.trim(),
+    ref_link: document.getElementById("cRef").value.trim(),
+    karaoke_link: document.getElementById("cKaraoke").value.trim(),
+    force: Boolean(force)
+  };
+  const btn = document.getElementById("btnCaptureSubmit");
+  btn.disabled = true; btn.textContent = "Adding...";
+  try {
+    const res = await postBridge("addSong", { payload });
+    if (res.duplicate) {
+      const ex = res.existing || {};
+      const warn = document.getElementById("cServerDupWarn");
+      warn.innerHTML = `<strong>Duplicate Blocked!</strong> "${esc(ex.title)}" already exists as <strong>${esc(ex.song_id)}</strong> (${esc(ex.language)}).
+        <div style="margin-top:8px;"><button type="button" class="btn btn-sm btn-rose" onclick="submitCaptureSong(null, true)">Add Anyway (Force)</button></div>`;
+      warn.classList.remove("hidden");
+      return;
+    }
+    if (!res.ok) throw new Error(res.error || "Capture failed");
+    STATE.songs.unshift(indexSong(res.song));
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    closeModal("captureModal");
+    toast(`Added ${res.song.song_id} as new_card • Run Pull in Obsidian`);
+  } catch (e) {
+    toast("Add failed: " + e.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = "Save to Song_Intake";
+  }
+}
+
+async function resolveConflict(songId, winner) {
+  try {
+    toast(`Resolving conflict on ${songId}...`);
+    const res = await postBridge("resolveConflict", { song_id: songId, winner });
+    if (!res.ok) throw new Error(res.error || "Failed");
+    const idx = STATE.songs.findIndex(x => x.song_id === songId);
+    if (idx >= 0) STATE.songs[idx] = indexSong(res.song);
+    if (STATE.conflicts && STATE.conflicts[songId]) delete STATE.conflicts[songId];
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    toast(`Resolved ${songId} → ${res.song.sync_status}`);
+  } catch (e) {
+    toast("Resolve failed: " + e.message, true);
+  }
+}
+
+function parseCsv(text) {
+  const rows = []; let row = [], val = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQ) {
+      if (ch === '"' && next === '"') { val += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else val += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ",") { row.push(val); val = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && next === "\n") i++;
+        row.push(val);
+        if (row.some(c => c.trim() !== "")) rows.push(row);
+        row = []; val = "";
+      } else val += ch;
+    }
+  }
+  if (val.length || row.length) { row.push(val); rows.push(row); }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map(h => h.trim());
+  return rows.slice(1).map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => { if (h) obj[h] = (r[idx] || "").trim(); });
+    return obj;
+  });
+}
+
+async function runCsvReconcile() {
+  const file = document.getElementById("csvFile").files[0];
+  if (!file) { toast("Select a CSV exported from Obsidian Bases first", true); return; }
+  const text = await file.text();
+  const parsed = parseCsv(text).filter(r => r.song_id);
+  if (!parsed.length) { toast("No valid rows with song_id found in CSV", true); return; }
+
+  const outEl = document.getElementById("csvResult");
+  outEl.textContent = `Batch-reconciling ${parsed.length.toLocaleString()} rows against Intake Sheet...`;
+  try {
+    const res = await postBridge("pushFromObsidian", { force: false, rows: parsed });
+    if (!res.ok) throw new Error(res.error || "Reconcile failed");
+    const r = res.result;
+    outEl.innerHTML = `<strong>Done:</strong> Updated: ${r.updated} • Unchanged: ${r.unchanged} • Skipped: ${r.skipped} • <strong style="color:${r.conflicts.length ? "var(--rose)" : "var(--green)"}">Conflicts: ${r.conflicts.length}</strong>`;
+    await pullLiveFromCloud(false);
+    toast("CSV reconciliation complete!");
+  } catch (e) {
+    outEl.textContent = "Error: " + e.message;
+  }
+}
+
+function exportMasterCsv() {
+  const cols = ["song_id","title","language","song_origin","genres","vibe_energy","events","repertoire_tier","my_key","original_key","raaga_or_scale","taal","bpm","beats_per_cycle","duration_min","vocal_format","vocal_load","backing_track","quick_cues_sargam","main_singers","film_album","release_year","composer","lyricist","music_label","stage_status","reel_status","last_practiced","sync_status","media_link","ref_link","karaoke_link","lyrics_pdf_link","ref_reel_link","insta_short_link","yt_short_link","fb_short_link","set_slot","track_status","promo_status"];
+  const escCsv = v => '"' + String(v || "").replace(/"/g, '""') + '"';
+  const lines = [cols.join(","), ...STATE.songs.map(s => cols.map(c => escCsv(s[c])).join(","))];
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "Nambik_Song_Intake_Backup.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`Exported ${STATE.songs.length.toLocaleString()}-song CSV backup`);
+}
+
+// ============================================================================
+// SETTINGS, C# TANPURA DRONE, TABS & BOOT
+// ============================================================================
+function openSettingsModal() {
+  const cfg = getConfig();
+  document.getElementById("sApiUrl").value = cfg.url;
+  document.getElementById("sVaultName").value = cfg.vaultName;
+  document.getElementById("sStageUrl").value = cfg.stageUrl;
+  openModalById("settingsModal", "settingsModalBody");
+}
+
+function saveSettings() {
+  saveConfigPatch({
+    url: document.getElementById("sApiUrl").value.trim() || DEFAULT_LINKS.apiUrl,
+    vaultName: document.getElementById("sVaultName").value.trim() || DEFAULT_LINKS.vaultName,
+    stageUrl: document.getElementById("sStageUrl").value.trim() || DEFAULT_LINKS.stageUrl
+  });
+  closeModal("settingsModal");
+  if (STATE.unlocked) {
+    renderQuickLinks();
+    renderRepertoire();
+    pullLiveFromCloud(true);
+  } else {
+    refreshPublicSummary();
+    toast("Settings saved! Enter passcode to unlock.");
+  }
+}
+
+let droneCtx = null, droneNodes = [];
+function toggleDrone() {
+  if (droneCtx) { stopDrone(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  droneCtx = new AC();
+  const master = droneCtx.createGain();
+  master.gain.value = 0.08;
+  const filter = droneCtx.createBiquadFilter();
+  filter.type = "lowpass"; filter.frequency.value = 950;
+  master.connect(filter); filter.connect(droneCtx.destination);
+  [[103.83, "sawtooth", 0.35], [138.59, "sawtooth", 0.5], [138.9, "triangle", 0.25], [277.18, "sine", 0.2]].forEach(([freq, type, vol]) => {
+    const osc = droneCtx.createOscillator();
+    const g = droneCtx.createGain();
+    osc.type = type; osc.frequency.value = freq; g.gain.value = vol;
+    osc.connect(g); g.connect(master); osc.start();
+    droneNodes.push(osc);
+  });
+  const btn = document.getElementById("droneBtn");
+  btn.classList.add("playing"); btn.textContent = "⏹ C# ON";
+}
+function stopDrone() {
+  if (!droneCtx) return;
+  droneNodes.forEach(o => { try { o.stop(); } catch (e) {} });
+  droneNodes = [];
+  try { droneCtx.close(); } catch (e) {}
+  droneCtx = null;
+  const btn = document.getElementById("droneBtn");
+  if (btn) { btn.classList.remove("playing"); btn.textContent = "🪕 C# Drone"; }
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  ["repertoire", "reels", "planner", "sets", "sync"].forEach(sec => {
+    document.getElementById("tab-" + sec).classList.toggle("hidden", sec !== name);
+  });
+}
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+let toastTimer = null;
+function toast(msg, isErr) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast" + (isErr ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
+}
+
+document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") attemptUnlock(); });
+
+// Boot sequence
+(async () => {
+  const cfg = getConfig();
+  if (cfg.pin) {
+    const cached = await idbGet(IDB_KEY).catch(() => null);
+    if (cached && Array.isArray(cached.songs) && cached.songs.length) {
+      STATE.pin = cfg.pin;
+      STATE.isLive = false;
+      hydrateApp(cached);
+      showUnlocked();
+      pullLiveFromCloud(false);
+      return;
+    }
+    attemptUnlock(cfg.pin);
+  } else {
+    refreshPublicSummary();
+  }
+})();
+</script>
+</body>
+</html>
