@@ -6,7 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik Studio">
-<title>Nambik Studio v3.3.1 — Repertoire Command Center</title>
+<title>Nambik Studio v3.3.2 — Repertoire Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
 <style>
 :root {
   --bg: #0b0e14;
@@ -31,17 +34,25 @@
   --rose: #fda4af;
   --rose-dim: rgba(251,113,133,0.16);
   --radius: 13px;
-  --font: "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  /* Native UI Latin font first, Indic fonts second (balanced baselines for Marathi, Hindi & Kannada) */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Tamil", "Tamil Sangam MN", "Noto Sans Telugu", "Telugu Sangam MN", sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
-  line-height: 1.4; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  -webkit-text-size-adjust: 100%;
+  line-height: 1.42; padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
 }
+body.modal-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 .hidden { display: none !important; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 12px; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 12px; min-width: 0; }
 @media (max-width: 420px) { .wrap { padding: 10px; } }
 
 /* Buttons (explicit :link/:visited rules prevent iOS Safari dark-blue tint) */
@@ -65,15 +76,27 @@ a { color: inherit; text-decoration: none; }
 .btn-drone.playing { background: var(--green); color: #052e16; -webkit-text-fill-color: #052e16; border-color: var(--green); box-shadow: 0 0 14px rgba(52,211,153,0.4); }
 
 input, select, textarea {
-  width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  width: 100%; max-width: 100%; min-width: 0;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
   border-radius: 9px; padding: 9px 11px; font-size: 13.5px; font-family: var(--font); outline: none;
+}
+.sel-compact { width: auto; padding: 5px 8px; font-size: 12px; }
+/* Prevent iOS Safari & iOS Chrome auto-zoom on input/select focus (requires >=16px) */
+@media (max-width: 720px) {
+  input, select, textarea, .sel-compact { font-size: 16px; }
+  .sel-compact { padding: 4px 7px; }
+  .filters select { padding: 7px 9px; }
 }
 input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 textarea { resize: vertical; min-height: 88px; }
 label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px; color: var(--muted); margin-bottom: 4px; }
 
 /* Lock Screen */
-.lock-shell { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 20px 14px; max-width: 700px; margin: 0 auto; }
+.lock-shell {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 20px 14px; max-width: 700px; width: 100%; margin: 0 auto;
+}
 .lock-hero {
   background: linear-gradient(145deg, #131b2e, #0e1422); border: 1px solid var(--border);
   border-radius: 20px; padding: 22px 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
@@ -87,41 +110,42 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .brand-row .sub { font-size: 11.5px; color: var(--muted); }
 .public-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
 @media (min-width: 560px) { .public-kpis { grid-template-columns: repeat(4, 1fr); } }
-.pkpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 11px; }
+.pkpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 11px; min-width: 0; }
 .pkpi .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
 .pkpi .val { font-size: 22px; font-weight: 800; margin-top: 2px; }
 .lang-bars { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
 .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; }
 .bar-row:last-child { margin-bottom: 0; }
-.bar-lbl { width: 76px; color: var(--muted); font-weight: 600; }
-.bar-track { flex: 1; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+.bar-lbl { width: 76px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.bar-track { flex: 1; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; min-width: 0; }
 .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d97706, #f5b942); }
-.bar-num { width: 34px; text-align: right; font-weight: 700; }
+.bar-num { width: 34px; text-align: right; font-weight: 700; flex-shrink: 0; }
 .pin-box { background: rgba(245,185,66,0.06); border: 1px solid rgba(245,185,66,0.32); border-radius: 14px; padding: 15px; }
 .pin-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.pin-input { font-size: 15px; letter-spacing: 1px; font-weight: 700; flex: 1; min-width: 150px; }
+.pin-input { font-size: 16px; letter-spacing: 1px; font-weight: 700; flex: 1; min-width: 150px; }
 .err-msg { color: var(--rose); font-size: 12px; margin-top: 7px; font-weight: 600; min-height: 16px; }
 
 /* Topbar */
 .topbar {
   position: sticky; top: 0; z-index: 50; background: rgba(11,14,20,0.94);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  width: 100%; max-width: 100%;
 }
 .topbar-inner {
-  max-width: 1240px; margin: 0 auto; padding: 9px 14px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  max-width: 1240px; width: 100%; margin: 0 auto; padding: 9px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
 }
-.top-brand { display: flex; align-items: center; gap: 9px; }
+.top-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .top-brand .logo { width: 33px; height: 33px; font-size: 16px; border-radius: 9px; }
 .top-brand h1 { margin: 0; font-size: 14.5px; font-weight: 800; }
 .top-brand .sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--green); box-shadow: 0 0 7px var(--green); }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--green); box-shadow: 0 0 7px var(--green); flex-shrink: 0; }
 .dot.warn { background: var(--amber); box-shadow: none; }
 .dot.err { background: var(--rose); box-shadow: none; }
-.top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
 
 /* Quick Links */
-.qlinks { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+.qlinks { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; max-width: 100%; }
 .qlinks::-webkit-scrollbar { display: none; }
 .qlink {
   flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 9px;
@@ -134,9 +158,9 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .sync-strip {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
-  padding: 8px 11px; margin-bottom: 10px; font-size: 11.5px;
+  padding: 8px 11px; margin-bottom: 10px; font-size: 11.5px; min-width: 0; max-width: 100%;
 }
-.sync-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.sync-pills { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
 .spill {
   padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
   cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--muted);
@@ -148,11 +172,11 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .spill.active { outline: 2px solid var(--gold); outline-offset: 1px; }
 
 /* Balanced 4-Tile KPI Grid */
-.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 9px; }
-@media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 9px; }
+@media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kpi {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 9px 11px; cursor: pointer; transition: border-color 0.15s;
+  padding: 9px 11px; cursor: pointer; transition: border-color 0.15s; min-width: 0;
 }
 .kpi:hover { border-color: var(--gold); }
 .kpi .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
@@ -161,7 +185,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .c-gold { color: var(--gold); } .c-green { color: var(--green); } .c-blue { color: var(--blue); } .c-purple { color: var(--purple); } .c-rose { color: var(--rose); } .c-amber { color: var(--amber); }
 
 /* Language Strip & Tabs */
-.lang-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 9px; scrollbar-width: none; }
+.lang-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 9px; scrollbar-width: none; max-width: 100%; }
 .lang-strip::-webkit-scrollbar { display: none; }
 .pill {
   flex-shrink: 0; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
@@ -169,7 +193,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .pill.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
 
-.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; max-width: 100%; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex-shrink: 0; padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
@@ -183,10 +207,11 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .filters {
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 10px; margin-bottom: 9px; display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 7px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 7px; min-width: 0; max-width: 100%;
 }
-.filters .search-wrap { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; }
-.search-input-box { position: relative; flex: 1; display: flex; align-items: center; }
+.filters > * { min-width: 0; max-width: 100%; }
+.filters .search-wrap { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.search-input-box { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; }
 .search-input-box input { padding-right: 32px; }
 .search-clr {
   position: absolute; right: 7px; border: none; background: transparent; color: var(--muted);
@@ -199,7 +224,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .pager-bar {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
   margin-top: 14px; padding: 10px; background: var(--bg-elev); border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 12px; max-width: 100%;
 }
 .page-num {
   min-width: 34px; height: 32px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 800;
@@ -208,31 +233,55 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .page-num.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
 .page-ellipsis { color: var(--muted); padding: 0 4px; font-weight: 700; }
 
-/* Compact Decluttered Song Cards (v3.3.1) */
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 8px; }
+/* Compact Decluttered Song Cards (v3.3.2 — strict width containment + Indic matra safety) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 660px) {
+  .cards-grid { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+}
 .card {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; transition: border-color 0.14s;
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 5px;
+  min-width: 0; max-width: 100%; overflow: hidden;
+  transition: border-color 0.14s;
 }
 .card:hover { border-color: #3d5178; }
-.card-open-zone { cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
-.card-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.card-open-zone {
+  cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+  min-width: 0; max-width: 100%;
+}
+.card-top-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  min-width: 0; max-width: 100%;
+}
 .card-id {
-  font-size: 10.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.2px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1;
 }
 .card-top-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+/* Extra padding & line-height prevent Devanagari/Marathi matra clipping (e.g., leading ि, upper ै/ं, lower ु/ू) */
 .card-title {
-  font-size: 14px; font-weight: 800; margin: 0; line-height: 1.24;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 13.8px; font-weight: 700; margin: 0; line-height: 1.48;
+  padding: 2px 3px 3px 5px;
+  margin-inline: -5px -3px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
 }
 .card-sub {
-  font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 11.2px; color: var(--muted); line-height: 1.38; padding-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  min-width: 0; max-width: 100%;
 }
-.badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 1px; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 1px; min-width: 0; max-width: 100%; }
 .badge {
-  font-size: 9.8px; font-weight: 700; padding: 2px 6px; border-radius: 5px; line-height: 1.22;
-  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+  font-size: 9.8px; font-weight: 700; padding: 2px 6px; border-radius: 5px; line-height: 1.24;
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
 }
 .b-stage-ready { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.35); }
 .b-learning { background: var(--blue-dim); color: var(--blue); border-color: rgba(125,211,252,0.38); }
@@ -245,6 +294,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .card-actions {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
   margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(38,51,77,0.7);
+  min-width: 0; max-width: 100%;
 }
 .act-btn, a.act-btn:link, a.act-btn:visited {
   border: 1px solid #3a4c6e; background: #1e2940; color: var(--text);
@@ -255,7 +305,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background 0.14s, border-color 0.14s;
 }
-@media (max-width: 390px) { .act-btn, a.act-btn:link, a.act-btn:visited { font-size: 10.5px; padding: 7px 1px; } }
+@media (max-width: 390px) { .act-btn, a.act-btn:link, a.act-btn:visited { font-size: 10.2px; padding: 7px 1px; } }
 .act-btn:hover, a.act-btn:hover { background: #263452; border-color: #4f6794; }
 .act-btn:active { transform: scale(0.96); }
 .act-btn.act-green, a.act-btn.act-green:link, a.act-btn.act-green:visited {
@@ -293,7 +343,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .chk-item input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); }
 
 .riyaaz-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
-.day-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.day-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
 .day-card.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .day-card.forge { background: linear-gradient(160deg, #1b1730, #171f30); border-color: rgba(192,132,252,0.45); }
 .day-card .d-name { font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
@@ -303,50 +353,92 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .plan-list { display: flex; flex-direction: column; gap: 9px; }
 .plan-row {
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-width: 0;
 }
 .plan-row.done { opacity: 0.65; border-color: rgba(52,211,153,0.35); }
-.panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; max-width: 100%; overflow: hidden; }
 .panel h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--gold); }
 .small-muted { font-size: 11.5px; color: var(--muted); }
 .dup-warn { margin-top: 7px; padding: 9px 11px; border-radius: 9px; font-size: 12px; background: var(--rose-dim); border: 1px solid rgba(251,113,133,0.45); color: var(--rose); }
 
 .conflict-card {
   background: var(--bg-elev); border: 1px solid rgba(251,113,133,0.5); border-radius: 12px;
-  padding: 12px; margin-bottom: 10px;
+  padding: 12px; margin-bottom: 10px; overflow-x: auto;
 }
-.diff-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0; }
-.diff-table th, .diff-table td { text-align: left; padding: 5px 7px; border-bottom: 1px solid rgba(38,51,77,0.7); }
+.diff-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0; table-layout: fixed; }
+.diff-table th, .diff-table td { text-align: left; padding: 5px 7px; border-bottom: 1px solid rgba(38,51,77,0.7); word-break: break-word; }
 .diff-table th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; }
 
-/* Modals */
+/* Modals — pinned header + dynamic viewport height (100dvh) fixes Chrome iOS bar clipping */
 .modal-bg {
-  position: fixed; inset: 0; z-index: 100; background: rgba(5,8,14,0.82); backdrop-filter: blur(6px);
-  display: flex; align-items: flex-end; justify-content: center; padding: 10px;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 100;
+  background: rgba(5,8,14,0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top, 0px)) 10px max(12px, env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
 }
-@media (min-width: 720px) { .modal-bg { align-items: center; } }
 .modal {
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 18px;
-  width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; padding: 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 86vh;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px 15px 0;
   box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+  min-width: 0;
 }
-.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-.modal-head h2 { margin: 2px 0 0; font-size: 16px; font-weight: 800; line-height: 1.3; }
-.modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 9px; }
+.modal-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  margin-bottom: 10px; flex-shrink: 0; min-width: 0;
+}
+.modal-head h2 {
+  margin: 2px 0 0; font-size: 15.8px; font-weight: 700; line-height: 1.42;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.modal-tabs {
+  display: flex; gap: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
+  padding-bottom: 9px; flex-shrink: 0;
+}
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 18px;
+}
 .modal-launch-bar {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px;
 }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-.date-row { display: flex; gap: 6px; align-items: center; }
-.date-row input { flex: 1; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; min-width: 0; }
+.grid-2 > * { min-width: 0; }
+.date-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.date-row input { flex: 1; min-width: 0; }
 .ro-section-hdr {
   font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
   color: var(--gold); margin: 13px 0 5px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
 }
 .ro-section-hdr:first-child { margin-top: 2px; }
-.ro-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.ro-table td { padding: 6px 5px; border-bottom: 1px solid rgba(38,51,77,0.55); vertical-align: middle; }
-.ro-table td:first-child { width: 40%; color: var(--muted); font-weight: 700; font-size: 11.8px; }
+.ro-table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+.ro-table td {
+  padding: 6px 5px; border-bottom: 1px solid rgba(38,51,77,0.55); vertical-align: middle;
+  line-height: 1.42; overflow-wrap: anywhere; word-break: break-word;
+}
+.ro-table td:first-child { width: 39%; color: var(--muted); font-weight: 700; font-size: 11.6px; }
 .ro-link-missing { color: var(--muted); font-size: 11.5px; font-style: italic; }
 
 .toast {
@@ -366,7 +458,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Vocal Studio v3.3.1</h1>
+        <h1>Nambik Vocal Studio v3.3.2</h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -411,7 +503,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       <div class="top-brand">
         <div class="logo">N</div>
         <div>
-          <h1>Nambik Studio v3.3.1</h1>
+          <h1>Nambik Studio v3.3.2</h1>
           <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
         </div>
       </div>
@@ -476,7 +568,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
         <span id="resCount">Showing 0 songs</span>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span class="small-muted">Tap card to view Read-Only</span>
-          <select id="fPageSize" onchange="changePageSize(this.value)" style="width:auto;padding:4px 8px;font-size:11.5px;">
+          <select id="fPageSize" class="sel-compact" onchange="changePageSize(this.value)">
             <option value="50" selected>50 / page</option>
             <option value="100">100 / page</option>
           </select>
@@ -523,7 +615,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <h3 style="margin:0;">📅 Weekly &amp; Monthly Creation / Rehearsal Schedule</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <select id="planFilter" onchange="renderPlanner()" style="width:auto;padding:6px 9px;font-size:12px;">
+            <select id="planFilter" class="sel-compact" onchange="renderPlanner()">
               <option value="all">All Plans</option>
               <option value="Weekly">Weekly Only</option>
               <option value="Monthly">Monthly Only</option>
@@ -573,22 +665,24 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   </main>
 </div>
 
-<!-- ==================== SONG DETAIL MODAL (STRICT READ-ONLY <-> EDIT) ==================== -->
+<!-- ==================== SONG DETAIL MODAL (PINNED HEADER + SCROLLABLE BODY) ==================== -->
 <div id="songModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('songModal')">
   <div class="modal" id="songModalBox">
     <div class="modal-head">
-      <div style="min-width:0;">
+      <div style="min-width:0;flex:1;">
         <div id="mSongId" class="card-id"></div>
         <h2 id="mSongTitle"></h2>
       </div>
-      <button class="btn btn-sm" onclick="closeModal('songModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('songModal')" aria-label="Close">✕</button>
     </div>
     <div class="modal-tabs">
       <button id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">Read-Only Card</button>
       <button id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
     </div>
-    <div id="mReadPane"></div>
-    <div id="mEditPane" class="hidden"></div>
+    <div class="modal-body" id="songModalBody">
+      <div id="mReadPane"></div>
+      <div id="mEditPane" class="hidden"></div>
+    </div>
   </div>
 </div>
 
@@ -597,33 +691,35 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   <div class="modal">
     <div class="modal-head">
       <h2>+ Add New Song → Intake (new_card)</h2>
-      <button class="btn btn-sm" onclick="closeModal('captureModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('captureModal')" aria-label="Close">✕</button>
     </div>
-    <p class="small-muted" style="margin-top:0;">Auto-checks duplicates (normalized title + YouTube ID), mints the sequential <code>song_id</code>, and queues <code>new_card</code> for Obsidian Pull Sync.</p>
-    <div id="cServerDupWarn" class="dup-warn hidden"></div>
-    <form id="captureForm" onsubmit="submitCaptureSong(event, false)">
-      <div class="grid-2">
-        <div style="grid-column:1/-1;">
-          <label class="fld-lbl">Song Title (Native + English) *</label>
-          <input id="cTitle" required placeholder="e.g., ನಲ್ಲೆ ನಿನ್ನ ಮರೆಯಲು (Nalle Ninna Mareyalu)" oninput="checkCaptureDuplicate()">
-          <div id="cDupWarn" class="dup-warn hidden"></div>
+    <div class="modal-body" id="captureModalBody">
+      <p class="small-muted" style="margin-top:0;">Auto-checks duplicates (normalized title + YouTube ID), mints the sequential <code>song_id</code>, and queues <code>new_card</code> for Obsidian Pull Sync.</p>
+      <div id="cServerDupWarn" class="dup-warn hidden"></div>
+      <form id="captureForm" onsubmit="submitCaptureSong(event, false)">
+        <div class="grid-2">
+          <div style="grid-column:1/-1;">
+            <label class="fld-lbl">Song Title (Native + English) *</label>
+            <input id="cTitle" required placeholder="e.g., ನಲ್ಲೆ ನಿನ್ನ ಮರೆಯಲು (Nalle Ninna Mareyalu)" oninput="checkCaptureDuplicate()">
+            <div id="cDupWarn" class="dup-warn hidden"></div>
+          </div>
+          <div><label class="fld-lbl">Language *</label><select id="cLang" required></select></div>
+          <div><label class="fld-lbl">Song Origin *</label><select id="cOrigin" required></select></div>
+          <div><label class="fld-lbl">My Vocal Key</label><select id="cKey"></select></div>
+          <div><label class="fld-lbl">Set Slot</label><select id="cSlot"></select></div>
+          <div><label class="fld-lbl">Stage Status</label><select id="cStage"></select></div>
+          <div><label class="fld-lbl">Reel Status</label><select id="cReel"></select></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">Genres (comma-separated, blank = Origin)</label><input id="cGenres" placeholder="e.g., Bhaavageet, Regional/Old-Mysuru"></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">Main Singer(s)</label><input id="cSingers" placeholder="e.g., C. Ashwath / S. P. Balasubrahmanyam"></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="cRef" type="url" placeholder="https://youtu.be/..."></div>
+          <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="cKaraoke" type="url" placeholder="https://..."></div>
         </div>
-        <div><label class="fld-lbl">Language *</label><select id="cLang" required></select></div>
-        <div><label class="fld-lbl">Song Origin *</label><select id="cOrigin" required></select></div>
-        <div><label class="fld-lbl">My Vocal Key</label><select id="cKey"></select></div>
-        <div><label class="fld-lbl">Set Slot</label><select id="cSlot"></select></div>
-        <div><label class="fld-lbl">Stage Status</label><select id="cStage"></select></div>
-        <div><label class="fld-lbl">Reel Status</label><select id="cReel"></select></div>
-        <div style="grid-column:1/-1;"><label class="fld-lbl">Genres (comma-separated, blank = Origin)</label><input id="cGenres" placeholder="e.g., Bhaavageet, Regional/Old-Mysuru"></div>
-        <div style="grid-column:1/-1;"><label class="fld-lbl">Main Singer(s)</label><input id="cSingers" placeholder="e.g., C. Ashwath / S. P. Balasubrahmanyam"></div>
-        <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="cRef" type="url" placeholder="https://youtu.be/..."></div>
-        <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="cKaraoke" type="url" placeholder="https://..."></div>
-      </div>
-      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
-        <button type="button" class="btn" onclick="closeModal('captureModal')">Cancel</button>
-        <button type="submit" class="btn btn-gold" id="btnCaptureSubmit">Save to Song_Intake</button>
-      </div>
-    </form>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeModal('captureModal')">Cancel</button>
+          <button type="submit" class="btn btn-gold" id="btnCaptureSubmit">Save to Song_Intake</button>
+        </div>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -632,23 +728,25 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   <div class="modal">
     <div class="modal-head">
       <h2>📅 Add Routine / Rehearsal Plan</h2>
-      <button class="btn btn-sm" onclick="closeModal('scheduleModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('scheduleModal')" aria-label="Close">✕</button>
     </div>
-    <div class="grid-2">
-      <div><label class="fld-lbl">Period Type</label><select id="pPeriod"><option>Weekly</option><option>Monthly</option><option>Stage-Gig</option><option>Reel-Sprint</option></select></div>
-      <div><label class="fld-lbl">Target Date</label><input id="pDate" type="date"></div>
-      <div><label class="fld-lbl">Day / Slot Label</label><input id="pSlot" placeholder="e.g., Tue — Deep Forge (2 Hr)"></div>
-      <div><label class="fld-lbl">Goal Type</label><select id="pGoal"><option>Reel-Shoot</option><option>Stage-Set</option><option>Rehearsal</option><option>Riyaaz</option><option>Lyrics-Add</option></select></div>
-      <div style="grid-column:1/-1;">
-        <label class="fld-lbl">Filter &amp; Link Song (Optional)</label>
-        <input id="pSongFilter" type="search" placeholder="Type to filter songs..." oninput="populatePlanSongs()" style="margin-bottom:6px;">
-        <select id="pSong"></select>
+    <div class="modal-body" id="scheduleModalBody">
+      <div class="grid-2">
+        <div><label class="fld-lbl">Period Type</label><select id="pPeriod"><option>Weekly</option><option>Monthly</option><option>Stage-Gig</option><option>Reel-Sprint</option></select></div>
+        <div><label class="fld-lbl">Target Date</label><input id="pDate" type="date"></div>
+        <div><label class="fld-lbl">Day / Slot Label</label><input id="pSlot" placeholder="e.g., Tue — Deep Forge (2 Hr)"></div>
+        <div><label class="fld-lbl">Goal Type</label><select id="pGoal"><option>Reel-Shoot</option><option>Stage-Set</option><option>Rehearsal</option><option>Riyaaz</option><option>Lyrics-Add</option></select></div>
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Filter &amp; Link Song (Optional)</label>
+          <input id="pSongFilter" type="search" placeholder="Type to filter songs..." oninput="populatePlanSongs()" style="margin-bottom:6px;">
+          <select id="pSong"></select>
+        </div>
+        <div style="grid-column:1/-1;"><label class="fld-lbl">Notes / Focus</label><textarea id="pNotes" rows="3" placeholder="e.g., Fan OFF check, 50+15+50 Deep Forge, smooth meend on antara"></textarea></div>
       </div>
-      <div style="grid-column:1/-1;"><label class="fld-lbl">Notes / Focus</label><textarea id="pNotes" rows="3" placeholder="e.g., Fan OFF check, 50+15+50 Deep Forge, smooth meend on antara"></textarea></div>
-    </div>
-    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
-      <button class="btn" onclick="closeModal('scheduleModal')">Cancel</button>
-      <button class="btn btn-gold" onclick="saveScheduleItem()">Commit Plan Item</button>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('scheduleModal')">Cancel</button>
+        <button class="btn btn-gold" onclick="saveScheduleItem()">Commit Plan Item</button>
+      </div>
     </div>
   </div>
 </div>
@@ -658,28 +756,30 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   <div class="modal">
     <div class="modal-head">
       <h2>⚙ Bridge, Vault &amp; Cache Settings</h2>
-      <button class="btn btn-sm" onclick="closeModal('settingsModal')">✕</button>
+      <button class="btn btn-sm" onclick="closeModal('settingsModal')" aria-label="Close">✕</button>
     </div>
-    <p class="small-muted" style="margin-top:0;">Settings are stored in browser <code>localStorage</code> and shared with Stage Lyrics Studio v6.4. Song snapshots live in <code>IndexedDB</code> (scales past 10,000 songs on iPhone Safari).</p>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <div>
-        <label class="fld-lbl">Apps Script Bridge URL (/exec)</label>
-        <input id="sApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+    <div class="modal-body" id="settingsModalBody">
+      <p class="small-muted" style="margin-top:0;">Settings are stored in browser <code>localStorage</code> and shared with Stage Lyrics Studio v6.4. Song snapshots live in <code>IndexedDB</code> (scales past 10,000 songs on iPhone Safari).</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label class="fld-lbl">Apps Script Bridge URL (/exec)</label>
+          <input id="sApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div>
+          <label class="fld-lbl">Obsidian Vault Name (fixed, unversioned folder in iCloud Drive)</label>
+          <input id="sVaultName" type="text" placeholder="Nambik_Vocal_Vault">
+        </div>
+        <div>
+          <label class="fld-lbl">Stage Lyrics Studio File / URL</label>
+          <input id="sStageUrl" type="text" placeholder="Nambik_Stage_Studio_v6_4.html">
+        </div>
       </div>
-      <div>
-        <label class="fld-lbl">Obsidian Vault Name (fixed, unversioned folder in iCloud Drive)</label>
-        <input id="sVaultName" type="text" placeholder="Nambik_Vocal_Vault">
-      </div>
-      <div>
-        <label class="fld-lbl">Stage Lyrics Studio File / URL</label>
-        <input id="sStageUrl" type="text" placeholder="Nambik_Stage_Studio_v6_4.html">
-      </div>
-    </div>
-    <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
-      <button class="btn btn-rose" onclick="clearIdbCache()">Clear IndexedDB Cache</button>
-      <div style="display:flex;gap:8px;">
-        <button class="btn" onclick="closeModal('settingsModal')">Cancel</button>
-        <button class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+        <button class="btn btn-rose" onclick="clearIdbCache()">Clear IndexedDB Cache</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="closeModal('settingsModal')">Cancel</button>
+          <button class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
+        </div>
       </div>
     </div>
   </div>
@@ -767,7 +867,6 @@ function getConfig() {
   try { c = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}"); } catch (e) {}
   let changed = false;
 
-  // Migrate old versioned vault names & Stage Studio links transparently
   let vaultName = (c.vaultName || DEFAULT_LINKS.vaultName).trim();
   if (vaultName === "Nambik_Vocal_Vault_v3_1" || vaultName === "Nambik_Vocal_Vault_v3_2") {
     vaultName = "Nambik_Vocal_Vault";
@@ -1389,10 +1488,7 @@ function syncBadgeHtml(st) {
   return `<span class="badge ${cls}">${esc(lbl)}</span>`;
 }
 
-// Compact v3.3.1 list card:
-// - Text-only color-coded buttons (zero icons inside 5-button row)
-// - Listen sits beside clear labeled Edit button
-// - Teal dashed "+ Drive" clearly distinguishes missing folder from existing Drive
+// Compact v3.3.2 list card (text-only color-coded buttons, strict width containment, matra-safe titles)
 function buildSongCardHtml(s) {
   const cfg = getConfig();
   const stageCls = s.stage_status === "5-Stage Ready" ? "b-stage-ready" : (s.stage_status === "3-Learning" || s.stage_status === "4-In Progress" ? "b-learning" : "");
@@ -1611,7 +1707,7 @@ function openScheduleModal() {
   document.getElementById("pNotes").value = "";
   document.getElementById("pSongFilter").value = "";
   populatePlanSongs();
-  document.getElementById("scheduleModal").classList.remove("hidden");
+  openModalById("scheduleModal", "scheduleModalBody");
 }
 
 async function saveScheduleItem() {
@@ -1736,6 +1832,28 @@ function renderSyncTab() {
 }
 
 // ============================================================================
+// MODAL HELPERS (SCROLL LOCK FOR CHROME/SAFARI iOS)
+// ============================================================================
+function syncBodyModalLock() {
+  const anyOpen = !!document.querySelector(".modal-bg:not(.hidden)");
+  document.body.classList.toggle("modal-open", anyOpen);
+}
+
+function openModalById(modalId, bodyId) {
+  document.getElementById(modalId).classList.remove("hidden");
+  if (bodyId) {
+    const bodyEl = document.getElementById(bodyId);
+    if (bodyEl) bodyEl.scrollTop = 0;
+  }
+  syncBodyModalLock();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+  syncBodyModalLock();
+}
+
+// ============================================================================
 // SONG DETAIL MODAL (STRICT READ-ONLY <-> EDIT, 1:1 FIELD PARITY)
 // ============================================================================
 function openSongModal(songId, mode) {
@@ -1747,9 +1865,7 @@ function openSongModal(songId, mode) {
   renderReadPane(s);
   renderEditPane(s);
   setModalMode(mode || "read");
-  const box = document.getElementById("songModalBox");
-  if (box) box.scrollTop = 0;
-  document.getElementById("songModal").classList.remove("hidden");
+  openModalById("songModal", "songModalBody");
 }
 
 function setModalMode(mode) {
@@ -1758,8 +1874,8 @@ function setModalMode(mode) {
   document.getElementById("mEditPane").classList.toggle("hidden", isRead);
   document.getElementById("mtabRead").className = "btn btn-sm " + (isRead ? "btn-gold" : "");
   document.getElementById("mtabEdit").className = "btn btn-sm " + (!isRead ? "btn-gold" : "");
-  const box = document.getElementById("songModalBox");
-  if (box) box.scrollTop = 0;
+  const bodyEl = document.getElementById("songModalBody");
+  if (bodyEl) bodyEl.scrollTop = 0;
 }
 
 function roLinkRowHtml(label, url, btnText, fallbackHtml) {
@@ -1769,8 +1885,6 @@ function roLinkRowHtml(label, url, btnText, fallbackHtml) {
   return `<tr><td>${esc(label)}</td><td>${valHtml}</td></tr>`;
 }
 
-// Strictly Read-Only view: mirrors ALL 20 Edit fields (all statuses + all 8 links).
-// Zero mutating controls here — switch to Edit tab to make changes.
 function renderReadPane(s) {
   const cfg = getConfig();
   const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
@@ -1986,7 +2100,7 @@ function openCaptureModal() {
   document.getElementById("cReel").value = "2-Wishlist";
   document.getElementById("cDupWarn").classList.add("hidden");
   document.getElementById("cServerDupWarn").classList.add("hidden");
-  document.getElementById("captureModal").classList.remove("hidden");
+  openModalById("captureModal", "captureModalBody");
 }
 
 function checkCaptureDuplicate() {
@@ -2128,7 +2242,7 @@ function openSettingsModal() {
   document.getElementById("sApiUrl").value = cfg.url;
   document.getElementById("sVaultName").value = cfg.vaultName;
   document.getElementById("sStageUrl").value = cfg.stageUrl;
-  document.getElementById("settingsModal").classList.remove("hidden");
+  openModalById("settingsModal", "settingsModalBody");
 }
 
 function saveSettings() {
@@ -2184,7 +2298,6 @@ function switchTab(name) {
     document.getElementById("tab-" + sec).classList.toggle("hidden", sec !== name);
   });
 }
-function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
