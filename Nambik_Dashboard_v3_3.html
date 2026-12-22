@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik Studio">
-<title>Nambik Studio v3.3 — Repertoire Command Center</title>
+<title>Nambik Studio v3.3.1 — Repertoire Command Center</title>
 <style>
 :root {
   --bg: #0b0e14;
@@ -19,9 +19,11 @@
   --gold: #f5b942;
   --gold-dim: rgba(245,185,66,0.16);
   --green: #34d399;
-  --green-dim: rgba(52,211,153,0.15);
+  --green-dim: rgba(52,211,153,0.16);
   --blue: #7dd3fc;
   --blue-dim: rgba(56,189,248,0.16);
+  --teal: #5eead4;
+  --teal-dim: rgba(45,212,191,0.16);
   --purple: #d8b4fe;
   --purple-dim: rgba(192,132,252,0.16);
   --amber: #fbbf24;
@@ -206,7 +208,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .page-num.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
 .page-ellipsis { color: var(--muted); padding: 0 4px; font-weight: 700; }
 
-/* Compact Decluttered Song Cards (v3.3) */
+/* Compact Decluttered Song Cards (v3.3.1) */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 8px; }
 .card {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -239,36 +241,40 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .b-amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,0.4); }
 .b-warn { background: var(--rose-dim); color: var(--rose); border-color: rgba(253,164,175,0.4); }
 
-/* Precisely aligned 5-column single-row action bar (no Practised icon) */
+/* Text-only color-coded 5-column action bar (crisp typography, compact height) */
 .card-actions {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
   margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(38,51,77,0.7);
 }
 .act-btn, a.act-btn:link, a.act-btn:visited {
-  border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+  border: 1px solid #3a4c6e; background: #1e2940; color: var(--text);
   -webkit-text-fill-color: var(--text);
-  border-radius: 8px; padding: 5px 2px; font-family: var(--font); cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 1px; min-width: 0; line-height: 1.08; transition: background 0.14s, border-color 0.14s;
+  border-radius: 8px; padding: 7px 2px; min-height: 30px; font-family: var(--font); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1px; line-height: 1.1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background 0.14s, border-color 0.14s;
 }
-.act-btn:hover, a.act-btn:hover { background: var(--bg-hover); border-color: #3d5178; }
+@media (max-width: 390px) { .act-btn, a.act-btn:link, a.act-btn:visited { font-size: 10.5px; padding: 7px 1px; } }
+.act-btn:hover, a.act-btn:hover { background: #263452; border-color: #4f6794; }
 .act-btn:active { transform: scale(0.96); }
-.act-btn .ai { font-size: 12px; line-height: 1; }
-.act-btn .al { font-size: 9.6px; font-weight: 700; letter-spacing: 0.1px; white-space: nowrap; }
 .act-btn.act-green, a.act-btn.act-green:link, a.act-btn.act-green:visited {
-  background: var(--green-dim); color: var(--green); -webkit-text-fill-color: var(--green); border-color: rgba(52,211,153,0.4);
+  background: var(--green-dim); color: var(--green); -webkit-text-fill-color: var(--green); border-color: rgba(52,211,153,0.45);
 }
 .act-btn.act-rose, a.act-btn.act-rose:link, a.act-btn.act-rose:visited {
-  background: var(--rose-dim); color: var(--rose); -webkit-text-fill-color: var(--rose); border-color: rgba(253,164,175,0.42);
+  background: var(--rose-dim); color: var(--rose); -webkit-text-fill-color: var(--rose); border-color: rgba(253,164,175,0.45);
 }
 .act-btn.act-gold, a.act-btn.act-gold:link, a.act-btn.act-gold:visited {
-  background: var(--gold-dim); color: var(--gold); -webkit-text-fill-color: var(--gold); border-color: rgba(245,185,66,0.48);
+  background: var(--gold-dim); color: var(--gold); -webkit-text-fill-color: var(--gold); border-color: rgba(245,185,66,0.5);
 }
 .act-btn.act-blue, a.act-btn.act-blue:link, a.act-btn.act-blue:visited {
-  background: var(--blue-dim); color: var(--blue); -webkit-text-fill-color: var(--blue); border-color: rgba(125,211,252,0.44);
+  background: var(--blue-dim); color: var(--blue); -webkit-text-fill-color: var(--blue); border-color: rgba(125,211,252,0.48);
+}
+.act-btn.act-teal, a.act-btn.act-teal:link, a.act-btn.act-teal:visited {
+  background: var(--teal-dim); color: var(--teal); -webkit-text-fill-color: var(--teal); border-color: rgba(94,234,212,0.46); border-style: dashed;
 }
 .act-btn.act-purple, a.act-btn.act-purple:link, a.act-btn.act-purple:visited {
-  background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.42);
+  background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.46);
 }
 
 /* Pre-Record & Planner & Panels */
@@ -345,8 +351,8 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 
 .toast {
   position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
-  z-index: 200; background: #10b981; color: #052e16; font-weight: 800; font-size: 13px;
-  padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  z-index: 200; background: #10b981; color: #052e16; font-weight: 800; font-size: 12px;
+  line-height: 1.3; padding: 9px 15px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
   max-width: 92vw; text-align: center;
 }
 .toast.err { background: var(--rose); color: #fff; }
@@ -360,7 +366,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Vocal Studio v3.3</h1>
+        <h1>Nambik Vocal Studio v3.3.1</h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -405,7 +411,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       <div class="top-brand">
         <div class="logo">N</div>
         <div>
-          <h1>Nambik Studio v3.3</h1>
+          <h1>Nambik Studio v3.3.1</h1>
           <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
         </div>
       </div>
@@ -578,8 +584,8 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       <button class="btn btn-sm" onclick="closeModal('songModal')">✕</button>
     </div>
     <div class="modal-tabs">
-      <button id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">📖 Read-Only Card</button>
-      <button id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">✎ Edit</button>
+      <button id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">Read-Only Card</button>
+      <button id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
     </div>
     <div id="mReadPane"></div>
     <div id="mEditPane" class="hidden"></div>
@@ -615,7 +621,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       </div>
       <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
         <button type="button" class="btn" onclick="closeModal('captureModal')">Cancel</button>
-        <button type="submit" class="btn btn-gold" id="btnCaptureSubmit">💾 Add to Song_Intake</button>
+        <button type="submit" class="btn btn-gold" id="btnCaptureSubmit">Save to Song_Intake</button>
       </div>
     </form>
   </div>
@@ -642,7 +648,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
       <button class="btn" onclick="closeModal('scheduleModal')">Cancel</button>
-      <button class="btn btn-gold" onclick="saveScheduleItem()">💾 Commit Plan Item</button>
+      <button class="btn btn-gold" onclick="saveScheduleItem()">Commit Plan Item</button>
     </div>
   </div>
 </div>
@@ -670,10 +676,10 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       </div>
     </div>
     <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
-      <button class="btn btn-rose" onclick="clearIdbCache()">🗑 Clear IndexedDB Cache</button>
+      <button class="btn btn-rose" onclick="clearIdbCache()">Clear IndexedDB Cache</button>
       <div style="display:flex;gap:8px;">
         <button class="btn" onclick="closeModal('settingsModal')">Cancel</button>
-        <button class="btn btn-gold" onclick="saveSettings()">💾 Save &amp; Sync</button>
+        <button class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
       </div>
     </div>
   </div>
@@ -1011,6 +1017,17 @@ function togglePinVis() {
   btn.textContent = showing ? "👁" : "🙈";
 }
 
+function formatRefreshStatusToast(prefix) {
+  const sc = STATE.syncCounts || {};
+  const pendObs = (sc.pending_sync || 0) + (sc.new_card || 0);
+  const conf = sc.sync_conflict || 0;
+  let msg = `${prefix} ${STATE.songs.length.toLocaleString()} songs from Sheet`;
+  if (pendObs > 0) msg += ` • ${pendObs} pending Obsidian pull`;
+  if (conf > 0) msg += ` • ${conf} conflict${conf === 1 ? "" : "s"}`;
+  if (pendObs === 0 && conf === 0) msg += ` • All synced`;
+  return msg;
+}
+
 async function attemptUnlock(autoPin) {
   const pin = (autoPin !== undefined ? autoPin : document.getElementById("pinInput").value).trim();
   const errEl = document.getElementById("pinErr");
@@ -1039,7 +1056,7 @@ async function attemptUnlock(autoPin) {
     hydrateApp(data);
     await saveSnapshotToIdb();
     showUnlocked();
-    if (autoPin === undefined) toast(`Live synced (${STATE.songs.length.toLocaleString()} songs)`);
+    if (autoPin === undefined) toast(formatRefreshStatusToast("Loaded"));
   } catch (e) {
     const cached = await idbGet(IDB_KEY).catch(() => null);
     const cfg = getConfig();
@@ -1063,11 +1080,11 @@ async function pullLiveFromCloud(showToast) {
   btn.disabled = true; btn.textContent = "…";
   try {
     const data = await postBridge("getAll", { format: "compact" });
-    if (!data || !data.ok) throw new Error((data && data.error) || "Sync failed");
+    if (!data || !data.ok) throw new Error((data && data.error) || "Refresh failed");
     STATE.isLive = true;
     hydrateApp(data);
     await saveSnapshotToIdb();
-    if (showToast) toast(`Synced ${STATE.songs.length.toLocaleString()} songs & LOVs live`);
+    if (showToast) toast(formatRefreshStatusToast("Refreshed"));
   } catch (e) {
     STATE.isLive = false;
     updateSyncBanner("Offline / Error: " + e.message);
@@ -1372,24 +1389,23 @@ function syncBadgeHtml(st) {
   return `<span class="badge ${cls}">${esc(lbl)}</span>`;
 }
 
-// Compact v3.3 list card:
-// - Practiced button removed from list
-// - Listen sits directly beside clear labeled "Edit" button
-// - Only core status badges displayed cleanly (Stage, Reel if planned, Set Slot)
-// - Single aligned 5-column action row shrinks card height ~30-35%
+// Compact v3.3.1 list card:
+// - Text-only color-coded buttons (zero icons inside 5-button row)
+// - Listen sits beside clear labeled Edit button
+// - Teal dashed "+ Drive" clearly distinguishes missing folder from existing Drive
 function buildSongCardHtml(s) {
   const cfg = getConfig();
   const stageCls = s.stage_status === "5-Stage Ready" ? "b-stage-ready" : (s.stage_status === "3-Learning" || s.stage_status === "4-In Progress" ? "b-learning" : "");
   const reelActive = ["3-Ready to Record", "4-In Progress", "5-Published"].includes(s.reel_status);
   const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
   const listenBtn = s.ref_link
-    ? `<a class="act-btn act-green" href="${esc(s.ref_link)}" target="_blank" rel="noopener" aria-label="Listen on YouTube"><span class="ai">▶</span><span class="al">Listen</span></a>`
-    : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener" aria-label="Find on YouTube"><span class="ai">🔍</span><span class="al">Find YT</span></a>`;
+    ? `<a class="act-btn act-green" href="${esc(s.ref_link)}" target="_blank" rel="noopener" aria-label="Listen on YouTube">Listen</a>`
+    : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener" aria-label="Find on YouTube">Find YT</a>`;
   const stageHref = cfg.stageUrl + "?song=" + encodeURIComponent(s.song_id);
   const obsHref = buildObsidianSongUri(s);
   const driveBtn = s.media_link
-    ? `<a class="act-btn" href="${esc(s.media_link)}" target="_blank" rel="noopener" aria-label="Open Drive Folder"><span class="ai">📁</span><span class="al">Drive</span></a>`
-    : `<button type="button" class="act-btn act-blue" onclick="createDriveFolder('${esc(s.song_id)}')" aria-label="Create Sharded Drive Folder"><span class="ai">➕</span><span class="al">Drive</span></button>`;
+    ? `<a class="act-btn" href="${esc(s.media_link)}" target="_blank" rel="noopener" aria-label="Open Drive Folder">Drive</a>`
+    : `<button type="button" class="act-btn act-teal" onclick="createDriveFolder('${esc(s.song_id)}')" aria-label="Create Sharded Drive Folder">+ Drive</button>`;
 
   return `
   <article class="card">
@@ -1411,9 +1427,9 @@ function buildSongCardHtml(s) {
     </div>
     <div class="card-actions">
       ${listenBtn}
-      <button type="button" class="act-btn act-gold" onclick="openSongModal('${esc(s.song_id)}','edit')" aria-label="Edit Song"><span class="ai">✎</span><span class="al">Edit</span></button>
-      <a class="act-btn act-blue" href="${esc(stageHref)}" aria-label="Open Stage Lyrics Studio"><span class="ai">🎼</span><span class="al">Stage</span></a>
-      <a class="act-btn act-purple" href="${esc(obsHref)}" aria-label="Open in Obsidian"><span class="ai">📖</span><span class="al">Obsidian</span></a>
+      <button type="button" class="act-btn act-gold" onclick="openSongModal('${esc(s.song_id)}','edit')" aria-label="Edit Song">Edit</button>
+      <a class="act-btn act-blue" href="${esc(stageHref)}" aria-label="Open Stage Lyrics Studio">Stage</a>
+      <a class="act-btn act-purple" href="${esc(obsHref)}" aria-label="Open in Obsidian">Obsidian</a>
       ${driveBtn}
     </div>
   </article>`;
@@ -1574,9 +1590,9 @@ function renderPlanner() {
           <div class="small-muted">${esc(p.notes || "")}</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          ${p.song_id ? `<button class="btn btn-sm" onclick="openSongModal('${esc(p.song_id)}','read')">📖 Card</button>` : ""}
+          ${p.song_id ? `<button class="btn btn-sm" onclick="openSongModal('${esc(p.song_id)}','read')">Card</button>` : ""}
           <button class="btn btn-sm ${p.status === "Done" ? "btn-green" : "btn-gold"}" onclick="togglePlanDone('${esc(p.plan_id)}')">${p.status === "Done" ? "✓ Done" : "Mark Done"}</button>
-          <button class="btn btn-sm btn-rose" onclick="deletePlanItem('${esc(p.plan_id)}')">🗑</button>
+          <button class="btn btn-sm btn-rose" onclick="deletePlanItem('${esc(p.plan_id)}')">Delete</button>
         </div>
       </div>`).join("")
     : `<div class="small-muted">No schedule items in this filter. Tap "+ Add Plan" to schedule your week or month.</div>`;
@@ -1763,16 +1779,16 @@ function renderReadPane(s) {
   const relPath = `02_Songs/${s.language || "Other"}/${computeBucketName(s.song_id, 500)}/${sanitizeFilename(s.title, s.song_id)}.md`;
 
   const topDriveHtml = s.media_link
-    ? `<a class="act-btn" href="${esc(s.media_link)}" target="_blank" rel="noopener"><span class="ai">📁</span><span class="al">Drive</span></a>`
-    : `<div class="act-btn" style="opacity:0.45;cursor:default;"><span class="ai">📁</span><span class="al">No Drive</span></div>`;
+    ? `<a class="act-btn" href="${esc(s.media_link)}" target="_blank" rel="noopener">Drive</a>`
+    : `<div class="act-btn" style="opacity:0.45;cursor:default;">No Drive</div>`;
 
   document.getElementById("mReadPane").innerHTML = `
     <div class="modal-launch-bar">
       ${s.ref_link
-        ? `<a class="act-btn act-green" href="${esc(s.ref_link)}" target="_blank" rel="noopener"><span class="ai">▶</span><span class="al">Listen</span></a>`
-        : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener"><span class="ai">🔍</span><span class="al">Find YT</span></a>`}
-      <a class="act-btn act-blue" href="${esc(stageHref)}"><span class="ai">🎼</span><span class="al">Stage</span></a>
-      <a class="act-btn act-purple" href="${esc(obsHref)}"><span class="ai">📖</span><span class="al">Obsidian</span></a>
+        ? `<a class="act-btn act-green" href="${esc(s.ref_link)}" target="_blank" rel="noopener">Listen</a>`
+        : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">Find YT</a>`}
+      <a class="act-btn act-blue" href="${esc(stageHref)}">Stage</a>
+      <a class="act-btn act-purple" href="${esc(obsHref)}">Obsidian</a>
       ${topDriveHtml}
     </div>
 
@@ -1807,13 +1823,13 @@ function renderReadPane(s) {
       ${roLinkRowHtml(
         "YouTube Reference",
         s.ref_link,
-        "▶ Listen YT",
-        `<span class="ro-link-missing">Not added</span> &nbsp;<a class="btn btn-sm btn-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">🔍 Find YT</a>`
+        "Listen YT",
+        `<span class="ro-link-missing">Not added</span> &nbsp;<a class="btn btn-sm btn-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">Find YT</a>`
       )}
-      ${roLinkRowHtml("Karaoke Link", s.karaoke_link, "🎤 Karaoke")}
-      ${roLinkRowHtml("Google Drive Folder", s.media_link, "📁 Drive Folder")}
-      ${roLinkRowHtml("Lyrics PDF Link", s.lyrics_pdf_link, "📄 Lyrics PDF")}
-      ${roLinkRowHtml("Ref Reel Link", s.ref_reel_link, "🎬 Ref Reel")}
+      ${roLinkRowHtml("Karaoke Link", s.karaoke_link, "Karaoke")}
+      ${roLinkRowHtml("Google Drive Folder", s.media_link, "Drive Folder")}
+      ${roLinkRowHtml("Lyrics PDF Link", s.lyrics_pdf_link, "Lyrics PDF")}
+      ${roLinkRowHtml("Ref Reel Link", s.ref_reel_link, "Ref Reel")}
       ${roLinkRowHtml("Instagram Short", s.insta_short_link, "IG Short")}
       ${roLinkRowHtml("YouTube Short", s.yt_short_link, "YT Short")}
       ${roLinkRowHtml("Facebook Short", s.fb_short_link, "FB Short")}
@@ -1878,7 +1894,7 @@ function renderEditPane(s) {
       ${s.media_link ? "<span></span>" : `<button type="button" class="btn btn-blue" id="btnModalDrive" onclick="createDriveFolderFromModal('${esc(s.song_id)}')">+ Auto-Create Drive Folder</button>`}
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn" onclick="setModalMode('read')">Cancel</button>
-        <button type="button" class="btn btn-gold" id="btnSaveEdit" onclick="saveSongEdits('${esc(s.song_id)}')">💾 Save to Intake</button>
+        <button type="button" class="btn btn-gold" id="btnSaveEdit" onclick="saveSongEdits('${esc(s.song_id)}')">Save to Intake</button>
       </div>
     </div>
   `;
@@ -1916,11 +1932,14 @@ async function saveSongEdits(songId) {
     renderReadPane(STATE.songs[idx]);
     renderEditPane(STATE.songs[idx]);
     setModalMode("read");
-    toast(`Saved ${songId} → ${res.song.sync_status}`);
+    const st = res.song.sync_status;
+    toast(st === "pending_sync"
+      ? `Saved ${songId} to Sheet • Run Pull in Obsidian to sync`
+      : `Saved ${songId} → ${st}`);
   } catch (e) {
     toast("Save failed: " + e.message, true);
   } finally {
-    btn.disabled = false; btn.textContent = "💾 Save to Intake";
+    btn.disabled = false; btn.textContent = "Save to Intake";
   }
 }
 
@@ -1937,7 +1956,7 @@ async function createDriveFolder(songId) {
       renderReadPane(STATE.songs[idx]);
       renderEditPane(STATE.songs[idx]);
     }
-    toast(`📁 Created in ${res.bucket}! Link saved.`);
+    toast(`Created Drive folder in ${res.bucket} • Pending Obsidian pull`);
     return res.folderUrl;
   } catch (e) {
     toast("Drive folder failed: " + e.message, true);
@@ -2016,11 +2035,11 @@ async function submitCaptureSong(ev, force) {
     await saveSnapshotToIdb();
     recomputeAndRenderAll();
     closeModal("captureModal");
-    toast(`Added ${res.song.song_id} as new_card!`);
+    toast(`Added ${res.song.song_id} as new_card • Run Pull in Obsidian`);
   } catch (e) {
     toast("Add failed: " + e.message, true);
   } finally {
-    btn.disabled = false; btn.textContent = "💾 Add to Song_Intake";
+    btn.disabled = false; btn.textContent = "Save to Song_Intake";
   }
 }
 
@@ -2175,7 +2194,7 @@ function toast(msg, isErr) {
   el.textContent = msg;
   el.className = "toast" + (isErr ? " err" : "");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
 }
 
 document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") attemptUnlock(); });
