@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik Repertoire">
-<title>Nambik Repertoire v3.4 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.4.1 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -456,6 +456,11 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   padding: 13px 14px; font-family: var(--font); font-size: 14.5px; line-height: 1.72;
   color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
 }
+.lyr-stanza-hdr {
+  display: inline-block; color: var(--gold); font-weight: 700; font-size: 0.88em;
+  letter-spacing: 0.25px; margin-top: 2px;
+}
+.lyr-refrain { color: var(--muted); font-weight: 600; }
 .lyr-empty {
   background: var(--bg); border: 1px dashed var(--border); border-radius: 12px;
   padding: 20px 14px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.55;
@@ -480,7 +485,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.4</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.4.1</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -525,7 +530,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
       <div class="top-brand">
         <div class="logo">N</div>
         <div>
-          <h1>Nambik Repertoire <span class="ver-tag">v3.4</span></h1>
+          <h1>Nambik Repertoire <span class="ver-tag">v3.4.1</span></h1>
           <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
         </div>
       </div>
@@ -1998,6 +2003,22 @@ function formatLyricsDate(iso) {
   } catch (e) { return iso; }
 }
 
+// Safe HTML formatter for mirrored Markdown lyrics (renders **Stanza Headers** cleanly without raw asterisks)
+function formatLyricsForDisplay(rawText) {
+  const lines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n");
+  return lines.map(line => {
+    const trimmed = line.trim();
+    const hdrMatch = trimmed.match(/^\*\*([^*\n]{1,80})\*\*$/);
+    if (hdrMatch) {
+      return `<strong class="lyr-stanza-hdr">${esc(hdrMatch[1].trim())}</strong>`;
+    }
+    let html = esc(line);
+    html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/(।।[^।]+।।|\|\|[^|]+\|\|)/g, '<span class="lyr-refrain">$1</span>');
+    return html;
+  }).join("\n");
+}
+
 function renderLyricsPaneState(song, rec, statusNote, errMsg) {
   const cfg = getConfig();
   const obsHref = buildObsidianSongUri(song);
@@ -2008,7 +2029,7 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg) {
     : (statusNote || (hasText ? `Mirrored ${formatLyricsDate(rec.updated_at)} • Read-only (Master: Obsidian)` : "Obsidian ## Lyrics → Lyrics_Store"));
 
   const bodyHtml = hasText
-    ? `<div id="lyrCanvas" class="lyr-canvas" style="font-size:${STATE.lyricsFontPx}px;">${esc(rec.lyrics_text)}</div>`
+    ? `<div id="lyrCanvas" class="lyr-canvas" style="font-size:${STATE.lyricsFontPx}px;">${formatLyricsForDisplay(rec.lyrics_text)}</div>`
     : `<div class="lyr-empty">
         <div style="font-weight:700;color:var(--text);margin-bottom:5px;">No lyrics mirrored yet for ${esc(song.song_id)}</div>
         Paste clean lyrics under <code>## Lyrics</code> in Obsidian (via Nambik LyricLab) and run <strong>QuickAdd: Nambik Push Lyrics</strong> to mirror them here for instant phone viewing.
