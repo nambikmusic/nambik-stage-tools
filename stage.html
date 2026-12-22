@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik LyricLab">
-<title>Nambik LyricLab v6.6.1 — A4 Print &amp; Sight-Reading Lab</title>
+<title>Nambik LyricLab v6.6.2 — A4 Print &amp; Sight-Reading Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -76,18 +76,22 @@ a { color: inherit; text-decoration: none; }
   min-width: 0;
 }
 @media (max-width: 720px) {
-  .topbar { position: static; padding: 7px 10px; gap: 6px; }
-  .topbar-row { flex-wrap: nowrap; gap: 5px; }
-  .brand-title { gap: 5px; }
-  .brand-title h1 { font-size: 13.2px; }
+  .topbar { position: static; padding: 8px 10px; gap: 6px; }
+  .topbar-row { flex-wrap: nowrap; gap: 6px; }
+  .brand-title { gap: 6px; min-width: 0; overflow: hidden; flex: 1; }
+  .brand-title h1 { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
   .brand-badge { font-size: 9.8px; padding: 1.5px 6px; }
-  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { font-size: 10.8px; padding: 4.5px 7px; }
-  .mode-tab { font-size: 11px; padding: 5px 8px; }
-  .script-btn { font-size: 11px; padding: 3.5px 7px; }
+  .top-actions { flex-wrap: nowrap; flex-shrink: 0; gap: 5px; }
+  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { font-size: 11px; padding: 5px 8px; }
+  .mode-tab { font-size: 11.2px; padding: 5px 8.5px; }
+  .script-btn { font-size: 11.2px; padding: 4px 7.5px; }
 }
-@media (max-width: 390px) {
+@media (max-width: 540px) {
   .brand-badge { display: none; }
+}
+@media (max-width: 380px) {
   .mode-tab { font-size: 10.5px; padding: 5px 6.5px; }
+  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { font-size: 10.4px; padding: 4.5px 6.5px; }
 }
 @media (min-width: 1080px) {
   .topbar {
@@ -691,7 +695,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
   <div class="topbar-row">
     <div class="brand-title">
       <span class="brand-dot"></span>
-      <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.6.1</span></h1>
+      <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.6.2</span></h1>
       <span class="brand-badge" id="catalogCountBadge">Stateless</span>
     </div>
     <div class="top-actions">
@@ -1251,7 +1255,6 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
           <input class="input" id="cDashUrl" type="text" placeholder="index.html">
           <div class="preset-chips">
             <button type="button" class="btn btn-sm" data-dashpreset="index.html">index.html (Root)</button>
-            <button type="button" class="btn btn-sm" data-dashpreset="Nambik_Dashboard_v3_3_2.html">v3.3.2</button>
             <button type="button" class="btn btn-sm btn-green" id="testDashBtn">Test Link</button>
           </div>
         </div>
@@ -1288,17 +1291,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
   const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwMNxFlJzYlWP9PLVKy7BiE8raUUK6R87WuuJe4u2AmY-FHpSPqjoyMilpHcgMJTHOE/exec";
   const DEFAULT_VAULT = "Nambik_Vocal_Vault";
   const DEFAULT_DASH_URL = "index.html";
-  const DASH_FALLBACK_CANDIDATES = ["index.html", "./", "Nambik_Dashboard_v3_4.html", "Nambik_Dashboard_v3_3_2.html"];
-  let sessionReferrerDash = "";
-  try {
-    if (document.referrer) {
-      const refUrl = new URL(document.referrer);
-      if (refUrl.origin === window.location.origin && !/(Stage_Studio|stage\.html)/i.test(refUrl.pathname)) {
-        sessionReferrerDash = refUrl.pathname.replace(/^\//, "") + refUrl.search;
-        if (sessionReferrerDash === "") sessionReferrerDash = "./";
-      }
-    }
-  } catch (e) {}
+  const DASH_FALLBACK_CANDIDATES = ["index.html", "./"];
   const MAX_DROPDOWN_OPTIONS = 200;
 
   const ALL_LANGUAGES = [
@@ -1342,6 +1335,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
   let draftSaveTimer = null;
   let hasUnsavedDraftChanges = false;
   let standaloneTitle = "";
+  let cloudLyricsReqSeq = 0;
 
   let targetScript = (() => {
     try {
@@ -1361,9 +1355,9 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
       c.vaultName = vaultName;
       changed = true;
     }
-    let dashboardUrl = (c.dashboardUrl || sessionReferrerDash || DEFAULT_DASH_URL).trim();
+    let dashboardUrl = (c.dashboardUrl || DEFAULT_DASH_URL).trim();
     if (/^Nambik_Dashboard_v3_[0-9_]+\.html$/i.test(dashboardUrl)) {
-      dashboardUrl = sessionReferrerDash || DEFAULT_DASH_URL;
+      dashboardUrl = DEFAULT_DASH_URL;
       c.dashboardUrl = dashboardUrl;
       changed = true;
     }
@@ -1562,7 +1556,6 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
   async function resolveWorkingDashboardUrl(preferred) {
     const candidates = Array.from(new Set([
       preferred,
-      sessionReferrerDash,
       getCfg().dashboardUrl,
       ...DASH_FALLBACK_CANDIDATES
     ].filter(Boolean)));
@@ -1590,7 +1583,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
       showToast("Open via GitHub Pages (nambikmusic.github.io) or set full Dashboard URL in Settings", true);
       return;
     }
-    const target = await resolveWorkingDashboardUrl(sessionReferrerDash || cfg.dashboardUrl);
+    const target = await resolveWorkingDashboardUrl(cfg.dashboardUrl || DEFAULT_DASH_URL);
     if (target && target !== cfg.dashboardUrl) {
       try {
         const prev = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}");
@@ -1910,7 +1903,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
     const sc = tScript || targetScript;
     const isKn = (sc === "kn");
     const dict = dicts[sc] || {};
-    let pre = repairLegacyTamil(rawText || "");
+    let pre = repairLegacyTamil(String(rawText || "").replace(/[\u200B-\u200D\uFEFF]+(?=[\u0BBE-\u0BCD\u0C3E-\u0C4D\u0CBE-\u0CCD\u093E-\u094D])/g, ""));
 
     const nonTaKeys = Object.keys(dict).filter(k => k && !/[\u0B80-\u0BFF]/.test(k));
     nonTaKeys.sort((a, b) => b.length - a.length).forEach(k => {
@@ -2328,7 +2321,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
         : `Open vault ${cfg.vaultName} in Obsidian`;
     }
     const dashEl = document.getElementById("dashBackLink");
-    if (dashEl) dashEl.href = sessionReferrerDash || cfg.dashboardUrl;
+    if (dashEl) dashEl.href = cfg.dashboardUrl || DEFAULT_DASH_URL;
     const diagEl = document.getElementById("obsDiagPath");
     if (diagEl) {
       diagEl.textContent = s
@@ -2382,8 +2375,43 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
     document.getElementById("undoTranslitBtn").style.display = "none";
     document.getElementById("draftSavedTag").textContent = draft.source === "legacy"
       ? "Recovered legacy draft"
-      : (draft.lyrics ? "Loaded from IndexedDB" : "IndexedDB draft (10K safe)");
+      : (draft.lyrics ? "Loaded from IndexedDB" : "Checking Cloud Lyrics…");
     renderSheet();
+    if (!draft.lyrics || !draft.lyrics.trim()) {
+      autoFetchCloudLyricsIfEmpty(songId);
+    }
+  }
+
+  async function autoFetchCloudLyricsIfEmpty(songId) {
+    const cfg = getCfg();
+    const tag = document.getElementById("draftSavedTag");
+    if (!cfg.url || !cfg.pin) {
+      if (tag && currentSong && currentSong.song_id === songId) tag.textContent = "IndexedDB draft (10K safe)";
+      return;
+    }
+    const reqId = ++cloudLyricsReqSeq;
+    try {
+      const resp = await fetch(cfg.url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "getLyrics", pin: cfg.pin, song_id: songId })
+      });
+      const data = await resp.json();
+      if (reqId !== cloudLyricsReqSeq || !currentSong || currentSong.song_id !== songId) return;
+      const ta = document.getElementById("lyricsInput");
+      if (ta.value.trim()) return; // User started typing while fetch was in flight
+      if (data && data.ok && data.found && data.lyrics_text) {
+        ta.value = data.lyrics_text;
+        currentDraft.lyrics = data.lyrics_text;
+        await writeLyricsDraft(songId, Object.assign({}, currentDraft));
+        if (tag && currentSong && currentSong.song_id === songId) tag.textContent = "Synced from Cloud Lyrics ✓";
+        renderSheet();
+      } else if (tag) {
+        tag.textContent = "IndexedDB draft (10K safe)";
+      }
+    } catch (e) {
+      if (tag && currentSong && currentSong.song_id === songId) tag.textContent = "IndexedDB draft (10K safe)";
+    }
   }
 
   // ===== RENDER BRANDED 1-PAGE A4 SHEET =====
@@ -3060,20 +3088,23 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
     const btn = document.getElementById("loadCloudLyricsBtn");
     const prevTxt = btn.textContent;
     btn.disabled = true; btn.textContent = "Loading…";
+    const songId = currentSong.song_id;
+    const reqId = ++cloudLyricsReqSeq;
     try {
       const resp = await fetch(cfg.url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "getLyrics", pin: cfg.pin, song_id: currentSong.song_id })
+        body: JSON.stringify({ action: "getLyrics", pin: cfg.pin, song_id: songId })
       });
       const data = await resp.json();
+      if (reqId !== cloudLyricsReqSeq || !currentSong || currentSong.song_id !== songId) return;
       if (!data || !data.ok) {
         const msg = (data && data.error) || "Lyrics fetch failed";
         showToast(/Unknown POST action/i.test(msg) ? "Deploy Bridge v3.3 first for Lyrics_Store" : msg, true);
         return;
       }
       if (!data.found || !data.lyrics_text) {
-        showToast(`No cloud lyrics saved yet for ${currentSong.song_id}`);
+        showToast(`No cloud lyrics saved yet for ${songId}`);
         return;
       }
       const ta = document.getElementById("lyricsInput");
@@ -3084,7 +3115,9 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
       ta.value = data.lyrics_text;
       schedulePersistDraft();
       renderSheet();
-      showToast(`Loaded cloud lyrics for ${currentSong.song_id}!`);
+      const tag = document.getElementById("draftSavedTag");
+      if (tag) tag.textContent = "Synced from Cloud Lyrics ✓";
+      showToast(`Loaded cloud lyrics for ${songId}!`);
     } catch (e) {
       showToast("Cloud lyrics error: " + e.message, true);
     } finally {
