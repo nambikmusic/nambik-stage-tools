@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik Repertoire">
-<title>Nambik Repertoire v3.5.0 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.1 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -122,6 +122,7 @@ select {
   #fPageSize.sel-compact, #planFilter.sel-compact { font-size: 16px; height: 36px !important; }
 }
 input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+.input-invalid { border-color: var(--rose) !important; box-shadow: 0 0 0 2px rgba(251,113,133,0.28) !important; }
 textarea { resize: vertical; min-height: 88px; padding: 9px 11px; line-height: 1.45; }
 label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px; color: var(--muted); margin-bottom: 5px; }
 
@@ -402,6 +403,8 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .b-warn { background: var(--rose-dim); color: var(--rose); border-color: rgba(253,164,175,0.4); }
 .b-event { background: var(--teal-dim); color: var(--teal); border-color: rgba(94,234,212,0.38); }
 .b-vibe { background: var(--purple-dim); color: var(--purple); border-color: rgba(216,180,254,0.38); }
+.b-custom { background: var(--gold-dim); color: var(--gold); border-color: rgba(245,185,66,0.42); cursor: pointer; font-family: var(--font); }
+.b-custom:hover { filter: brightness(1.12); }
 
 .card-actions {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
@@ -509,6 +512,10 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
   margin-bottom: 11px; flex-shrink: 0; min-width: 0;
 }
+.modal-id-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;
+}
+.modal-id-row .card-id { flex: 0 1 auto; }
 .modal-head h2 {
   margin: 2px 0 0; font-size: 15.8px; font-weight: 700; line-height: 1.4;
   overflow-wrap: anywhere; word-break: break-word;
@@ -563,17 +570,19 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .ro-table td:first-child { width: 39%; color: var(--muted); font-weight: 700; font-size: 11.6px; }
 .ro-link-missing { color: var(--muted); font-size: 11.5px; font-style: italic; }
 
-/* Upgraded 2-Row Lyrics Toolbar (Primary Actions + Reader Controls) */
+/* Upgraded 2-Row Lyrics Toolbar (Primary Actions + Compact Drive Icon) */
 .lyr-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 34px;
+  gap: 5px;
   align-items: center;
   margin-bottom: 6px;
 }
 .lyr-bar .btn, .lyr-bar a.btn:link, .lyr-bar a.btn:visited {
-  height: 34px; width: 100%; padding: 0 5px; font-size: 11.3px; border-radius: 8px;
+  height: 34px; width: 100%; padding: 0 4px; font-size: 11px; border-radius: 8px;
 }
+.lyr-bar .btn-lyr-drive { width: 34px; padding: 0; }
+.lyr-bar .btn-lyr-drive.is-create { border-style: dashed; }
 .lyr-subbar {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
   margin-bottom: 8px;
@@ -592,10 +601,11 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
 }
 .lyr-clean-tools {
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; min-width: 0;
 }
 .lyr-clean-tools .btn, .lyr-clean-tools a.btn:link, .lyr-clean-tools a.btn:visited {
-  height: 32px; padding: 0 10px; font-size: 11.3px;
+  height: 32px; padding: 0 7px; font-size: 11px; flex: 1 1 0; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis;
 }
 .lyr-script-hint {
   background: var(--blue-dim); border: 1px solid rgba(125,211,252,0.38); color: var(--blue);
@@ -669,6 +679,10 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 .tag-pill-rem.vibe .tag-pill-x { background: rgba(216,180,254,0.2); color: var(--purple); }
 .tag-pill-rem.vibe .tag-pill-x:hover { background: var(--rose-dim); color: var(--rose); }
 .ev-chip.vibe { background: var(--purple-dim); color: var(--purple); border-color: rgba(216,180,254,0.4); }
+.tag-pill-rem.custom { background: var(--gold-dim); color: var(--gold); border-color: rgba(245,185,66,0.45); }
+.tag-pill-rem.custom .tag-pill-x { background: rgba(245,185,66,0.22); color: var(--gold); }
+.tag-pill-rem.custom .tag-pill-x:hover { background: var(--rose-dim); color: var(--rose); }
+.ev-chip.custom { background: var(--gold-dim); color: var(--gold); border-color: rgba(245,185,66,0.42); }
 .tag-add-row { display: flex; gap: 6px; align-items: center; }
 .tag-add-row input { height: 36px !important; font-size: 13px; flex: 1; min-width: 0; }
 .tag-add-row .btn { height: 36px; padding: 0 12px; flex-shrink: 0; }
@@ -862,8 +876,12 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 .export-song-main { flex: 1; min-width: 0; }
 .export-song-title { font-weight: 700; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
 .export-song-meta { font-size: 10.8px; color: var(--muted); margin-top: 1px; }
+.modal-footer-sticky {
+  flex-shrink: 0; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px;
+  background: var(--bg-elev);
+}
 .export-actions-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 12px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
 }
 .export-actions-grid .btn { width: 100%; height: 38px; padding: 0 6px; font-size: 11.6px; }
 
@@ -959,7 +977,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.0</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.1</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -995,7 +1013,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.0</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.1</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1073,7 +1091,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       <div class="filters">
         <div class="search-wrap">
           <div class="search-input-box">
-            <input id="qSearch" type="search" placeholder="Search song, ID, singer, film, raaga..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="onSearchInput()" onsearch="onSearchInput()" onkeyup="onSearchKeyup(event)">
+            <input id="qSearch" type="search" placeholder="Search song, ID, singer, film, raaga, tag..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="onSearchInput()" onsearch="onSearchInput()" onkeyup="onSearchKeyup(event)">
             <button id="qClearBtn" type="button" class="search-clr hidden" onclick="clearSearchOnly()" title="Clear" aria-label="Clear search">
               <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -1248,7 +1266,10 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
   <div class="modal" id="songModalBox">
     <div class="modal-head">
       <div style="min-width:0;flex:1;">
-        <div id="mSongId" class="card-id"></div>
+        <div class="modal-id-row">
+          <div id="mSongId" class="card-id"></div>
+          <span id="mModalStatusPill" class="badge hidden"></span>
+        </div>
         <h2 id="mSongTitle"></h2>
       </div>
       <button type="button" class="modal-close" onclick="closeModal('songModal')" aria-label="Close">
@@ -1307,9 +1328,13 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
               <label class="fld-lbl">Vibe / Energy Tags</label>
               <div id="cVibesEditor"></div>
             </div>
+            <div style="grid-column:1/-1;">
+              <label class="fld-lbl">Custom Tags / Memories / Dates</label>
+              <div id="cCustomTagsEditor"></div>
+            </div>
             <div style="grid-column:1/-1;"><label class="fld-lbl">Main Singer(s)</label><input id="cSingers" placeholder="e.g., C. Ashwath / S. P. Balasubrahmanyam"></div>
-            <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="cRef" type="url" placeholder="https://youtu.be/..."></div>
-            <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="cKaraoke" type="url" placeholder="https://..."></div>
+            <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="cRef" type="url" placeholder="https://youtu.be/..." oninput="this.classList.remove('input-invalid')"></div>
+            <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="cKaraoke" type="url" placeholder="https://..." oninput="this.classList.remove('input-invalid')"></div>
             <div style="grid-column:1/-1;">
               <details class="edit-drawer" id="cOptDetails">
                 <summary><span>Optional Musical &amp; Credit Details</span><span>▾</span></summary>
@@ -1335,7 +1360,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
                   <span id="cLyricsCleanBadge" class="badge">Empty (Optional)</span>
                 </div>
                 <div class="lyr-clean-tools">
-                  <button type="button" class="btn btn-sm btn-gold" onclick="cleanCaptureLyrics()">Clean &amp; Format (MD)</button>
+                  <button type="button" class="btn btn-sm btn-gold" onclick="cleanCaptureLyrics()">Clean MD</button>
                   <button type="button" id="btnCapLyricsUndo" class="btn btn-sm hidden" onclick="undoCaptureLyrics()">↩ Undo</button>
                   <button type="button" class="btn btn-sm btn-rose" onclick="clearCaptureLyrics()">Clear</button>
                   <a id="cLyricLabLink" class="btn btn-sm btn-blue" href="stage.html" target="_blank" rel="noopener">Smart Lab ↗</a>
@@ -1502,12 +1527,14 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       </div>
       <div id="exCapNote" class="export-cap-note hidden"></div>
       <div id="exSongList" class="export-song-list"></div>
+    </div>
+    <div class="modal-footer-sticky">
       <div class="export-actions-grid">
         <button type="button" class="btn btn-green" onclick="copyClientWhatsApp()">Copy WhatsApp</button>
         <button type="button" class="btn btn-blue" onclick="downloadClientCsv()">Minimal CSV</button>
         <button type="button" class="btn btn-gold" onclick="printClientPdf()">Client PDF</button>
       </div>
-      <div class="small-muted" style="margin-top:8px;">PDF prints Date only with zero page URL. On iPhone Print Preview, keep Headers &amp; Footers OFF.</div>
+      <div class="small-muted" style="margin-top:6px;">PDF prints Date only with zero page URL. Keep Headers &amp; Footers OFF on iPhone.</div>
     </div>
   </div>
 </div>
@@ -1533,7 +1560,10 @@ const IDB_STAGE_LYR_STORE = "drafts_by_id";
 const SMART_SYNC_STALE_MS = 15 * 60 * 1000; // 15-min smart cooldown on boot; manual Refresh works anytime
 const MAX_EXPORT_ROWS = 250; // 10K-safe cap for interactive client export modal
 
+const LYRICS_CHECK_COOLDOWN_MS = 60 * 1000;
 const SVG_REFRESH = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
+const SVG_FOLDER = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+const SVG_FOLDER_PLUS = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>';
 const SVG_DRONE_OFF = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
 const SVG_DRONE_ON = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
 
@@ -1609,11 +1639,12 @@ let STATE = {
   undoStack: [], // session-only undo stack for reversing recent edits/picks
   exportSourceList: [],
   exportSelectedIds: new Set(),
-  tagEditors: { e: [], c: [], b: [], ve: [], vc: [] },
+  tagEditors: { e: [], c: [], b: [], ve: [], vc: [], te: [], tc: [] },
   expandedEvents: new Set(),
   bulkItems: [],
   activeLyricsRec: null,
   lyricsReqSeq: 0,
+  lyricsLastCheckedAt: {},
   capLyricsClean: { cleanedText: "", rawBackup: null },
   seedLyricsClean: { cleanedText: "", rawBackup: null },
   lyricsFontPx: (() => {
@@ -1700,7 +1731,40 @@ function setSessionPin(pinStr) {
 
 function safeHttpUrl(u) {
   const s = String(u || "").trim();
-  return /^https?:\/\//i.test(s) ? s : "";
+  return /^https?:\/\/\S+$/i.test(s) ? s : "";
+}
+
+const LINK_FIELD_LABELS = {
+  ref_link: "YouTube Reference Link",
+  karaoke_link: "Karaoke Link",
+  media_link: "Google Drive Media Folder Link",
+  lyrics_pdf_link: "Lyrics PDF Link",
+  ref_reel_link: "Ref Reel Link",
+  insta_short_link: "Instagram Short Link",
+  yt_short_link: "YouTube Short Link",
+  fb_short_link: "Facebook Short Link"
+};
+
+function validateLinkInputList(pairs) {
+  let firstBad = null;
+  for (let i = 0; i < pairs.length; i++) {
+    const { id, label } = pairs[i];
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.classList.remove("input-invalid");
+    const val = el.value.trim();
+    if (val && !safeHttpUrl(val)) {
+      el.classList.add("input-invalid");
+      if (!firstBad) firstBad = { el, label };
+    }
+  }
+  if (firstBad) {
+    try { firstBad.el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    firstBad.el.focus();
+    toast(`${firstBad.label} must start with https:// or http://`, true);
+    return false;
+  }
+  return true;
 }
 
 function escapeCsvCell(v) {
@@ -1840,6 +1904,7 @@ async function saveSnapshotToIdb() {
     const cleanSongs = STATE.songs.map(s => {
       const c = Object.assign({}, s);
       delete c._hay;
+      delete c._phon;
       return c;
     });
     await idbSet(IDB_KEY, {
@@ -1898,11 +1963,29 @@ function normSearch(str) {
   return s.replace(/[.\-_'"’‘`()\[\]{},;:!?/\\|•—–]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function foldIndianSpelling(str) {
+  return String(str || "").split(" ").filter(Boolean).map(w => {
+    if (!/[a-z]/.test(w)) return w;
+    let s = w
+      .replace(/ph/g, "f")
+      .replace(/([bcdfgjklmnpqrstvwxz])h/g, "$1")
+      .replace(/w/g, "v")
+      .replace(/y/g, "i")
+      .replace(/ee|ea/g, "i")
+      .replace(/oo/g, "u")
+      .replace(/(.)\1+/g, "$1")
+      .replace(/e/g, "i")
+      .replace(/o/g, "u");
+    if (s.length >= 4) s = s[0] + s.slice(1).replace(/a/g, "");
+    return s;
+  }).join(" ");
+}
+
 function indexSong(s) {
   const raw = [
     s.song_id, s.title, s.language, s.main_singers, s.composer, s.lyricist,
     s.film_album, s.raaga_or_scale, s.taal, s.my_key, s.original_key,
-    s.genres, s.vibe_energy, s.events, s.song_origin, s.stage_status,
+    s.genres, s.vibe_energy, s.events, s.custom_tags, s.song_origin, s.stage_status,
     s.reel_status, s.set_slot, s.repertoire_tier, s.quick_cues_sargam, s.music_label
   ].join(" ");
   let norm = normSearch(raw);
@@ -1914,6 +1997,7 @@ function indexSong(s) {
   if (norm.includes("rajkumar")) norm += " annavru dr raj";
   if (norm.includes("a r rahman")) norm += " arr rahman";
   s._hay = norm;
+  s._phon = foldIndianSpelling(norm);
   return s;
 }
 
@@ -1923,6 +2007,16 @@ function matchesQuery(song, queryNorm) {
   const compactHay = hay.replace(/\s+/g, "");
   const tokens = queryNorm.split(" ").filter(Boolean);
   return tokens.every(tok => hay.includes(tok) || (tok.length >= 3 && compactHay.includes(tok)));
+}
+
+function matchesQueryPhonetic(song, queryNorm) {
+  if (!queryNorm) return true;
+  const pQuery = foldIndianSpelling(queryNorm);
+  if (!pQuery) return false;
+  const phon = song._phon || "";
+  const compactPhon = phon.replace(/\s+/g, "");
+  const tokens = pQuery.split(" ").filter(Boolean);
+  return tokens.every(tok => tok && (phon.includes(tok) || (tok.length >= 3 && compactPhon.includes(tok))));
 }
 
 function getLov(key) {
@@ -2300,6 +2394,17 @@ function getAllVibeTags() {
   return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+function getAllCustomTags() {
+  const counts = {};
+  for (let i = 0; i < STATE.songs.length; i++) {
+    const tags = parseEventTags(STATE.songs[i].custom_tags);
+    for (let j = 0; j < tags.length; j++) {
+      counts[tags[j]] = (counts[tags[j]] || 0) + 1;
+    }
+  }
+  return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
 function songHasVibe(song, vibe) {
   return parseEventTags(song.vibe_energy).some(t => t.toLowerCase() === String(vibe || "").toLowerCase());
 }
@@ -2527,13 +2632,15 @@ function populateEventDropdowns() {
   }
 }
 
-// ===== INTERACTIVE TAG-CHIP EDITOR (Events: e, c, b | Vibes/Energy: ve, vc) =====
+// ===== INTERACTIVE TAG-CHIP EDITOR (Events: e, c, b | Vibes: ve, vc | Custom Tags: te, tc) =====
 const TAG_EDITOR_META = {
-  e:  { mountId: "eEventsEditor", isVibe: false, emptyTxt: "No events tagged yet — type below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
-  c:  { mountId: "cEventsEditor", isVibe: false, emptyTxt: "No events tagged yet — type below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
-  b:  { mountId: "bEventsEditor", isVibe: false, emptyTxt: "Add at least one event tag below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
-  ve: { mountId: "eVibesEditor",  isVibe: true,  emptyTxt: "No vibe/energy tags yet — type below or tap a vibe",        placeholder: "Type vibe/energy (e.g., Romantic, 4-Upbeat-Singalong)" },
-  vc: { mountId: "cVibesEditor",  isVibe: true,  emptyTxt: "No vibe/energy tags yet — type below or tap a vibe",        placeholder: "Type vibe/energy (e.g., Romantic, 4-Upbeat-Singalong)" }
+  e:  { mountId: "eEventsEditor",     kind: "event",  emptyTxt: "No events tagged yet — type below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
+  c:  { mountId: "cEventsEditor",     kind: "event",  emptyTxt: "No events tagged yet — type below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
+  b:  { mountId: "bEventsEditor",     kind: "event",  emptyTxt: "Add at least one event tag below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
+  ve: { mountId: "eVibesEditor",      kind: "vibe",   emptyTxt: "No vibe/energy tags yet — type below or tap a vibe",        placeholder: "Type vibe/energy (e.g., Romantic, 4-Upbeat-Singalong)" },
+  vc: { mountId: "cVibesEditor",      kind: "vibe",   emptyTxt: "No vibe/energy tags yet — type below or tap a vibe",        placeholder: "Type vibe/energy (e.g., Romantic, 4-Upbeat-Singalong)" },
+  te: { mountId: "eCustomTagsEditor", kind: "custom", emptyTxt: "Capture memories, dates, or quick flags (searchable anytime)", placeholder: "e.g., Mom-Fav, NT1-Take-1, 2026-12-24" },
+  tc: { mountId: "cCustomTagsEditor", kind: "custom", emptyTxt: "Capture memories, dates, or quick flags (searchable anytime)", placeholder: "e.g., Mom-Fav, NT1-Take-1, 2026-12-24" }
 };
 
 function initTagEditor(key, initialStr) {
@@ -2582,6 +2689,10 @@ function onTagEditorKeydown(ev, key) {
   }
 }
 
+function addTodayTagItem(key) {
+  addTagEditorItem(key, encodeURIComponent(getLocalTodayIso()));
+}
+
 function renderTagEditor(key) {
   const meta = TAG_EDITOR_META[key];
   if (!meta) return;
@@ -2589,9 +2700,9 @@ function renderTagEditor(key) {
   if (!el) return;
   const assigned = STATE.tagEditors[key] || [];
   const assignedLow = new Set(assigned.map(x => x.toLowerCase()));
-  const pool = meta.isVibe ? getAllVibeTags() : getAllEventTags();
+  const pool = meta.kind === "vibe" ? getAllVibeTags() : (meta.kind === "custom" ? getAllCustomTags() : getAllEventTags());
   const suggestions = pool.filter(([tag]) => !assignedLow.has(tag.toLowerCase())).slice(0, 18);
-  const vCls = meta.isVibe ? " vibe" : "";
+  const vCls = meta.kind === "vibe" ? " vibe" : (meta.kind === "custom" ? " custom" : "");
 
   const assignedHtml = assigned.length
     ? assigned.map((tag, idx) =>
@@ -2605,11 +2716,16 @@ function renderTagEditor(key) {
       ).join("") + `</div>`
     : "";
 
+  const todayBtn = meta.kind === "custom"
+    ? `<button type="button" class="btn btn-sm btn-green" onclick="addTodayTagItem('${key}')" title="Stamp today's date">+ Today</button>`
+    : "";
+
   el.innerHTML = `
     <div class="tag-editor">
       <div class="tag-assigned">${assignedHtml}</div>
       <div class="tag-add-row">
         <input id="te_in_${key}" type="text" placeholder="${esc(meta.placeholder)}" onkeydown="onTagEditorKeydown(event,'${key}')">
+        ${todayBtn}
         <button type="button" class="btn btn-sm btn-gold" onclick="addTagEditorItem('${key}')">+ Add</button>
       </div>
       ${suggHtml}
@@ -2813,7 +2929,7 @@ function renderRepertoire() {
   const fSort = document.getElementById("fSort").value;
   const hasExtraFilters = STATE.langFilter !== "All" || !!STATE.syncFilter || STATE.eventUnlearnedOnly || !!(fStage || fReel || fSlot || fVibe || fEvent || fRef);
 
-  let list = STATE.songs.filter(s => {
+  const baseFilter = s => {
     if (STATE.langFilter !== "All" && s.language !== STATE.langFilter) return false;
     if (STATE.syncFilter && s.sync_status !== STATE.syncFilter) return false;
     if (STATE.eventUnlearnedOnly && s.stage_status === "5-Stage Ready") return false;
@@ -2824,9 +2940,18 @@ function renderRepertoire() {
     if (fEvent && !songHasEvent(s, fEvent)) return false;
     if (fRef === "missing" && s.ref_link) return false;
     if (fRef === "has" && !s.ref_link) return false;
-    if (qNorm && !matchesQuery(s, qNorm)) return false;
     return true;
-  });
+  };
+
+  let usedPhonetic = false;
+  let list = STATE.songs.filter(s => baseFilter(s) && (!qNorm || matchesQuery(s, qNorm)));
+  if (list.length === 0 && qNorm && qNorm.length >= 3) {
+    const pList = STATE.songs.filter(s => baseFilter(s) && matchesQueryPhonetic(s, qNorm));
+    if (pList.length > 0) {
+      list = pList;
+      usedPhonetic = true;
+    }
+  }
 
   list.sort((a, b) => {
     if (fSort === "slot") return (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || "");
@@ -2849,7 +2974,8 @@ function renderRepertoire() {
     `Showing ${rangeStr} (${STATE.songs.length.toLocaleString()} total)` +
     (STATE.eventUnlearnedOnly ? " • To Learn" : "") +
     (STATE.syncFilter ? ` • ${STATE.syncFilter}` : "") +
-    (qRaw ? ` • "${qRaw}"` : "");
+    (qRaw ? ` • "${qRaw}"` : "") +
+    (usedPhonetic ? " • phonetic match" : "");
 
   const pinBtn = document.getElementById("btnPinFilteredEvent");
   if (pinBtn) {
@@ -2869,7 +2995,7 @@ function renderRepertoire() {
   } else {
     let hintHtml = `No songs match these filters.`;
     if (qNorm && hasExtraFilters) {
-      const globalMatches = STATE.songs.filter(s => matchesQuery(s, qNorm)).length;
+      const globalMatches = STATE.songs.filter(s => matchesQuery(s, qNorm) || (qNorm.length >= 3 && matchesQueryPhonetic(s, qNorm))).length;
       if (globalMatches > 0) {
         hintHtml = `No matches inside current filter, but found <strong>${globalMatches}</strong> matches across All Songs.<br><br><button type="button" class="btn btn-gold btn-sm" onclick="clearFiltersKeepQuery()">Show ${globalMatches} Matches Across All Songs</button>`;
       }
@@ -3174,6 +3300,7 @@ async function applyPickStaged() {
     if (idx < 0) continue;
     const song = STATE.songs[idx];
     const prevEvents = song.events || "";
+    const prevSyncStatus = song.sync_status || "";
     const curTags = parseEventTags(prevEvents);
     let nextTags;
     if (shouldAdd) {
@@ -3190,7 +3317,7 @@ async function applyPickStaged() {
       const res = await postBridge("updateSong", { song_id: songId, updates: { events: nextEvents } });
       if (res && res.ok && res.song) {
         STATE.songs[idx] = indexSong(res.song);
-        undoItems.push({ song_id: songId, prevUpdates: { events: prevEvents } });
+        undoItems.push({ song_id: songId, prevUpdates: { events: prevEvents }, prevSyncStatus });
         okCount++;
       } else {
         failCount++;
@@ -3241,9 +3368,11 @@ async function undoLastEdit() {
 
   let okCount = 0, failCount = 0;
   for (let i = 0; i < top.items.length; i++) {
-    const { song_id, prevUpdates } = top.items[i];
+    const { song_id, prevUpdates, prevSyncStatus } = top.items[i];
     try {
-      const res = await postBridge("updateSong", { song_id, updates: prevUpdates });
+      const payload = { song_id, updates: prevUpdates };
+      if (prevSyncStatus === "card_synced") payload.restore_sync_status = "card_synced";
+      const res = await postBridge("updateSong", payload);
       if (res && res.ok && res.song) {
         const idx = STATE.songs.findIndex(x => x.song_id === song_id);
         if (idx >= 0) STATE.songs[idx] = indexSong(res.song);
@@ -3540,7 +3669,26 @@ function openModalById(modalId, bodyId) {
   if (bodyId) { const bodyEl = document.getElementById(bodyId); if (bodyEl) bodyEl.scrollTop = 0; }
   syncBodyModalLock();
 }
-function closeModal(id) { document.getElementById(id).classList.add("hidden"); syncBodyModalLock(); }
+function setModalStatusPill(text, cls) {
+  const el = document.getElementById("mModalStatusPill");
+  if (!el) return;
+  if (!text) {
+    el.className = "badge hidden";
+    el.textContent = "";
+    return;
+  }
+  el.className = "badge " + (cls || "");
+  el.textContent = text;
+}
+
+function closeModal(id) {
+  if (id === "songModal") {
+    STATE.lyricsReqSeq++;
+    setModalStatusPill("", "");
+  }
+  document.getElementById(id).classList.add("hidden");
+  syncBodyModalLock();
+}
 
 function openSongModal(songId, mode) {
   const s = STATE.songs.find(x => x.song_id === songId);
@@ -3549,6 +3697,7 @@ function openSongModal(songId, mode) {
   STATE.activeLyricsRec = null;
   document.getElementById("mSongId").textContent = `${s.song_id} • ${s.language || ""}`;
   document.getElementById("mSongTitle").textContent = s.title;
+  setModalStatusPill("", "");
   renderReadPane(s);
   renderEditPane(s);
   setModalMode(mode || "read");
@@ -3565,7 +3714,25 @@ function setModalMode(mode) {
   document.getElementById("mtabLyrics").className = "btn btn-sm " + (isLyrics ? "btn-gold" : "");
   const bodyEl = document.getElementById("songModalBody");
   if (bodyEl) bodyEl.scrollTop = 0;
-  if (isLyrics && STATE.activeSongId) loadLyricsTab(STATE.activeSongId, false);
+  if (!isLyrics) {
+    STATE.lyricsReqSeq++;
+    setModalStatusPill("", "");
+  } else if (STATE.activeSongId) {
+    loadLyricsTab(STATE.activeSongId, false);
+  }
+}
+
+function filterByCustomTag(encodedTag) {
+  const tag = decodeURIComponent(encodedTag || "").trim();
+  if (!tag) return;
+  closeModal("songModal");
+  resetFilters(true);
+  document.getElementById("qSearch").value = tag;
+  document.getElementById("qClearBtn").classList.remove("hidden");
+  switchTab("repertoire");
+  renderKpisAndLangs();
+  renderSyncPills();
+  renderRepertoire();
 }
 
 function formatLyricsDate(iso) {
@@ -3825,24 +3992,20 @@ function clearCaptureLyrics() {
 
 function updateSeedLyricsGateUi() {
   const ta = document.getElementById("seedLyricsInput");
-  const badge = document.getElementById("seedLyricsBadge");
   const undoBtn = document.getElementById("btnSeedUndo");
   const saveBtn = document.getElementById("btnSeedSave");
-  if (!ta || !badge) return;
+  if (!ta) return;
 
   const val = ta.value.trim();
   const isEmpty = val.length === 0;
   const isCleaned = !isEmpty && STATE.seedLyricsClean.cleanedText === val;
 
   if (isEmpty) {
-    badge.className = "badge";
-    badge.textContent = "Paste lyrics below";
+    setModalStatusPill("", "");
   } else if (isCleaned) {
-    badge.className = "badge b-stage-ready";
-    badge.textContent = "✓ Obsidian-Ready MD";
+    setModalStatusPill("✓ MD Ready", "b-stage-ready");
   } else {
-    badge.className = "badge b-amber";
-    badge.textContent = "Uncleaned — tap Clean & Format (MD)";
+    setModalStatusPill("Uncleaned", "b-amber");
   }
 
   if (undoBtn) undoBtn.classList.toggle("hidden", STATE.seedLyricsClean.rawBackup === null);
@@ -3890,7 +4053,7 @@ async function saveSeedLyrics(songId) {
   const ta = document.getElementById("seedLyricsInput");
   const val = ta ? ta.value.trim() : "";
   if (!val || val !== STATE.seedLyricsClean.cleanedText) {
-    toast("Tap Clean & Format (MD) before saving lyrics", true);
+    toast("Tap Clean MD before saving lyrics", true);
     return;
   }
   const btn = document.getElementById("btnSeedSave");
@@ -3906,11 +4069,20 @@ async function saveSeedLyrics(songId) {
       cached_at: new Date().toISOString()
     };
     STATE.activeLyricsRec = freshRec;
+    STATE.lyricsLastCheckedAt[songId] = Date.now();
     STATE.seedLyricsClean = { cleanedText: "", rawBackup: null };
     await idbPutLyrics(freshRec);
-    const song = STATE.songs.find(x => x.song_id === songId);
-    if (song) renderLyricsPaneState(song, freshRec, `Saved & locked Read-Only • Auto-fills blank Obsidian note on next Pull`, "");
-    toast(`Saved lyrics for ${songId}! Tab locked to Read-Only.`);
+    const idx = STATE.songs.findIndex(x => x.song_id === songId);
+    if (idx >= 0) {
+      const curSt = STATE.songs[idx].sync_status;
+      if (res.sync_status) STATE.songs[idx].sync_status = res.sync_status;
+      else if (curSt === "card_synced" || !curSt) STATE.songs[idx].sync_status = "pending_sync";
+      await saveSnapshotToIdb();
+      recomputeAndRenderAll();
+      renderReadPane(STATE.songs[idx]);
+      renderLyricsPaneState(STATE.songs[idx], freshRec, `Saved & queued for Obsidian Pull Sync • Locked Read-Only`, "");
+    }
+    toast(`Saved lyrics for ${songId} • Queued for Obsidian Pull Sync!`);
   } catch (e) {
     toast("Lyrics save failed: " + e.message, true);
     if (btn) { btn.disabled = false; btn.textContent = "Save Lyrics (Read-Only)"; }
@@ -3944,8 +4116,8 @@ function printStageA4Lyrics() {
   if (!song || !txt) { toast("No lyrics available to print", true); return; }
 
   const parts = splitNativeEngTitle(song.title);
-  const cleanEng = (parts.eng || parts.native || song.song_id).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
-  const pdfTitle = `${song.song_id} - ${cleanEng} - Lyrics`;
+  const cleanEng = (parts.eng || parts.native || song.song_id).replace(/[\\/:*?"<>|#%^&]/g, "").replace(/\s+/g, " ").trim().slice(0, 64);
+  const pdfTitle = `${song.song_id} - ${cleanEng || "Song"} - Lyrics`;
 
   const shift = calcKeyShiftLabel(song.original_key, song.my_key);
   const origSub = song.original_key ? `Orig: ${song.original_key}${shift ? ` (${shift})` : ""}` : "Sa = C# (1 Katte)";
@@ -3969,11 +4141,11 @@ function printStageA4Lyrics() {
   const totalLines = stanzas.reduce((sum, st) => sum + st.lines.length, 0);
   const useTwoCol = charanas.length >= 4 || totalLines > 16;
   const fontPt = useTwoCol
-    ? (totalLines > 36 ? 9.1 : (totalLines > 28 ? 9.6 : (totalLines > 22 ? 10.2 : 10.8)))
-    : (totalLines > 14 ? 12.2 : 13.4);
+    ? (totalLines > 46 ? 8.4 : (totalLines > 40 ? 8.8 : (totalLines > 34 ? 9.1 : (totalLines > 28 ? 9.6 : (totalLines > 22 ? 10.2 : 10.8)))))
+    : (totalLines > 14 ? 12.0 : 13.2);
   const lineH = useTwoCol
-    ? (totalLines > 34 ? 1.40 : (totalLines > 26 ? 1.46 : 1.56))
-    : (totalLines > 14 ? 1.62 : 1.74);
+    ? (totalLines > 44 ? 1.32 : (totalLines > 36 ? 1.38 : (totalLines > 28 ? 1.45 : 1.54)))
+    : (totalLines > 14 ? 1.60 : 1.72);
 
   let bodyHtml = "";
   pallavis.forEach(p => {
@@ -4037,22 +4209,33 @@ function printStageA4Lyrics() {
   setTimeout(cleanup, 2500);
 }
 
+function buildLyrDriveBtnHtml(song) {
+  const safeMedia = safeHttpUrl(song && song.media_link);
+  if (safeMedia) {
+    return `<a id="btnLyrDrive" class="btn btn-sm btn-lyr-drive btn-green" href="${esc(safeMedia)}" target="_blank" rel="noopener" title="Open Song Drive Folder" aria-label="Open Song Drive Folder">${SVG_FOLDER}</a>`;
+  }
+  return `<button type="button" id="btnLyrDrive" class="btn btn-sm btn-lyr-drive btn-blue is-create" onclick="createDriveFolderFromLyrics('${esc(song.song_id)}')" title="Auto-Create Song Drive Folder" aria-label="Auto-Create Song Drive Folder">${SVG_FOLDER_PLUS}</button>`;
+}
+
 function renderLyricsPaneState(song, rec, statusNote, errMsg, isLoading) {
   const cfg = getConfig();
   const obsHref = buildObsidianSongUri(song);
   const stageHref = cfg.stageUrl + "?song=" + encodeURIComponent(song.song_id);
+  const driveBtnHtml = buildLyrDriveBtnHtml(song);
   const hasText = Boolean(rec && rec.lyrics_text);
   const metaTxt = errMsg
     ? `<span style="color:var(--rose);">${esc(errMsg)}</span>`
     : (statusNote || (hasText ? `Mirrored ${formatLyricsDate(rec.updated_at)} • Read-only (Master: Obsidian)` : "Obsidian ## Lyrics → Lyrics_Store"));
 
   if (hasText) {
+    setModalStatusPill("✓ Read-Only", "b-stage-ready");
     document.getElementById("mLyricsPane").innerHTML = `
       <div class="lyr-bar">
         <button type="button" id="btnLyrRefresh" class="btn btn-sm" onclick="loadLyricsTab('${esc(song.song_id)}', true)">${SVG_REFRESH}<span>Refresh</span></button>
         <button type="button" class="btn btn-sm btn-green" onclick="copyActiveLyrics()">Copy</button>
         <button type="button" class="btn btn-sm btn-gold" onclick="printStageA4Lyrics()">Print A4</button>
         <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
+        ${driveBtnHtml}
       </div>
       <div class="lyr-subbar">
         <div class="lyr-subbar-left">
@@ -4068,12 +4251,14 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg, isLoading) {
   }
 
   if (isLoading) {
+    setModalStatusPill("", "");
     document.getElementById("mLyricsPane").innerHTML = `
       <div class="lyr-bar">
         <button type="button" id="btnLyrRefresh" class="btn btn-sm is-spinning" disabled>${SVG_REFRESH}<span>Checking</span></button>
         <button type="button" class="btn btn-sm btn-green" disabled>Copy</button>
         <button type="button" class="btn btn-sm btn-gold" disabled>Print A4</button>
         <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
+        ${driveBtnHtml}
       </div>
       <div class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
       <div class="lyr-empty">Checking Lyrics_Store for ${esc(song.song_id)}…</div>
@@ -4083,6 +4268,7 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg, isLoading) {
 
   // Empty & Ready for One-Time Seed (Strict Clean-Gate — locks back to Read-Only once saved!)
   STATE.seedLyricsClean = { cleanedText: "", rawBackup: null };
+  setModalStatusPill("", "");
   const needsTranslit = NON_NATIVE_LAB_LANGS.has(song.language || "");
   document.getElementById("mLyricsPane").innerHTML = `
     <div class="lyr-bar">
@@ -4090,23 +4276,20 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg, isLoading) {
       <button type="button" class="btn btn-sm btn-green" disabled>Copy</button>
       <button type="button" class="btn btn-sm btn-gold" disabled>Print A4</button>
       <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
+      ${driveBtnHtml}
     </div>
     <div class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
     <div class="lyr-clean-box">
-      <div class="lyr-clean-head">
-        <strong style="font-size:12px;color:var(--gold);">Seed Lyrics Once (${esc(song.song_id)})</strong>
-        <span id="seedLyricsBadge" class="badge">Paste lyrics below</span>
-      </div>
       <div class="lyr-clean-tools">
-        <button type="button" class="btn btn-sm btn-gold" onclick="cleanSeedLyrics()">Clean &amp; Format (MD)</button>
+        <button type="button" class="btn btn-sm btn-gold" onclick="cleanSeedLyrics()">Clean MD</button>
         <button type="button" id="btnSeedUndo" class="btn btn-sm hidden" onclick="undoSeedLyrics()">↩ Undo</button>
         <button type="button" class="btn btn-sm btn-rose" onclick="clearSeedLyrics()">Clear</button>
         <a class="btn btn-sm btn-blue" href="${esc(stageHref)}">Smart Lab ↗</a>
       </div>
-      ${needsTranslit ? `<div class="lyr-script-hint"><strong>${esc(song.language)} song:</strong> Tap <strong>Smart Lab ↗</strong> to transliterate into ಕನ್ನಡ / मराठी first, then paste here and tap <strong>Clean &amp; Format (MD)</strong>.</div>` : ""}
-      <textarea id="seedLyricsInput" rows="7" oninput="onSeedLyricsInput()" placeholder="Paste raw lyrics here, then tap Clean &amp; Format (MD) to unlock Save..."></textarea>
+      ${needsTranslit ? `<div class="lyr-script-hint"><strong>${esc(song.language)} song:</strong> Tap <strong>Smart Lab ↗</strong> to transliterate into ಕನ್ನಡ / मराठी first, then paste here and tap <strong>Clean MD</strong>.</div>` : ""}
+      <textarea id="seedLyricsInput" rows="7" oninput="onSeedLyricsInput()" placeholder="Paste raw lyrics here, then tap Clean MD to unlock Save..."></textarea>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-        <span class="small-muted" style="font-size:10.8px;">Locks to Read-Only after save. Auto-fills blank Obsidian note on next Pull Sync.</span>
+        <span class="small-muted" style="font-size:10.8px;">Locks to Read-Only after save. Auto-queues Obsidian Pull Sync.</span>
         <button type="button" id="btnSeedSave" class="btn btn-sm btn-gold" onclick="saveSeedLyrics('${esc(song.song_id)}')" disabled>Save Lyrics (Read-Only)</button>
       </div>
     </div>
@@ -4121,7 +4304,19 @@ async function loadLyricsTab(songId, forceRefresh) {
   const cached = await idbGetLyrics(songId);
   if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
 
+  const lastChecked = STATE.lyricsLastCheckedAt[songId] || 0;
+  const withinCooldown = !forceRefresh && (Date.now() - lastChecked < LYRICS_CHECK_COOLDOWN_MS);
+
   STATE.activeLyricsRec = cached;
+  if (withinCooldown && cached && cached.lyrics_text) {
+    renderLyricsPaneState(song, cached, `Up to date (${formatLyricsDate(cached.updated_at)}) • Read-only`, "", false);
+    return;
+  }
+  if (withinCooldown && !cached && lastChecked > 0) {
+    renderLyricsPaneState(song, null, "Not mirrored in Lyrics_Store yet.", "", false);
+    return;
+  }
+
   if (cached && cached.lyrics_text) {
     renderLyricsPaneState(song, cached, forceRefresh ? "Checking Lyrics_Store…" : `Cached • Checking Lyrics_Store…`, "", false);
   } else {
@@ -4138,12 +4333,14 @@ async function loadLyricsTab(songId, forceRefresh) {
     if (!res || !res.ok) {
       const msg = (res && res.error) || "Lyrics fetch failed";
       if (/Unknown POST action/i.test(msg)) {
-        renderLyricsPaneState(song, cached, "", "Deploy Nambik_Apps_Script_Bridge_v3_3.js (same /exec URL) to enable cloud lyrics.");
+        renderLyricsPaneState(song, cached, "", "Deploy Nambik_Apps_Script_Bridge_v3_3_2.js (same /exec URL) to enable cloud lyrics.");
       } else {
         renderLyricsPaneState(song, cached, "", msg);
       }
       return;
     }
+
+    STATE.lyricsLastCheckedAt[songId] = Date.now();
 
     if (!res.found) {
       if (cached) await idbDeleteLyrics(songId);
@@ -4218,8 +4415,8 @@ function renderReadPane(s) {
   const safeMedia = safeHttpUrl(s.media_link);
   const safeRef = safeHttpUrl(s.ref_link);
   const topDriveHtml = safeMedia
-    ? `<a class="act-btn" href="${esc(safeMedia)}" target="_blank" rel="noopener">Drive</a>`
-    : `<div class="act-btn" style="opacity:0.45;cursor:default;">No Drive</div>`;
+    ? `<a class="act-btn act-green" href="${esc(safeMedia)}" target="_blank" rel="noopener">Drive ↗</a>`
+    : `<button type="button" id="btnReadDrive" class="act-btn act-teal" onclick="createDriveFolderFromRead('${esc(s.song_id)}')">+ Create Drive</button>`;
 
   const todayStr = getLocalTodayIso();
   const isPracticedToday = String(s.last_practiced || "").trim() === todayStr;
@@ -4249,7 +4446,8 @@ function renderReadPane(s) {
       <tr><td>Promo Status</td><td>${esc(s.promo_status || "—")}</td></tr>
       <tr><td>Set Slot</td><td>${esc(s.set_slot || "—")}</td></tr>
       <tr><td>Events / Gigs</td><td>${s.events ? `<div class="badges">${parseEventTags(s.events).map(tag => `<span class="badge b-event">${esc(tag)}</span>`).join("")}</div>` : "—"}</td></tr>
-      <tr><td>Last Practiced</td><td>${esc(s.last_practiced || "Not logged yet")}</td></tr>
+      <tr><td>Vibe / Energy</td><td>${s.vibe_energy ? `<div class="badges">${parseEventTags(s.vibe_energy).map(tag => `<span class="badge b-vibe">${esc(tag)}</span>`).join("")}</div>` : "—"}</td></tr>
+      ${s.custom_tags ? `<tr><td>Custom Tags</td><td><div class="badges">${parseEventTags(s.custom_tags).map(tag => `<button type="button" class="badge b-custom" onclick="filterByCustomTag('${encJsUri(tag)}')" title="Filter songs by this tag">${esc(tag)}</button>`).join("")}</div></td></tr>` : ""}
       <tr><td>Repertoire Tier</td><td>${esc(s.repertoire_tier || "—")}</td></tr>
     </table>
 
@@ -4260,7 +4458,6 @@ function renderReadPane(s) {
       <tr><td>Vocal Load</td><td>${esc(s.vocal_load || "—")}</td></tr>
       <tr><td>Backing Track</td><td>${esc(s.backing_track || "—")}</td></tr>
       <tr><td>Genres / Origin</td><td>${esc(s.genres || s.song_origin || "—")}</td></tr>
-      <tr><td>Vibe / Energy</td><td>${s.vibe_energy ? `<div class="badges">${parseEventTags(s.vibe_energy).map(tag => `<span class="badge b-vibe">${esc(tag)}</span>`).join("")}</div>` : "—"}</td></tr>
       <tr><td>Quick Sargam / Cues</td><td style="color:var(--gold);font-weight:700;">${esc(s.quick_cues_sargam || "—")}</td></tr>
       <tr><td>Raaga / Scale</td><td>${esc(s.raaga_or_scale || "—")}</td></tr>
       <tr><td>Taal / BPM / Duration</td><td>${esc(s.taal || "—")} • ${esc(s.bpm || "—")} BPM • ${esc(s.duration_min || "—")} min</td></tr>
@@ -4322,6 +4519,14 @@ function renderEditPane(s) {
         <label class="fld-lbl">Events / Gig Tags</label>
         <div id="eEventsEditor"></div>
       </div>
+      <div style="grid-column:1/-1;">
+        <label class="fld-lbl">Vibe / Energy Tags</label>
+        <div id="eVibesEditor"></div>
+      </div>
+      <div style="grid-column:1/-1;">
+        <label class="fld-lbl">Custom Tags / Memories / Dates</label>
+        <div id="eCustomTagsEditor"></div>
+      </div>
     </div>
 
     <div class="ro-section-hdr">Musical Key &amp; Cues</div>
@@ -4337,11 +4542,19 @@ function renderEditPane(s) {
       <div><label class="fld-lbl">Beats / Cycle</label><input id="e_beats_per_cycle" type="number" inputmode="numeric" value="${esc(s.beats_per_cycle || "")}"></div>
       <div><label class="fld-lbl">Duration (min)</label><input id="e_duration_min" type="number" step="0.1" inputmode="decimal" value="${esc(s.duration_min || "")}"></div>
       <div style="grid-column:1/-1;"><label class="fld-lbl">Genres (comma-separated)</label><input id="e_genres" value="${esc(s.genres || "")}"></div>
-      <div style="grid-column:1/-1;">
-        <label class="fld-lbl">Vibe / Energy Tags</label>
-        <div id="eVibesEditor"></div>
-      </div>
       <div style="grid-column:1/-1;"><label class="fld-lbl">Quick Sargam / Vocal Cues</label><input id="e_quick_cues_sargam" value="${esc(s.quick_cues_sargam || "")}"></div>
+    </div>
+
+    <div class="ro-section-hdr">Links &amp; Shorts</div>
+    <div class="grid-2">
+      <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="e_ref_link" type="url" value="${esc(s.ref_link || "")}" placeholder="https://youtu.be/..." oninput="this.classList.remove('input-invalid')"></div>
+      <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="e_karaoke_link" type="url" value="${esc(s.karaoke_link || "")}" oninput="this.classList.remove('input-invalid')"></div>
+      <div style="grid-column:1/-1;"><label class="fld-lbl">Google Drive Media Folder Link</label><input id="e_media_link" type="url" value="${esc(s.media_link || "")}" oninput="this.classList.remove('input-invalid')"></div>
+      <div><label class="fld-lbl">Lyrics PDF Link</label><input id="e_lyrics_pdf_link" type="url" value="${esc(s.lyrics_pdf_link || "")}" oninput="this.classList.remove('input-invalid')"></div>
+      <div><label class="fld-lbl">Ref Reel Link</label><input id="e_ref_reel_link" type="url" value="${esc(s.ref_reel_link || "")}" oninput="this.classList.remove('input-invalid')"></div>
+      <div><label class="fld-lbl">Instagram Short Link</label><input id="e_insta_short_link" type="url" value="${esc(s.insta_short_link || "")}" oninput="this.classList.remove('input-invalid')"></div>
+      <div><label class="fld-lbl">YouTube Short Link</label><input id="e_yt_short_link" type="url" value="${esc(s.yt_short_link || "")}" oninput="this.classList.remove('input-invalid')"></div>
+      <div style="grid-column:1/-1;"><label class="fld-lbl">Facebook Short Link</label><input id="e_fb_short_link" type="url" value="${esc(s.fb_short_link || "")}" oninput="this.classList.remove('input-invalid')"></div>
     </div>
 
     <details class="edit-drawer">
@@ -4361,20 +4574,8 @@ function renderEditPane(s) {
       </div>
     </details>
 
-    <div class="ro-section-hdr">Links &amp; Shorts</div>
-    <div class="grid-2">
-      <div style="grid-column:1/-1;"><label class="fld-lbl">YouTube Reference Link</label><input id="e_ref_link" type="url" value="${esc(s.ref_link || "")}" placeholder="https://youtu.be/..."></div>
-      <div style="grid-column:1/-1;"><label class="fld-lbl">Karaoke Link</label><input id="e_karaoke_link" type="url" value="${esc(s.karaoke_link || "")}"></div>
-      <div style="grid-column:1/-1;"><label class="fld-lbl">Google Drive Media Folder Link</label><input id="e_media_link" type="url" value="${esc(s.media_link || "")}"></div>
-      <div><label class="fld-lbl">Lyrics PDF Link</label><input id="e_lyrics_pdf_link" type="url" value="${esc(s.lyrics_pdf_link || "")}"></div>
-      <div><label class="fld-lbl">Ref Reel Link</label><input id="e_ref_reel_link" type="url" value="${esc(s.ref_reel_link || "")}"></div>
-      <div><label class="fld-lbl">Instagram Short Link</label><input id="e_insta_short_link" type="url" value="${esc(s.insta_short_link || "")}"></div>
-      <div><label class="fld-lbl">YouTube Short Link</label><input id="e_yt_short_link" type="url" value="${esc(s.yt_short_link || "")}"></div>
-      <div style="grid-column:1/-1;"><label class="fld-lbl">Facebook Short Link</label><input id="e_fb_short_link" type="url" value="${esc(s.fb_short_link || "")}"></div>
-    </div>
-
     <div class="modal-footer-actions">
-      ${s.media_link ? "<span></span>" : `<button type="button" class="btn btn-blue" id="btnModalDrive" onclick="createDriveFolderFromModal('${esc(s.song_id)}')">+ Auto-Create Drive Folder</button>`}
+      <span></span>
       <div class="modal-footer-right">
         <button type="button" class="btn" onclick="setModalMode('read')">Cancel</button>
         <button type="button" class="btn btn-gold" id="btnSaveEdit" onclick="saveSongEdits('${esc(s.song_id)}')">Save to Intake</button>
@@ -4383,6 +4584,7 @@ function renderEditPane(s) {
   `;
   initTagEditor("e", s.events || "");
   initTagEditor("ve", s.vibe_energy || "");
+  initTagEditor("te", s.custom_tags || "");
 }
 
 function getLocalTodayIso() {
@@ -4400,6 +4602,7 @@ async function markSongPracticedToday(songId) {
   const idx = STATE.songs.findIndex(x => x.song_id === songId);
   const prevSong = idx >= 0 ? STATE.songs[idx] : null;
   const prevDate = prevSong ? (prevSong.last_practiced || "") : "";
+  const prevSyncStatus = prevSong ? (prevSong.sync_status || "") : "";
   const btn = document.getElementById("btnMarkPracticed");
   if (btn) { btn.disabled = true; btn.textContent = "Logging…"; }
   try {
@@ -4407,7 +4610,7 @@ async function markSongPracticedToday(songId) {
     if (!res || !res.ok) throw new Error((res && res.error) || "Failed");
     if (idx >= 0 && res.song) STATE.songs[idx] = indexSong(res.song);
     if (prevDate !== (res.date || getLocalTodayIso())) {
-      pushUndoEntry(`Practiced ${songId}`, [{ song_id: songId, prevUpdates: { last_practiced: prevDate } }]);
+      pushUndoEntry(`Practiced ${songId}`, [{ song_id: songId, prevUpdates: { last_practiced: prevDate }, prevSyncStatus }]);
     }
     await saveSnapshotToIdb();
     recomputeAndRenderAll();
@@ -4431,14 +4634,19 @@ async function saveSongEdits(songId) {
     "ref_link", "karaoke_link", "media_link", "lyrics_pdf_link", "ref_reel_link",
     "insta_short_link", "yt_short_link", "fb_short_link"
   ];
+  const linkChecks = Object.keys(LINK_FIELD_LABELS).map(k => ({ id: "e_" + k, label: LINK_FIELD_LABELS[k] }));
+  if (!validateLinkInputList(linkChecks)) return;
+
   const updates = {};
   fields.forEach(f => { const el = document.getElementById("e_" + f); if (el) updates[f] = el.value.trim(); });
   if (!updates.title) { toast("Song title cannot be blank", true); return; }
   updates.events = getTagEditorValue("e");
   updates.vibe_energy = getTagEditorValue("ve");
+  updates.custom_tags = getTagEditorValue("te");
 
   const prevIdx = STATE.songs.findIndex(x => x.song_id === songId);
   const prevSong = prevIdx >= 0 ? STATE.songs[prevIdx] : null;
+  const prevSyncStatus = prevSong ? (prevSong.sync_status || "") : "";
   const prevUpdates = {};
   if (prevSong) {
     Object.keys(updates).forEach(k => {
@@ -4456,7 +4664,7 @@ async function saveSongEdits(songId) {
     const idx = STATE.songs.findIndex(x => x.song_id === songId);
     if (idx >= 0) STATE.songs[idx] = indexSong(res.song);
     if (Object.keys(prevUpdates).length) {
-      pushUndoEntry(songId, [{ song_id: songId, prevUpdates }]);
+      pushUndoEntry(songId, [{ song_id: songId, prevUpdates, prevSyncStatus }]);
     }
     await saveSnapshotToIdb();
     recomputeAndRenderAll();
@@ -4489,8 +4697,10 @@ async function createDriveFolder(songId) {
     if (STATE.activeSongId === songId && idx >= 0) {
       renderReadPane(STATE.songs[idx]);
       renderEditPane(STATE.songs[idx]);
+      const lyrDrv = document.getElementById("btnLyrDrive");
+      if (lyrDrv) lyrDrv.outerHTML = buildLyrDriveBtnHtml(STATE.songs[idx]);
     }
-    toast(`Created Drive folder in ${res.bucket} • Pending Obsidian pull`);
+    toast(`Created Drive folder in ${res.bucket} • Tap Drive ↗ to open`);
     return res.folderUrl;
   } catch (e) {
     toast("Drive folder failed: " + e.message, true);
@@ -4498,11 +4708,18 @@ async function createDriveFolder(songId) {
   }
 }
 
-async function createDriveFolderFromModal(songId) {
-  const btn = document.getElementById("btnModalDrive");
-  if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
+async function createDriveFolderFromRead(songId) {
+  const btn = document.getElementById("btnReadDrive");
+  if (btn) { btn.disabled = true; btn.textContent = "Creating…"; }
   const url = await createDriveFolder(songId);
-  if (!url && btn) { btn.disabled = false; btn.textContent = "+ Auto-Create Drive Folder"; }
+  if (!url && btn) { btn.disabled = false; btn.textContent = "+ Create Drive"; }
+}
+
+async function createDriveFolderFromLyrics(songId) {
+  const btn = document.getElementById("btnLyrDrive");
+  if (btn) { btn.disabled = true; btn.classList.add("is-spinning"); }
+  const url = await createDriveFolder(songId);
+  if (!url && btn) { btn.disabled = false; btn.classList.remove("is-spinning"); }
 }
 
 function setCaptureMode(mode) {
@@ -4528,10 +4745,12 @@ function openCaptureModal(mode, presetEvent) {
   document.getElementById("cReel").value = "2-Wishlist";
   document.getElementById("cDupWarn").classList.add("hidden");
   document.getElementById("cServerDupWarn").classList.add("hidden");
+  ["cRef", "cKaraoke"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove("input-invalid"); });
   const labLinkEl = document.getElementById("cLyricLabLink");
   if (labLinkEl) labLinkEl.href = cfg.stageUrl;
   initTagEditor("c", defaultEv);
   initTagEditor("vc", "");
+  initTagEditor("tc", "");
   STATE.capLyricsClean = { cleanedText: "", rawBackup: null };
   const optDet = document.getElementById("cOptDetails");
   if (optDet) optDet.open = false;
@@ -4574,6 +4793,10 @@ async function submitCaptureSong(ev, force, addAnother) {
   if (ev) ev.preventDefault();
   const titleVal = document.getElementById("cTitle").value.trim();
   if (!titleVal) { toast("Enter a song title first", true); document.getElementById("cTitle").focus(); return; }
+  if (!validateLinkInputList([
+    { id: "cRef", label: "YouTube Reference Link" },
+    { id: "cKaraoke", label: "Karaoke Link" }
+  ])) return;
   const rawLyricsVal = (document.getElementById("cLyrics").value || "").trim();
   if (rawLyricsVal && rawLyricsVal !== STATE.capLyricsClean.cleanedText) {
     toast("Tap Clean & Format (MD) on your lyrics before saving (or Clear them)", true);
@@ -4589,6 +4812,7 @@ async function submitCaptureSong(ev, force, addAnother) {
     genres: valOf("cGenres") || document.getElementById("cOrigin").value,
     vibe_energy: getTagEditorValue("vc"),
     events: evTagsStr,
+    custom_tags: getTagEditorValue("tc"),
     my_key: document.getElementById("cKey").value || "C# Major",
     original_key: valOf("cOrigKey"),
     raaga_or_scale: valOf("cRaaga"),
@@ -4669,6 +4893,7 @@ async function submitCaptureSong(ev, force, addAnother) {
       document.getElementById("cServerDupWarn").classList.add("hidden");
       initTagEditor("c", evTagsStr);
       initTagEditor("vc", "");
+      initTagEditor("tc", "");
       document.getElementById("cTitle").focus();
     } else {
       closeModal("captureModal");
@@ -4933,7 +5158,7 @@ async function runCsvReconcile() {
 }
 
 function exportMasterCsv() {
-  const cols = ["song_id","title","language","song_origin","genres","vibe_energy","events","repertoire_tier","my_key","original_key","raaga_or_scale","taal","bpm","beats_per_cycle","duration_min","vocal_format","vocal_load","backing_track","quick_cues_sargam","main_singers","film_album","release_year","composer","lyricist","music_label","stage_status","reel_status","last_practiced","sync_status","media_link","ref_link","karaoke_link","lyrics_pdf_link","ref_reel_link","insta_short_link","yt_short_link","fb_short_link","set_slot","track_status","promo_status"];
+  const cols = ["song_id","title","language","song_origin","genres","vibe_energy","events","repertoire_tier","my_key","original_key","raaga_or_scale","taal","bpm","beats_per_cycle","duration_min","vocal_format","vocal_load","backing_track","quick_cues_sargam","main_singers","film_album","release_year","composer","lyricist","music_label","stage_status","reel_status","last_practiced","sync_status","media_link","ref_link","karaoke_link","lyrics_pdf_link","ref_reel_link","insta_short_link","yt_short_link","fb_short_link","set_slot","track_status","promo_status","custom_tags"];
   const lines = [cols.join(","), ...STATE.songs.map(s => cols.map(c => escapeCsvCell(s[c])).join(","))];
   const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
