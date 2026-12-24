@@ -1,0 +1,37 @@
+{
+  "name": "Nambik Repertoire",
+  "short_name": "Nambik",
+  "description": "Offline-first vocal repertoire, riyaaz tracker, event planner, and Stage PDF studio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Repertoire",
+      "short_name": "Repertoire",
+      "url": "./index.html"
+    },
+    {
+      "name": "Smart Lab",
+      "short_name": "LyricLab",
+      "url": "./stage.html"
+    }
+  ]
+}
