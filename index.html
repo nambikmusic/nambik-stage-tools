@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik Repertoire">
-<title>Nambik Repertoire v3.5.1 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.2 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -542,8 +542,21 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   padding-bottom: 18px;
 }
 .modal-launch-bar {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 11px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 36px; gap: 5px; margin-bottom: 10px;
 }
+.modal-launch-bar .act-cal { width: 36px; padding: 0; }
+.ro-date-popover {
+  background: var(--bg); border: 1px solid rgba(52,211,153,0.38); border-radius: 10px;
+  padding: 8px 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px;
+}
+.ro-date-popover-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px;
+}
+.ro-date-popover-row {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+}
+.ro-date-popover-row input[type="date"] { flex: 1; min-width: 0; height: 36px !important; }
+.ro-date-popover-row .btn { height: 36px; padding: 0 11px; flex-shrink: 0; }
 .modal-footer-actions {
   margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;
   justify-content: space-between; align-items: center;
@@ -977,7 +990,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.1</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.2</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1013,7 +1026,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.1</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.2</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1365,8 +1378,8 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
                   <button type="button" class="btn btn-sm btn-rose" onclick="clearCaptureLyrics()">Clear</button>
                   <a id="cLyricLabLink" class="btn btn-sm btn-blue" href="stage.html" target="_blank" rel="noopener">Smart Lab ↗</a>
                 </div>
-                <div id="cLangLabHint" class="lyr-script-hint hidden"><strong>Tamil / Telugu / Malayalam?</strong> Tap <strong>Smart Lab ↗</strong> to transliterate into ಕನ್ನಡ / मराठी first, then paste back and tap <strong>Clean &amp; Format (MD)</strong>.</div>
-                <textarea id="cLyrics" rows="4" oninput="onCaptureLyricsInput()" placeholder="Paste raw Kannada, Hindi, Marathi, or English lyrics here, then tap Clean &amp; Format (MD) before saving..."></textarea>
+                <div id="cLangLabHint" class="lyr-script-hint hidden"><strong>Tamil / Telugu / Malayalam?</strong> Tap <strong>Smart Lab ↗</strong> to transliterate into ಕನ್ನಡ / मराठी first, then paste back and tap <strong>Clean MD</strong>.</div>
+                <textarea id="cLyrics" rows="4" oninput="onCaptureLyricsInput()" placeholder="Paste raw Kannada, Hindi, Marathi, or English lyrics here, then tap Clean MD before saving..."></textarea>
               </div>
             </div>
           </div>
@@ -1564,6 +1577,8 @@ const LYRICS_CHECK_COOLDOWN_MS = 60 * 1000;
 const SVG_REFRESH = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
 const SVG_FOLDER = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
 const SVG_FOLDER_PLUS = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>';
+const SVG_CALENDAR = '<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+const SVG_CALENDAR_CHECK = '<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 15 11 17 15 13"/></svg>';
 const SVG_DRONE_OFF = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
 const SVG_DRONE_ON = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
 
@@ -1731,7 +1746,7 @@ function setSessionPin(pinStr) {
 
 function safeHttpUrl(u) {
   const s = String(u || "").trim();
-  return /^https?:\/\/\S+$/i.test(s) ? s : "";
+  return /^https?:\/\/[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+(?::\d{2,5})?(?:[/?#]\S*)?$/i.test(s) ? s : "";
 }
 
 const LINK_FIELD_LABELS = {
@@ -1761,7 +1776,7 @@ function validateLinkInputList(pairs) {
   if (firstBad) {
     try { firstBad.el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
     firstBad.el.focus();
-    toast(`${firstBad.label} must start with https:// or http://`, true);
+    toast(`${firstBad.label} must be a valid URL (e.g. https://youtu.be/...)`, true);
     return false;
   }
   return true;
@@ -2505,7 +2520,11 @@ function renderKpisAndLangs() {
   const missingRef = STATE.songs.filter(x => !x.ref_link).length;
   const pendingTotal = sc.pending_sync + sc.new_card;
 
-  const activeEv = cfg.activeEvent;
+  let activeEv = cfg.activeEvent;
+  if (activeEv && STATE.songs.length && !STATE.songs.some(x => songHasEvent(x, activeEv))) {
+    activeEv = "";
+    saveConfigPatch({ activeEvent: "" });
+  }
   const eventSongs = activeEv
     ? STATE.songs.filter(x => songHasEvent(x, activeEv))
     : STATE.songs.filter(x => parseEventTags(x.events).length > 0);
@@ -3942,7 +3961,7 @@ function updateCaptureLyricsGateUi() {
     badge.textContent = "✓ Obsidian-Ready MD";
   } else {
     badge.className = "badge b-amber";
-    badge.textContent = "Uncleaned — tap Clean & Format (MD)";
+    badge.textContent = "Uncleaned — tap Clean MD";
   }
 
   if (undoBtn) undoBtn.classList.toggle("hidden", STATE.capLyricsClean.rawBackup === null);
@@ -4333,7 +4352,7 @@ async function loadLyricsTab(songId, forceRefresh) {
     if (!res || !res.ok) {
       const msg = (res && res.error) || "Lyrics fetch failed";
       if (/Unknown POST action/i.test(msg)) {
-        renderLyricsPaneState(song, cached, "", "Deploy Nambik_Apps_Script_Bridge_v3_3_2.js (same /exec URL) to enable cloud lyrics.");
+        renderLyricsPaneState(song, cached, "", "Deploy Nambik_Apps_Script_Bridge_v3_3_3.js (same /exec URL) to enable cloud lyrics.");
       } else {
         renderLyricsPaneState(song, cached, "", msg);
       }
@@ -4416,10 +4435,14 @@ function renderReadPane(s) {
   const safeRef = safeHttpUrl(s.ref_link);
   const topDriveHtml = safeMedia
     ? `<a class="act-btn act-green" href="${esc(safeMedia)}" target="_blank" rel="noopener">Drive ↗</a>`
-    : `<button type="button" id="btnReadDrive" class="act-btn act-teal" onclick="createDriveFolderFromRead('${esc(s.song_id)}')">+ Create Drive</button>`;
+    : `<button type="button" id="btnReadDrive" class="act-btn act-teal" onclick="createDriveFolderFromRead('${esc(s.song_id)}')">+ Drive</button>`;
 
   const todayStr = getLocalTodayIso();
-  const isPracticedToday = String(s.last_practiced || "").trim() === todayStr;
+  const lpVal = String(s.last_practiced || "").trim();
+  const isPracticedToday = lpVal === todayStr;
+  const calCls = isPracticedToday ? "act-green" : (lpVal ? "act-gold" : "");
+  const calIco = isPracticedToday ? SVG_CALENDAR_CHECK : SVG_CALENDAR;
+  const calTitle = lpVal ? `Last Practiced: ${lpVal} (Tap to update)` : "Log Last Practiced Date";
 
   document.getElementById("mReadPane").innerHTML = `
     <div class="modal-launch-bar">
@@ -4429,12 +4452,18 @@ function renderReadPane(s) {
       <a class="act-btn act-blue" href="${esc(stageHref)}">Stage</a>
       <a class="act-btn act-purple" href="${esc(obsHref)}">Obsidian</a>
       ${topDriveHtml}
+      <button type="button" id="btnReadCal" class="act-btn act-cal ${calCls}" onclick="toggleReadPracticeBar()" title="${esc(calTitle)}" aria-label="${esc(calTitle)}">${calIco}</button>
     </div>
-    <div class="ro-practiced-strip">
-      <div style="font-size:11.5px;">
-        <span class="small-muted">Last Practiced:</span> <strong style="color:${isPracticedToday ? "var(--green)" : "var(--text)"};">${esc(s.last_practiced || "Not logged yet")}</strong>
+    <div id="roDateBar" class="ro-date-popover hidden">
+      <div class="ro-date-popover-head">
+        <span><span class="small-muted">Last Practiced:</span> <strong style="color:${isPracticedToday ? "var(--green)" : "var(--text)"};">${esc(lpVal || "Not logged yet")}</strong></span>
+        <span class="small-muted">Today or earlier only</span>
       </div>
-      <button type="button" id="btnMarkPracticed" class="btn btn-sm ${isPracticedToday ? "btn-green" : "btn-gold"}" onclick="markSongPracticedToday('${esc(s.song_id)}')">${isPracticedToday ? "✓ Practiced Today" : "✓ Mark Practiced Today"}</button>
+      <div class="ro-date-popover-row">
+        <input id="ro_last_practiced" type="date" max="${todayStr}" value="${esc(lpVal)}" onchange="saveReadPracticeDate('${esc(s.song_id)}', this.value)">
+        <button type="button" id="btnMarkPracticed" class="btn btn-sm ${isPracticedToday ? "btn-green" : "btn-gold"}" onclick="markSongPracticedToday('${esc(s.song_id)}')">${isPracticedToday ? "✓ Today" : "Today"}</button>
+        <button type="button" class="btn btn-sm" onclick="toggleReadPracticeBar(false)">Done</button>
+      </div>
     </div>
 
     <div class="ro-section-hdr">Statuses &amp; Practice</div>
@@ -4499,6 +4528,7 @@ function selHtml(id, val, opts) {
 }
 
 function renderEditPane(s) {
+  const todayStr = getLocalTodayIso();
   document.getElementById("mEditPane").innerHTML = `
     <div class="ro-section-hdr">Statuses &amp; Practice</div>
     <div class="grid-2">
@@ -4510,7 +4540,7 @@ function renderEditPane(s) {
       <div>
         <label class="fld-lbl">Last Practiced</label>
         <div class="date-row">
-          <input id="e_last_practiced" type="date" value="${esc(s.last_practiced || "")}">
+          <input id="e_last_practiced" type="date" max="${todayStr}" value="${esc(s.last_practiced || "")}" oninput="this.classList.remove('input-invalid')" onchange="this.classList.remove('input-invalid')">
           <button type="button" class="btn btn-green" onclick="setTodayPracticed()">Today</button>
         </div>
       </div>
@@ -4595,7 +4625,62 @@ function getLocalTodayIso() {
 
 function setTodayPracticed() {
   const el = document.getElementById("e_last_practiced");
-  if (el) el.value = getLocalTodayIso();
+  if (el) {
+    el.value = getLocalTodayIso();
+    el.classList.remove("input-invalid");
+  }
+}
+
+function toggleReadPracticeBar(forceShow) {
+  const bar = document.getElementById("roDateBar");
+  if (!bar) return;
+  const shouldOpen = forceShow !== undefined ? Boolean(forceShow) : bar.classList.contains("hidden");
+  bar.classList.toggle("hidden", !shouldOpen);
+  if (shouldOpen) {
+    const inp = document.getElementById("ro_last_practiced");
+    if (inp) {
+      inp.max = getLocalTodayIso();
+      inp.classList.remove("input-invalid");
+    }
+  }
+}
+
+async function saveReadPracticeDate(songId, rawDate) {
+  const val = String(rawDate || "").trim();
+  const todayStr = getLocalTodayIso();
+  const inp = document.getElementById("ro_last_practiced");
+  const idx = STATE.songs.findIndex(x => x.song_id === songId);
+  const prevSong = idx >= 0 ? STATE.songs[idx] : null;
+  const prevDate = prevSong ? String(prevSong.last_practiced || "").trim() : "";
+  const prevSyncStatus = prevSong ? (prevSong.sync_status || "") : "";
+
+  if (val && val > todayStr) {
+    if (inp) {
+      inp.classList.add("input-invalid");
+      inp.value = prevDate;
+    }
+    toast("Future dates are not allowed for Last Practiced", true);
+    return;
+  }
+  if (val === prevDate) return;
+
+  if (inp) { inp.disabled = true; inp.classList.remove("input-invalid"); }
+  try {
+    const res = await postBridge("updateSong", { song_id: songId, updates: { last_practiced: val } });
+    if (!res || !res.ok) throw new Error((res && res.error) || "Failed");
+    if (idx >= 0 && res.song) STATE.songs[idx] = indexSong(res.song);
+    pushUndoEntry(`Practiced ${songId}`, [{ song_id: songId, prevUpdates: { last_practiced: prevDate }, prevSyncStatus }]);
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    if (idx >= 0) {
+      renderReadPane(STATE.songs[idx]);
+      renderEditPane(STATE.songs[idx]);
+    }
+    toast(val ? `Logged riyaaz for ${songId} (${val})` : `Cleared Last Practiced for ${songId}`);
+  } catch (e) {
+    if (inp) { inp.disabled = false; inp.value = prevDate; }
+    toast("Log practice failed: " + e.message, true);
+  }
 }
 
 async function markSongPracticedToday(songId) {
@@ -4621,7 +4706,7 @@ async function markSongPracticedToday(songId) {
     toast(`Logged riyaaz for ${songId} (${res.date || getLocalTodayIso()})`);
   } catch (e) {
     toast("Log practice failed: " + e.message, true);
-    if (btn) { btn.disabled = false; btn.textContent = "✓ Mark Practiced Today"; }
+    if (btn) { btn.disabled = false; btn.textContent = "Today"; }
   }
 }
 
@@ -4640,6 +4725,16 @@ async function saveSongEdits(songId) {
   const updates = {};
   fields.forEach(f => { const el = document.getElementById("e_" + f); if (el) updates[f] = el.value.trim(); });
   if (!updates.title) { toast("Song title cannot be blank", true); return; }
+  if (updates.last_practiced && updates.last_practiced > getLocalTodayIso()) {
+    const lpEl = document.getElementById("e_last_practiced");
+    if (lpEl) {
+      lpEl.classList.add("input-invalid");
+      try { lpEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      lpEl.focus();
+    }
+    toast("Last Practiced cannot be a future date", true);
+    return;
+  }
   updates.events = getTagEditorValue("e");
   updates.vibe_energy = getTagEditorValue("ve");
   updates.custom_tags = getTagEditorValue("te");
@@ -4712,7 +4807,7 @@ async function createDriveFolderFromRead(songId) {
   const btn = document.getElementById("btnReadDrive");
   if (btn) { btn.disabled = true; btn.textContent = "Creating…"; }
   const url = await createDriveFolder(songId);
-  if (!url && btn) { btn.disabled = false; btn.textContent = "+ Create Drive"; }
+  if (!url && btn) { btn.disabled = false; btn.textContent = "+ Drive"; }
 }
 
 async function createDriveFolderFromLyrics(songId) {
@@ -4799,7 +4894,7 @@ async function submitCaptureSong(ev, force, addAnother) {
   ])) return;
   const rawLyricsVal = (document.getElementById("cLyrics").value || "").trim();
   if (rawLyricsVal && rawLyricsVal !== STATE.capLyricsClean.cleanedText) {
-    toast("Tap Clean & Format (MD) on your lyrics before saving (or Clear them)", true);
+    toast("Tap Clean MD on your lyrics before saving (or Clear them)", true);
     return;
   }
   const optionalLyrics = rawLyricsVal ? STATE.capLyricsClean.cleanedText : "";
