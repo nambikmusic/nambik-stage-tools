@@ -6,7 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik Repertoire">
-<title>Nambik Repertoire v3.5.3 — Vocal Command Center</title>
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<title>Nambik Repertoire v3.5.4 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -16,9 +20,9 @@
   --bg-elev: #121826;
   --bg-card: #171f30;
   --bg-hover: #1e2940;
-  --border: #26334d;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
+  --border: #344769;
+  --text: #f8fafc;
+  --muted: #b6c6dc;
   --gold: #f5b942;
   --gold-dim: rgba(245,185,66,0.16);
   --green: #34d399;
@@ -34,7 +38,7 @@
   --rose: #fda4af;
   --rose-dim: rgba(251,113,133,0.16);
   --radius: 13px;
-  --sel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --sel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b6c6dc' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Tamil", "Tamil Sangam MN", "Noto Sans Telugu", "Telugu Sangam MN", sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -58,7 +62,8 @@ a { color: inherit; text-decoration: none; }
   stroke: currentColor; fill: none; stroke-width: 2.1;
   stroke-linecap: round; stroke-linejoin: round;
 }
-.ico-sm { width: 14px; height: 14px; }
+.ico-sm { width: 14.5px; height: 14.5px; }
+.ico-btn { width: 17px; height: 17px; stroke-width: 2.15; }
 .ico-lg { width: 18px; height: 18px; }
 @keyframes nambikSpin { to { transform: rotate(360deg); } }
 .is-spinning .ico { animation: nambikSpin 0.8s linear infinite; }
@@ -223,13 +228,21 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .qlinks::-webkit-scrollbar { display: none; }
 .qlink, a.qlink:link, a.qlink:visited {
-  flex-shrink: 0; height: 34px; font-size: 11.5px; font-weight: 700; line-height: 1;
+  flex-shrink: 0; height: 35px; font-size: 11.8px; font-weight: 700; line-height: 1;
   padding: 0 11px; border-radius: 9px;
-  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
-  -webkit-text-fill-color: var(--muted);
+  background: #161f33; border: 1px solid #394f75; color: #e2e8f0;
+  -webkit-text-fill-color: #e2e8f0;
   display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s;
 }
-.qlink:hover { color: var(--text); -webkit-text-fill-color: var(--text); border-color: var(--gold); }
+.qlink:hover, .qlink:active { color: #ffffff; -webkit-text-fill-color: #ffffff; border-color: var(--gold); background: #1c2842; }
+.qlink .ico { width: 15px; height: 15px; }
+.ql-blue .ico { color: var(--blue); }
+.ql-green .ico { color: var(--green); }
+.ql-gold .ico { color: var(--gold); }
+.ql-amber .ico { color: var(--amber); }
+.ql-teal .ico { color: var(--teal); }
+.ql-purple .ico { color: var(--purple); }
 
 /* Compact 1-Line Sync Strip */
 .sync-strip {
@@ -270,15 +283,15 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   padding: 8px 9px; cursor: pointer; transition: border-color 0.15s; min-width: 0;
 }
 @media (min-width: 820px) { .kpi { padding: 9px 11px; } }
-.kpi:hover { border-color: var(--gold); }
-.kpi.kpi-event { border-color: rgba(94,234,212,0.34); background: linear-gradient(155deg, rgba(45,212,191,0.08), var(--bg-card)); }
+.kpi.kpi-event { border-color: rgba(94,234,212,0.42); background: linear-gradient(155deg, rgba(45,212,191,0.10), var(--bg-card)); }
+.kpi:hover, .kpi:active, .kpi.kpi-event:hover, .kpi.kpi-event:active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245,185,66,0.35); }
 .kpi .lbl {
-  font-size: 9.2px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.45px; font-weight: 700;
+  font-size: 10.3px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 800;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.kpi .val { font-size: 18px; font-weight: 800; margin-top: 2px; line-height: 1.15; }
+.kpi .val { font-size: 19px; font-weight: 800; margin-top: 2px; line-height: 1.15; }
 .kpi .hint {
-  font-size: 9.8px; color: var(--muted); margin-top: 2px;
+  font-size: 10.6px; color: var(--muted); margin-top: 2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .c-gold { color: var(--gold); } .c-green { color: var(--green); } .c-blue { color: var(--blue); } .c-purple { color: var(--purple); } .c-rose { color: var(--rose); } .c-amber { color: var(--amber); } .c-teal { color: var(--teal); }
@@ -291,10 +304,11 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .lang-strip::-webkit-scrollbar { display: none; }
 .pill {
-  flex-shrink: 0; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-  line-height: 1; background: var(--bg-card); border: 1px solid var(--border); color: var(--muted);
+  flex-shrink: 0; height: 33px; padding: 0 12px; border-radius: 999px; font-size: 12.2px; font-weight: 700;
+  line-height: 1; background: var(--bg-card); border: 1px solid #394f75; color: #dce6f5;
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
 }
+.pill:hover { border-color: var(--gold); color: #ffffff; }
 .pill.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
 .tag-filter-strip {
   display: flex; align-items: center; gap: 6px; overflow-x: auto;
@@ -303,11 +317,16 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .tag-filter-strip::-webkit-scrollbar { display: none; }
 .pill-tag {
-  flex-shrink: 0; height: 28px; padding: 0 10px; border-radius: 999px; font-size: 11.2px; font-weight: 700;
-  line-height: 1; background: rgba(245,185,66,0.08); border: 1px solid rgba(245,185,66,0.32); color: var(--gold);
+  flex-shrink: 0; height: 29px; padding: 0 10px; border-radius: 999px; font-size: 11.4px; font-weight: 700;
+  line-height: 1; background: rgba(245,185,66,0.11); border: 1px solid rgba(245,185,66,0.42); color: var(--gold);
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
 }
 .pill-tag.active { background: var(--gold); border-color: var(--gold); color: #0b0e14; }
+.pill-tag-more {
+  flex-shrink: 0; height: 29px; padding: 0 9px; border-radius: 999px; font-size: 10.8px; font-weight: 700;
+  line-height: 1; background: var(--bg-elev); border: 1px dashed var(--border); color: var(--muted);
+  display: inline-flex; align-items: center; white-space: nowrap;
+}
 
 .tabs {
   display: flex; align-items: center; gap: 6px; overflow-x: auto;
@@ -316,12 +335,13 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  flex-shrink: 0; height: 38px; padding: 0 12px; border-radius: 10px; font-size: 12.2px; font-weight: 800;
+  flex-shrink: 0; height: 39px; padding: 0 12px; border-radius: 10px; font-size: 12.4px; font-weight: 800;
   line-height: 1; font-family: var(--font);
-  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  background: #161f33; border: 1px solid #394f75; color: #dce6f5; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
-  scroll-snap-align: start;
+  scroll-snap-align: start; transition: border-color 0.14s, color 0.14s;
 }
+.tab:hover { border-color: var(--gold); color: #ffffff; }
 .tab.active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
 .tab-badge {
   font-size: 10.5px; height: 18px; min-width: 18px; padding: 0 6px; border-radius: 999px;
@@ -389,24 +409,24 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   display: flex; justify-content: space-between; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
 }
 .card-id {
-  font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.2px;
+  font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1;
 }
 .card-top-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .card-title {
-  font-size: 13.8px; font-weight: 700; margin: 0; line-height: 1.48;
+  font-size: 14.4px; font-weight: 700; margin: 0; line-height: 1.46; color: #f8fafc;
   padding: 2px 3px 3px 5px; margin-inline: -5px -3px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
 }
 .card-sub {
-  font-size: 11.2px; color: var(--muted); line-height: 1.38; padding-top: 1px;
+  font-size: 11.8px; color: var(--muted); line-height: 1.38; padding-top: 1px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%;
 }
-.badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 1px; min-width: 0; max-width: 100%; }
+.badges { display: flex; flex-wrap: wrap; gap: 4.5px; align-items: center; margin-top: 2px; min-width: 0; max-width: 100%; }
 .badge {
-  font-size: 9.8px; font-weight: 700; min-height: 20px; padding: 2px 6px; border-radius: 5px; line-height: 1.15;
-  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  font-size: 10.4px; font-weight: 700; min-height: 22px; padding: 2px 6.5px; border-radius: 5.5px; line-height: 1.15;
+  background: var(--bg-elev); border: 1px solid #394f75; color: #cbd5e1;
   display: inline-flex; align-items: center; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
 }
 .b-stage-ready { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.35); }
@@ -426,17 +446,17 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .b-stage-link:hover { filter: brightness(1.12); }
 
 .card-actions {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 34px 34px; gap: 4px;
-  margin-top: auto; padding-top: 7px; border-top: 1px solid rgba(38,51,77,0.7);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 36px 36px; gap: 4px;
+  margin-top: auto; padding-top: 7px; border-top: 1px solid rgba(52,71,105,0.75);
   min-width: 0; max-width: 100%;
 }
-.card-actions .act-ico { width: 34px; padding: 0; }
+.card-actions .act-ico { width: 36px; padding: 0; }
 .act-btn, a.act-btn:link, a.act-btn:visited {
-  border: 1px solid #3a4c6e; background: #1e2940; color: var(--text);
+  border: 1px solid #41577d; background: #1e2940; color: var(--text);
   -webkit-text-fill-color: var(--text);
-  border-radius: 8px; height: 34px; padding: 0 2px; font-family: var(--font); cursor: pointer;
+  border-radius: 8px; height: 36px; padding: 0 2px; font-family: var(--font); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  min-width: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1px; line-height: 1;
+  min-width: 0; font-size: 11.4px; font-weight: 700; letter-spacing: 0.1px; line-height: 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background 0.14s, border-color 0.14s;
 }
@@ -608,26 +628,26 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   color: var(--gold); margin: 13px 0 5px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
 }
 .ro-section-hdr:first-child { margin-top: 2px; }
-.ro-table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+.ro-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
 .ro-table td {
-  padding: 6px 5px; border-bottom: 1px solid rgba(38,51,77,0.55); vertical-align: middle;
-  line-height: 1.42; overflow-wrap: anywhere; word-break: break-word;
+  padding: 6.5px 5px; border-bottom: 1px solid rgba(52,71,105,0.55); vertical-align: middle;
+  line-height: 1.44; overflow-wrap: anywhere; word-break: break-word;
 }
-.ro-table td:first-child { width: 39%; color: var(--muted); font-weight: 700; font-size: 11.6px; }
-.ro-link-missing { color: var(--muted); font-size: 11.5px; font-style: italic; }
+.ro-table td:first-child { width: 39%; color: var(--muted); font-weight: 700; font-size: 12px; }
+.ro-link-missing { color: var(--muted); font-size: 11.8px; font-style: italic; }
 
-/* Upgraded 2-Row Lyrics Toolbar (Primary Actions + Compact Drive Icon) */
+/* Upgraded 2-Row Lyrics Toolbar (Primary Actions + Aligned 36px Drive Icon) */
 .lyr-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) 34px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 36px;
   gap: 5px;
   align-items: center;
   margin-bottom: 6px;
 }
 .lyr-bar .btn, .lyr-bar a.btn:link, .lyr-bar a.btn:visited {
-  height: 34px; width: 100%; padding: 0 4px; font-size: 11px; border-radius: 8px;
+  height: 36px; width: 100%; padding: 0 4px; font-size: 11.4px; border-radius: 8px;
 }
-.lyr-bar .btn-lyr-drive { width: 34px; padding: 0; }
+.lyr-bar .btn-lyr-drive { width: 36px; padding: 0; }
 .lyr-bar .btn-lyr-drive.is-create { border-style: dashed; }
 .lyr-subbar {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
@@ -813,11 +833,17 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 .pick-bar-top {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px;
 }
+.pick-bar-sel-row {
+  display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+}
+.pick-bar-sel-row .btn { height: 29px; padding: 0 9px; font-size: 11px; }
 .pick-bar-target {
   display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%;
 }
-.pick-bar-target select { height: 36px !important; flex: 1 1 155px; font-size: 12.5px; }
-.pick-bar-target input { height: 36px !important; flex: 1 1 140px; font-size: 12.5px; }
+.pick-bar-target select { height: 36px !important; flex: 1 1 145px; font-size: 12.5px; }
+.pick-bar-target input { height: 36px !important; flex: 1 1 135px; font-size: 12.5px; }
+.bulk-val-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 2 1 200px; min-width: 0; }
+.bulk-val-wrap .btn { height: 36px; padding: 0 10px; flex-shrink: 0; }
 @media (max-width: 720px) {
   .pick-bar-target select, .pick-bar-target input { font-size: 16px; }
 }
@@ -1016,7 +1042,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.3</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.4</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1051,7 +1077,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.3</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.4</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1164,7 +1190,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
           <span id="resCount">Showing 0 songs</span>
           <button type="button" id="btnPinFilteredEvent" class="btn btn-sm pin-inline-btn hidden" onclick="togglePinFromFilter()"></button>
-          <button type="button" id="btnPickMode" class="btn btn-sm pin-inline-btn btn-blue" onclick="togglePickMode()">Pick for Event</button>
+          <button type="button" id="btnPickMode" class="btn btn-sm pin-inline-btn btn-blue" onclick="togglePickMode()">Select / Bulk</button>
         </div>
         <div class="results-meta-right">
           <span class="small-muted">Tap card for Read-Only &amp; Lyrics</span>
@@ -1176,18 +1202,34 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       </div>
       <div id="pickEventBar" class="pick-bar hidden">
         <div class="pick-bar-top">
-          <strong style="font-size:12.5px;color:var(--teal);">Event Picker Mode (Staged — Zero Sheet Writes Until Apply)</strong>
-          <span id="pickStagedSummary" class="small-muted" style="font-weight:700;color:var(--gold);">0 changes staged</span>
+          <strong style="font-size:12.5px;color:var(--teal);">Bulk Smart Actions (Atomic Sheet Write + Undo)</strong>
+          <span id="pickStagedSummary" class="small-muted" style="font-weight:800;color:var(--gold);">0 selected</span>
+        </div>
+        <div class="pick-bar-sel-row">
+          <button type="button" class="btn btn-sm btn-blue" onclick="bulkSelectPage()">Select Page</button>
+          <button type="button" class="btn btn-sm btn-green" onclick="bulkSelectFiltered()">Select Filtered</button>
+          <button type="button" class="btn btn-sm" onclick="bulkClearSelection()">Clear</button>
         </div>
         <div class="pick-bar-target">
-          <select id="pickEventSelect" onchange="onPickEventSelectChange()" aria-label="Target Event for Picking"></select>
-          <input id="pickEventNew" type="text" placeholder="Or type new event name..." oninput="onPickEventNewInput()">
+          <select id="bulkActionType" onchange="onBulkActionChange()" aria-label="Bulk Action Type">
+            <option value="add_event">+ Add Event</option>
+            <option value="remove_event">− Remove Event</option>
+            <option value="add_tag">+ Add Custom Tag</option>
+            <option value="remove_tag">− Remove Custom Tag</option>
+            <option value="stage_status">Set Stage Status</option>
+            <option value="reel_status">Set Reel Status</option>
+            <option value="track_status">Set Track Status</option>
+            <option value="set_slot">Set Set Slot</option>
+            <option value="repertoire_tier">Set Repertoire Tier</option>
+            <option value="last_practiced">Log Last Practiced</option>
+          </select>
+          <div id="bulkValueWrap" class="bulk-val-wrap"></div>
         </div>
         <div class="pick-bar-actions">
-          <span class="small-muted">Tap <strong>+ Add</strong> / <strong>✓ In Event</strong> on song cards below, filter freely, then tap <strong>Apply</strong> (or <strong>Discard</strong>).</span>
+          <span class="small-muted">Select songs below (or filter + Select Filtered), choose action, then tap <strong>Apply</strong>.</span>
           <div class="pick-bar-btns">
-            <button type="button" class="btn btn-sm" onclick="cancelPickMode()">Discard</button>
-            <button type="button" class="btn btn-sm btn-gold" id="btnApplyPick" onclick="applyPickStaged()" disabled>Apply (0)</button>
+            <button type="button" class="btn btn-sm" onclick="cancelPickMode()">Cancel</button>
+            <button type="button" class="btn btn-sm btn-gold" id="btnApplyPick" onclick="applyBulkAction()" disabled>Apply (0)</button>
           </div>
         </div>
       </div>
@@ -1318,8 +1360,8 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       <button type="button" id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">Card</button>
       <button type="button" id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
       <button type="button" id="mtabLyrics" class="btn btn-sm" onclick="setModalMode('lyrics')">Lyrics</button>
-      <a id="mtabYt" class="btn btn-sm btn-m-ico btn-green" href="#" target="_blank" rel="noopener" title="Listen on YouTube" aria-label="Listen on YouTube"><svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></a>
-      <button type="button" id="mtabQuick" class="btn btn-sm btn-m-ico" onclick="toggleModalQuickEdit()" title="Quick Smart Edit &amp; Riyaaz Log" aria-label="Quick Smart Edit"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+      <a id="mtabYt" class="btn btn-sm btn-m-ico btn-green" href="#" target="_blank" rel="noopener" title="Listen on YouTube" aria-label="Listen on YouTube"><svg class="ico ico-btn" viewBox="0 0 24 24"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/></svg></a>
+      <button type="button" id="mtabQuick" class="btn btn-sm btn-m-ico" onclick="toggleModalQuickEdit()" title="Quick Smart Edit &amp; Riyaaz Log" aria-label="Quick Smart Edit"><svg class="ico ico-btn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
     </div>
     <div class="modal-body" id="songModalBody">
       <div id="mQuickDrawer" class="hidden"></div>
@@ -1603,12 +1645,12 @@ const MAX_EXPORT_ROWS = 250; // 10K-safe cap for interactive client export modal
 
 const LYRICS_CHECK_COOLDOWN_MS = 60 * 1000;
 const SVG_REFRESH = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
-const SVG_FOLDER = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
-const SVG_FOLDER_PLUS = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>';
-const SVG_CALENDAR = '<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
-const SVG_CALENDAR_CHECK = '<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 15 11 17 15 13"/></svg>';
-const SVG_EDIT = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>';
-const SVG_PLAY = '<svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+const SVG_FOLDER = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+const SVG_FOLDER_PLUS = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>';
+const SVG_CALENDAR = '<svg class="ico ico-btn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+const SVG_CALENDAR_CHECK = '<svg class="ico ico-btn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 15 11 17 15 13"/></svg>';
+const SVG_EDIT = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+const SVG_PLAY = '<svg class="ico ico-btn" viewBox="0 0 24 24"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/></svg>';
 const SVG_DRONE_OFF = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
 const SVG_DRONE_ON = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
 
@@ -1685,8 +1727,9 @@ let STATE = {
   quickEditTags: { card: [], modal: [] },
   modalQuickEditOpen: false,
   pickMode: false,
-  pickTargetEvent: "",
-  pickStaged: new Map(), // song_id -> true (add) | false (remove)
+  bulkActionType: "add_event",
+  bulkTargetPreset: "",
+  bulkSelectedIds: new Set(),
   undoStack: [], // session-only undo stack for reversing recent edits/picks
   exportSourceList: [],
   exportSelectedIds: new Set(),
@@ -2211,6 +2254,8 @@ async function attemptUnlock(autoPin) {
       if (res.authError) {
         errEl.style.color = "var(--rose)";
         errEl.textContent = res.error || "Invalid passcode.";
+        const pinEl = document.getElementById("pinInput");
+        if (pinEl) { pinEl.value = ""; if (autoPin === undefined) pinEl.focus(); }
         return;
       }
       throw new Error(res.error);
@@ -2375,7 +2420,9 @@ function lockApp(wipeHash) {
   STATE.modalQuickEditOpen = false;
   STATE.undoStack = [];
   STATE.pickMode = false;
-  STATE.pickStaged.clear();
+  STATE.bulkSelectedIds.clear();
+  STATE.bulkActionType = "add_event";
+  STATE.bulkTargetPreset = "";
   STATE.expandedEvents.clear();
   const errEl = document.getElementById("pinErr");
   if (errEl) errEl.textContent = "";
@@ -2447,16 +2494,16 @@ function renderQuickLinks() {
   const cfg = getConfig();
   const ic = (p) => `<svg class="ico ico-sm" viewBox="0 0 24 24">${p}</svg>`;
   const links = [
-    { ico: ic('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'), label: "Smart Lab", href: cfg.stageUrl },
-    { ico: ic('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>'), label: "Intake Sheet", href: DEFAULT_LINKS.sheetUrl },
-    { ico: ic('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>'), label: "Flight Deck PDF", href: DEFAULT_LINKS.flightDeckUrl },
-    { ico: ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'), label: "Master Handbook", href: DEFAULT_LINKS.handbookUrl },
-    { ico: ic('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'), label: "Architecture v3", href: DEFAULT_LINKS.archUrl },
-    { ico: ic('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'), label: "Drive Assets", href: DEFAULT_LINKS.assetsUrl },
-    { ico: ic('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'), label: "Obsidian Vault", href: "obsidian://open?vault=" + encodeURIComponent(cfg.vaultName) }
+    { cls: "ql-blue",   ico: ic('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'), label: "Smart Lab", href: cfg.stageUrl },
+    { cls: "ql-green",  ico: ic('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>'), label: "Intake Sheet", href: DEFAULT_LINKS.sheetUrl },
+    { cls: "ql-gold",   ico: ic('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>'), label: "Flight Deck PDF", href: DEFAULT_LINKS.flightDeckUrl },
+    { cls: "ql-amber",  ico: ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'), label: "Master Handbook", href: DEFAULT_LINKS.handbookUrl },
+    { cls: "ql-teal",   ico: ic('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'), label: "Architecture v3", href: DEFAULT_LINKS.archUrl },
+    { cls: "ql-green",  ico: ic('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'), label: "Drive Assets", href: DEFAULT_LINKS.assetsUrl },
+    { cls: "ql-purple", ico: ic('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'), label: "Obsidian Vault", href: "obsidian://open?vault=" + encodeURIComponent(cfg.vaultName) }
   ];
   document.getElementById("quickLinksBar").innerHTML = links.map(l =>
-    `<a class="qlink" href="${esc(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ''}>${l.ico}<span>${esc(l.label)}</span></a>`
+    `<a class="qlink ${l.cls}" href="${esc(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ''}>${l.ico}<span>${esc(l.label)}</span></a>`
   ).join("");
 }
 
@@ -2659,11 +2706,19 @@ function renderCustomTagStrip() {
     return;
   }
   strip.classList.remove("hidden");
+  const MAX_STRIP_TAGS = 12;
+  let visible = tags.slice(0, MAX_STRIP_TAGS);
+  if (STATE.customTagFilter && !visible.some(([t]) => t.toLowerCase() === STATE.customTagFilter.toLowerCase())) {
+    const match = tags.find(([t]) => t.toLowerCase() === STATE.customTagFilter.toLowerCase());
+    if (match) visible = [match, ...visible.slice(0, MAX_STRIP_TAGS - 1)];
+  }
+  const hiddenCount = Math.max(0, tags.length - visible.length);
   const allBtn = `<button type="button" class="pill-tag ${!STATE.customTagFilter ? "active" : ""}" onclick="setCustomTagFilter('')">All Tags</button>`;
-  strip.innerHTML = allBtn + tags.map(([t, c]) => {
+  const moreBadge = hiddenCount > 0 ? `<span class="pill-tag-more">+${hiddenCount} more (Search)</span>` : "";
+  strip.innerHTML = allBtn + visible.map(([t, c]) => {
     const isAct = STATE.customTagFilter.toLowerCase() === t.toLowerCase();
     return `<button type="button" class="pill-tag ${isAct ? "active" : ""}" onclick="setCustomTagFilter('${encJsUri(t)}')">${esc(t)} (${c})</button>`;
-  }).join("");
+  }).join("") + moreBadge;
 }
 
 function setCustomTagFilter(encodedTag) {
@@ -3037,23 +3092,19 @@ function buildSongCardHtml(s) {
   let pickCls = "";
   let pickStripHtml = "";
   if (STATE.pickMode) {
-    const targetEv = getActivePickEventName();
-    const currentlyIn = targetEv ? songHasEvent(s, targetEv) : false;
-    const hasStage = STATE.pickStaged.has(s.song_id);
-    const stagedVal = hasStage ? STATE.pickStaged.get(s.song_id) : currentlyIn;
-    let btnCls = "";
-    let btnTxt = targetEv ? `+ Add to ${targetEv}` : "Pick or type an Event above first";
-    if (hasStage && stagedVal === true) {
-      btnCls = "staged-add"; pickCls = " pick-staged-add";
-      btnTxt = `✓ Staged to Add (${targetEv})`;
-    } else if (hasStage && stagedVal === false) {
-      btnCls = "staged-rem"; pickCls = " pick-staged-rem";
-      btnTxt = `× Staged to Remove (${targetEv})`;
-    } else if (currentlyIn) {
-      btnCls = "in-event";
-      btnTxt = `✓ In ${targetEv} (Tap to Remove)`;
+    const isSel = STATE.bulkSelectedIds.has(s.song_id);
+    let hintTag = "";
+    if (STATE.bulkActionType === "add_event" || STATE.bulkActionType === "remove_event") {
+      const targetEv = getBulkActionValue();
+      if (targetEv && songHasEvent(s, targetEv)) hintTag = ` • in ${targetEv}`;
+    } else if (STATE.bulkActionType === "add_tag" || STATE.bulkActionType === "remove_tag") {
+      const targetTag = getBulkActionValue();
+      if (targetTag && songHasCustomTag(s, targetTag)) hintTag = ` • #${targetTag}`;
     }
-    pickStripHtml = `<button type="button" class="card-pick-btn ${btnCls}" onclick="togglePickSong('${esc(s.song_id)}')">${esc(btnTxt)}</button>`;
+    const btnCls = isSel ? "staged-add" : (hintTag ? "in-event" : "");
+    if (isSel) pickCls = " pick-staged-add";
+    const btnTxt = isSel ? `✓ Selected${hintTag}` : `+ Select${hintTag}`;
+    pickStripHtml = `<button type="button" class="card-pick-btn ${btnCls}" onclick="toggleBulkSelectSong('${esc(s.song_id)}')">${esc(btnTxt)}</button>`;
   }
 
   return `
@@ -3083,8 +3134,8 @@ function buildSongCardHtml(s) {
       ${lyricsBtn}
       <a class="act-btn act-purple" href="${esc(obsHref)}" aria-label="Open in Obsidian">Obsidian</a>
       ${driveBtn}
-      <button type="button" class="act-btn act-ico act-gold" onclick="openSongModal('${esc(s.song_id)}','edit')" title="Full Edit" aria-label="Full Edit">${SVG_EDIT}</button>
       <button type="button" class="act-btn act-ico ${calCls}" onclick="toggleCardQuickEdit('${esc(s.song_id)}', this)" title="${esc(calTitle)}" aria-label="${esc(calTitle)}">${calIco}</button>
+      <button type="button" class="act-btn act-ico act-gold" onclick="openSongModal('${esc(s.song_id)}','edit')" title="Full Edit" aria-label="Full Edit">${SVG_EDIT}</button>
     </div>
     <div class="qe-slot"></div>
   </article>`;
@@ -3311,24 +3362,7 @@ function renderEventsTab() {
   }).join("");
 }
 
-// ===== STAGED "PICK FOR EVENT" MODE (0 SHEET WRITES UNTIL APPLY) =====
-function getActivePickEventName() {
-  const newInp = document.getElementById("pickEventNew");
-  const typed = newInp ? newInp.value.trim() : "";
-  if (typed) return typed;
-  const sel = document.getElementById("pickEventSelect");
-  return sel ? sel.value.trim() : (STATE.pickTargetEvent || "");
-}
-
-function populatePickEventSelect(preselect) {
-  const sel = document.getElementById("pickEventSelect");
-  if (!sel) return;
-  const tags = getAllEventTags();
-  sel.innerHTML = `<option value="">— Select existing Event —</option>` +
-    tags.map(([tag, cnt]) => `<option value="${esc(tag)}">${esc(tag)} (${cnt})</option>`).join("");
-  if (preselect && [...sel.options].some(o => o.value === preselect)) sel.value = preselect;
-}
-
+// ===== UNIFIED ATOMIC BULK SMART ACTIONS (0 SHEET WRITES UNTIL APPLY + BATCH UNDO) =====
 function toggleEventCardExpand(evName) {
   const key = String(evName || "").toLowerCase();
   if (!key) return;
@@ -3341,95 +3375,197 @@ function openEventReadyOnly(evName) {
   openEventInRepertoire(evName, false, `All songs in "${evName}" are Stage Ready!`);
 }
 
-let pickNewTimer = null;
 function startPickForEvent(evName) {
   const cfg = getConfig();
   const fEvEl = document.getElementById("fEvent");
   const prevFilterEv = fEvEl ? fEvEl.value : "";
   const chosen = evName || (prevFilterEv && prevFilterEv !== "__ANY__" ? prevFilterEv : cfg.activeEvent || "");
 
-  // Clear narrow event filter so all 249+ catalog songs are immediately browsable for picking!
-  if (fEvEl && prevFilterEv) fEvEl.value = "";
+  if (evName && fEvEl && prevFilterEv) fEvEl.value = "";
   STATE.eventUnlearnedOnly = false;
   STATE.repPage = 1;
+  closeCardQuickEdit();
 
   STATE.pickMode = true;
-  STATE.pickStaged.clear();
-  STATE.pickTargetEvent = chosen;
-  populatePickEventSelect(chosen);
-  const newInp = document.getElementById("pickEventNew");
-  if (newInp) newInp.value = "";
-  if (chosen && ![...document.getElementById("pickEventSelect").options].some(o => o.value === chosen)) {
-    if (newInp) newInp.value = chosen;
-  }
+  STATE.bulkSelectedIds.clear();
+  STATE.bulkActionType = "add_event";
+  STATE.bulkTargetPreset = chosen;
+  const actSel = document.getElementById("bulkActionType");
+  if (actSel) actSel.value = "add_event";
+
   switchTab("repertoire");
+  renderBulkValueControl(chosen);
   updatePickBarUi();
   renderRepertoire();
   const bar = document.getElementById("pickEventBar");
   if (bar) setTimeout(() => bar.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
-  if (chosen) toast(`Event Picker: "${chosen}" — tap "+ Add" on song cards below`);
-  else toast("Select or type an Event name, then tap song cards below");
+  toast(chosen ? `Bulk Mode: ready to add songs to "${chosen}"` : "Bulk Mode active — select songs & pick an action");
 }
 
 function togglePickMode() {
   if (STATE.pickMode) {
     cancelPickMode();
   } else {
-    startPickForEvent("");
+    closeCardQuickEdit();
+    STATE.pickMode = true;
+    STATE.bulkSelectedIds.clear();
+    STATE.bulkActionType = (document.getElementById("bulkActionType") || {}).value || "add_event";
+    STATE.bulkTargetPreset = "";
+    renderBulkValueControl("");
+    updatePickBarUi();
+    renderRepertoire();
   }
 }
 
 function cancelPickMode() {
-  const hadStaged = STATE.pickStaged.size;
+  const hadSel = STATE.bulkSelectedIds.size;
   STATE.pickMode = false;
-  STATE.pickStaged.clear();
+  STATE.bulkSelectedIds.clear();
+  STATE.bulkTargetPreset = "";
   updatePickBarUi();
   renderRepertoire();
-  if (hadStaged) toast(`Discarded ${hadStaged} staged change${hadStaged === 1 ? "" : "s"} — Sheet untouched`);
+  if (hadSel) toast(`Cleared ${hadSel} selection${hadSel === 1 ? "" : "s"} — Sheet untouched`);
 }
 
-function onPickEventSelectChange() {
-  const sel = document.getElementById("pickEventSelect");
-  if (sel && sel.value) {
-    const newInp = document.getElementById("pickEventNew");
-    if (newInp) newInp.value = "";
-  }
-  STATE.pickTargetEvent = getActivePickEventName();
-  STATE.pickStaged.clear();
+function onBulkActionChange() {
+  const actSel = document.getElementById("bulkActionType");
+  STATE.bulkActionType = actSel ? actSel.value : "add_event";
+  renderBulkValueControl("");
   updatePickBarUi();
   renderRepertoire();
-  if (STATE.pickTargetEvent) toast(`Picking for "${STATE.pickTargetEvent}" — tap cards below`);
 }
 
-function onPickEventNewInput() {
-  const newInp = document.getElementById("pickEventNew");
-  if (newInp && newInp.value.trim()) {
-    const sel = document.getElementById("pickEventSelect");
-    if (sel) sel.value = "";
+function renderBulkValueControl(presetVal) {
+  const wrap = document.getElementById("bulkValueWrap");
+  if (!wrap) return;
+  const act = STATE.bulkActionType;
+  const pre = presetVal || "";
+
+  if (act === "add_event") {
+    const evs = getAllEventTags();
+    const opts = `<option value="">— Existing Event —</option>` +
+      evs.map(([t, c]) => `<option value="${esc(t)}" ${t.toLowerCase() === pre.toLowerCase() ? "selected" : ""}>${esc(t)} (${c})</option>`).join("");
+    const typedPre = (pre && !evs.some(([t]) => t.toLowerCase() === pre.toLowerCase())) ? pre : "";
+    wrap.innerHTML = `
+      <select id="bulkValSelect" onchange="onBulkValInputChange('select')">${opts}</select>
+      <input id="bulkValText" type="text" placeholder="Or type new event..." value="${esc(typedPre)}" oninput="onBulkValInputChange('text')">`;
+  } else if (act === "remove_event") {
+    const evs = getAllEventTags();
+    const opts = evs.length
+      ? `<option value="">— Choose Event to Remove —</option>` + evs.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("")
+      : `<option value="">No events tagged yet</option>`;
+    wrap.innerHTML = `<select id="bulkValSelect" onchange="onBulkValInputChange('select')">${opts}</select>`;
+  } else if (act === "add_tag") {
+    const tags = getAllCustomTags();
+    const opts = `<option value="">— Existing Tag —</option>` +
+      tags.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("");
+    wrap.innerHTML = `
+      <select id="bulkValSelect" onchange="onBulkValInputChange('select')">${opts}</select>
+      <input id="bulkValText" type="text" placeholder="Or type new tag..." oninput="onBulkValInputChange('text')">
+      <button type="button" class="btn btn-sm btn-green" onclick="setBulkTagToday()">+ Today</button>`;
+  } else if (act === "remove_tag") {
+    const tags = getAllCustomTags();
+    const opts = tags.length
+      ? `<option value="">— Choose Tag to Remove —</option>` + tags.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("")
+      : `<option value="">No custom tags yet</option>`;
+    wrap.innerHTML = `<select id="bulkValSelect" onchange="onBulkValInputChange('select')">${opts}</select>`;
+  } else if (act === "last_practiced") {
+    const todayStr = getLocalTodayIso();
+    wrap.innerHTML = `
+      <input id="bulkValDate" type="date" max="${todayStr}" value="${todayStr}" onchange="updatePickBarUi()">
+      <button type="button" class="btn btn-sm btn-green" onclick="setBulkDateToday()">Today</button>`;
+  } else {
+    const lovMap = {
+      stage_status: ["Stage Status", "Choose Stage Status"],
+      reel_status: ["Reel Status", "Choose Reel Status"],
+      track_status: ["Track Status", "Choose Track Status"],
+      set_slot: ["Set Slot", "Choose Set Slot"],
+      repertoire_tier: ["Repertoire Tier", "Choose Repertoire Tier"]
+    };
+    const [lovKey, placeholder] = lovMap[act] || ["Stage Status", "Choose Value"];
+    const opts = `<option value="">— ${placeholder} —</option>` +
+      getLov(lovKey).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    wrap.innerHTML = `<select id="bulkValSelect" onchange="updatePickBarUi()">${opts}</select>`;
   }
-  STATE.pickTargetEvent = getActivePickEventName();
-  STATE.pickStaged.clear();
+}
+
+let bulkInputTimer = null;
+function onBulkValInputChange(src) {
+  const sel = document.getElementById("bulkValSelect");
+  const txt = document.getElementById("bulkValText");
+  if (src === "select" && sel && sel.value && txt) txt.value = "";
+  if (src === "text" && txt && txt.value.trim() && sel) sel.value = "";
   updatePickBarUi();
-  clearTimeout(pickNewTimer);
-  pickNewTimer = setTimeout(() => renderRepertoire(), 150);
+  clearTimeout(bulkInputTimer);
+  bulkInputTimer = setTimeout(() => renderRepertoire(), 140);
 }
 
-function togglePickSong(songId) {
-  const targetEv = getActivePickEventName();
-  if (!targetEv) {
-    toast("Pick an existing Event or type a new Event name first", true);
-    const inp = document.getElementById("pickEventNew");
-    if (inp) inp.focus();
-    return;
+function setBulkTagToday() {
+  const txt = document.getElementById("bulkValText");
+  const sel = document.getElementById("bulkValSelect");
+  if (sel) sel.value = "";
+  if (txt) txt.value = getLocalTodayIso();
+  updatePickBarUi();
+}
+
+function setBulkDateToday() {
+  const d = document.getElementById("bulkValDate");
+  if (d) { d.value = getLocalTodayIso(); d.classList.remove("input-invalid"); }
+  updatePickBarUi();
+}
+
+function getBulkActionValue() {
+  const act = STATE.bulkActionType;
+  if (act === "last_practiced") {
+    const d = document.getElementById("bulkValDate");
+    return d ? d.value.trim() : "";
   }
-  const s = STATE.songs.find(x => x.song_id === songId);
-  if (!s) return;
-  const currentlyIn = songHasEvent(s, targetEv);
-  const curStage = STATE.pickStaged.has(songId) ? STATE.pickStaged.get(songId) : currentlyIn;
-  const nextVal = !curStage;
-  // If toggling back to original state, remove from staged map (zero net change!)
-  if (nextVal === currentlyIn) STATE.pickStaged.delete(songId);
-  else STATE.pickStaged.set(songId, nextVal);
+  const txt = document.getElementById("bulkValText");
+  if (txt && txt.value.trim()) return txt.value.trim();
+  const sel = document.getElementById("bulkValSelect");
+  return sel ? sel.value.trim() : "";
+}
+
+function toggleBulkSelectSong(songId) {
+  if (STATE.bulkSelectedIds.has(songId)) STATE.bulkSelectedIds.delete(songId);
+  else {
+    if (STATE.bulkSelectedIds.size >= 500) {
+      toast("Max 500 songs per atomic batch — apply this batch first", true);
+      return;
+    }
+    STATE.bulkSelectedIds.add(songId);
+  }
+  updatePickBarUi();
+  renderRepertoire();
+}
+
+function bulkSelectPage() {
+  const start = (STATE.repPage - 1) * STATE.pageSize;
+  const slice = STATE.filtered.slice(start, start + STATE.pageSize);
+  for (let i = 0; i < slice.length; i++) {
+    if (STATE.bulkSelectedIds.size >= 500) break;
+    STATE.bulkSelectedIds.add(slice[i].song_id);
+  }
+  updatePickBarUi();
+  renderRepertoire();
+  toast(`Selected ${STATE.bulkSelectedIds.size} song${STATE.bulkSelectedIds.size === 1 ? "" : "s"}`);
+}
+
+function bulkSelectFiltered() {
+  const cap = Math.min(STATE.filtered.length, 500);
+  STATE.bulkSelectedIds.clear();
+  for (let i = 0; i < cap; i++) {
+    STATE.bulkSelectedIds.add(STATE.filtered[i].song_id);
+  }
+  updatePickBarUi();
+  renderRepertoire();
+  toast(STATE.filtered.length > 500
+    ? `Selected first 500 of ${STATE.filtered.length.toLocaleString()} filtered songs (atomic batch cap)`
+    : `Selected all ${cap} filtered song${cap === 1 ? "" : "s"}`);
+}
+
+function bulkClearSelection() {
+  STATE.bulkSelectedIds.clear();
   updatePickBarUi();
   renderRepertoire();
 }
@@ -3440,82 +3576,182 @@ function updatePickBarUi() {
   if (bar) bar.classList.toggle("hidden", !STATE.pickMode);
   if (modeBtn) {
     modeBtn.className = "btn btn-sm pin-inline-btn " + (STATE.pickMode ? "btn-gold" : "btn-blue");
-    modeBtn.textContent = STATE.pickMode ? "Picking Event…" : "Pick for Event";
+    modeBtn.textContent = STATE.pickMode ? "Bulk Active…" : "Select / Bulk";
   }
   if (!STATE.pickMode) return;
-  let adds = 0, rems = 0;
-  STATE.pickStaged.forEach(v => { if (v) adds++; else rems++; });
-  const total = adds + rems;
+  const cnt = STATE.bulkSelectedIds.size;
+  const val = getBulkActionValue();
   const sumEl = document.getElementById("pickStagedSummary");
-  if (sumEl) {
-    sumEl.textContent = total
-      ? `+${adds} add, -${rems} remove (${total} staged)`
-      : "0 changes staged";
-  }
+  if (sumEl) sumEl.textContent = `${cnt} selected`;
   const applyBtn = document.getElementById("btnApplyPick");
   if (applyBtn) {
-    applyBtn.disabled = total === 0;
-    applyBtn.textContent = `Apply (${total})`;
+    applyBtn.disabled = cnt === 0 || (!val && STATE.bulkActionType !== "last_practiced");
+    applyBtn.textContent = `Apply (${cnt})`;
   }
 }
 
-async function applyPickStaged() {
-  const targetEv = getActivePickEventName();
-  if (!targetEv || STATE.pickStaged.size === 0) return;
+async function runAtomicBulkItems(items, progressCb) {
+  const updatedSongs = [];
+  let okCount = 0, failCount = 0;
+  let useFallback = false;
 
-  const entries = Array.from(STATE.pickStaged.entries());
+  const CHUNK = 400;
+  for (let offset = 0; offset < items.length; offset += CHUNK) {
+    const slice = items.slice(offset, offset + CHUNK);
+    if (!useFallback) {
+      if (progressCb) progressCb(`Saving batch (${Math.min(offset + slice.length, items.length)} of ${items.length})…`);
+      try {
+        const res = await postBridge("bulkUpdateSongs", { items: slice });
+        if (res && res.ok) {
+          (res.songs || []).forEach(s => updatedSongs.push(s));
+          okCount += Number(res.updated || 0);
+          continue;
+        }
+        if (res && /Unknown POST action/i.test(String(res.error || ""))) {
+          useFallback = true;
+        } else {
+          throw new Error((res && res.error) || "Bulk update failed");
+        }
+      } catch (e) {
+        if (/Unknown POST action/i.test(String(e.message || ""))) {
+          useFallback = true;
+        } else {
+          throw e;
+        }
+      }
+    }
+
+    if (useFallback) {
+      for (let i = 0; i < slice.length; i++) {
+        const it = slice[i];
+        if (progressCb) progressCb(`Saving ${offset + i + 1} of ${items.length}…`);
+        try {
+          const payload = { song_id: it.song_id, updates: it.updates };
+          if (it.restore_sync_status) payload.restore_sync_status = it.restore_sync_status;
+          const r = await postBridge("updateSong", payload);
+          if (r && r.ok && r.song) {
+            updatedSongs.push(r.song);
+            okCount++;
+          } else failCount++;
+        } catch (err) {
+          failCount++;
+        }
+      }
+    }
+  }
+  return { updatedSongs, okCount, failCount };
+}
+
+async function applyBulkAction() {
+  const act = STATE.bulkActionType;
+  const val = getBulkActionValue();
+  const ids = Array.from(STATE.bulkSelectedIds);
+  if (!ids.length) return;
+  if (!val && act !== "last_practiced") {
+    toast("Choose or enter a target value first", true);
+    return;
+  }
+  if (act === "last_practiced" && val && val > getLocalTodayIso()) {
+    const dEl = document.getElementById("bulkValDate");
+    if (dEl) { dEl.classList.add("input-invalid"); dEl.focus(); }
+    toast("Last Practiced cannot be a future date", true);
+    return;
+  }
+
+  const batchItems = [];
+  const undoItems = [];
+
+  for (let i = 0; i < ids.length; i++) {
+    const song = STATE.songs.find(x => x.song_id === ids[i]);
+    if (!song) continue;
+    const prevSyncStatus = song.sync_status || "";
+    let field = "";
+    let nextVal = "";
+
+    if (act === "add_event" || act === "remove_event") {
+      field = "events";
+      const cur = parseEventTags(song.events);
+      const next = act === "add_event"
+        ? (cur.some(x => x.toLowerCase() === val.toLowerCase()) ? cur : [...cur, val])
+        : cur.filter(x => x.toLowerCase() !== val.toLowerCase());
+      nextVal = next.join(", ");
+    } else if (act === "add_tag" || act === "remove_tag") {
+      field = "custom_tags";
+      const cur = parseEventTags(song.custom_tags);
+      const next = act === "add_tag"
+        ? (cur.some(x => x.toLowerCase() === val.toLowerCase()) ? cur : [...cur, val])
+        : cur.filter(x => x.toLowerCase() !== val.toLowerCase());
+      nextVal = next.join(", ");
+    } else {
+      field = act;
+      nextVal = val;
+    }
+
+    const oldVal = String(song[field] || "").trim();
+    if (nextVal.trim() === oldVal) continue;
+    batchItems.push({ song_id: song.song_id, updates: { [field]: nextVal } });
+    undoItems.push({ song_id: song.song_id, prevUpdates: { [field]: song[field] || "" }, prevSyncStatus });
+  }
+
+  if (!batchItems.length) {
+    toast("All selected songs already match that value — nothing to change");
+    return;
+  }
+
+  const labelMap = {
+    add_event: `+Event "${val}"`,
+    remove_event: `−Event "${val}"`,
+    add_tag: `+Tag "${val}"`,
+    remove_tag: `−Tag "${val}"`,
+    stage_status: `Stage → ${val}`,
+    reel_status: `Reel → ${val}`,
+    track_status: `Track → ${val}`,
+    set_slot: `Slot → ${val}`,
+    repertoire_tier: `Tier → ${val}`,
+    last_practiced: `Riyaaz ${val || "Clear"}`
+  };
+  const actLabel = labelMap[act] || act;
+  if (batchItems.length >= 10 && !confirm(`Apply ${actLabel} to ${batchItems.length} songs in Song_Intake? (Full Undo stays available)`)) {
+    return;
+  }
+
   const applyBtn = document.getElementById("btnApplyPick");
   const sumEl = document.getElementById("pickStagedSummary");
-  applyBtn.disabled = true;
+  if (applyBtn) applyBtn.disabled = true;
 
-  const undoItems = [];
-  let okCount = 0, failCount = 0;
+  try {
+    const { updatedSongs, okCount, failCount } = await runAtomicBulkItems(batchItems, msg => {
+      if (sumEl) sumEl.textContent = msg;
+    });
 
-  for (let i = 0; i < entries.length; i++) {
-    const [songId, shouldAdd] = entries[i];
-    const idx = STATE.songs.findIndex(x => x.song_id === songId);
-    if (idx < 0) continue;
-    const song = STATE.songs[idx];
-    const prevEvents = song.events || "";
-    const prevSyncStatus = song.sync_status || "";
-    const curTags = parseEventTags(prevEvents);
-    let nextTags;
-    if (shouldAdd) {
-      nextTags = curTags.slice();
-      if (!nextTags.some(x => x.toLowerCase() === targetEv.toLowerCase())) nextTags.push(targetEv);
-    } else {
-      nextTags = curTags.filter(x => x.toLowerCase() !== targetEv.toLowerCase());
-    }
-    const nextEvents = nextTags.join(", ");
-    if (nextEvents === prevEvents) continue;
-
-    if (sumEl) sumEl.textContent = `Saving ${i + 1} of ${entries.length}…`;
-    try {
-      const res = await postBridge("updateSong", { song_id: songId, updates: { events: nextEvents } });
-      if (res && res.ok && res.song) {
-        STATE.songs[idx] = indexSong(res.song);
-        undoItems.push({ song_id: songId, prevUpdates: { events: prevEvents }, prevSyncStatus });
-        okCount++;
-      } else {
-        failCount++;
+    const byId = new Map(updatedSongs.map(s => [s.song_id, s]));
+    const appliedUndo = [];
+    for (let i = 0; i < undoItems.length; i++) {
+      const u = undoItems[i];
+      if (byId.has(u.song_id)) {
+        const idx = STATE.songs.findIndex(x => x.song_id === u.song_id);
+        if (idx >= 0) STATE.songs[idx] = indexSong(byId.get(u.song_id));
+        appliedUndo.push(u);
       }
-    } catch (e) {
-      failCount++;
     }
-  }
 
-  if (undoItems.length) {
-    pushUndoEntry(`Event Pick (${targetEv}: ${undoItems.length})`, undoItems);
+    if (appliedUndo.length) {
+      pushUndoEntry(`Bulk ${actLabel} (${appliedUndo.length})`, appliedUndo);
+    }
+    STATE.pickMode = false;
+    STATE.bulkSelectedIds.clear();
+    STATE.bulkTargetPreset = "";
+    updatePickBarUi();
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    toast(`Updated ${okCount} song${okCount === 1 ? "" : "s"} (${actLabel})${failCount ? ` • ${failCount} failed` : ""} • Undo ready`);
+  } catch (e) {
+    toast("Bulk update failed: " + e.message, true);
+    updatePickBarUi();
   }
-  STATE.pickMode = false;
-  STATE.pickStaged.clear();
-  updatePickBarUi();
-  await saveSnapshotToIdb();
-  recomputeAndRenderAll();
-  toast(`Applied ${okCount} change${okCount === 1 ? "" : "s"} to "${targetEv}"${failCount ? ` (${failCount} failed)` : ""} • Tap Undo anytime`);
 }
 
-// ===== IN-SESSION UNDO STACK (REVERSE RECENT EDITS / EVENT PICKS) =====
+// ===== IN-SESSION UNDO STACK (ATOMIC BATCH REVERT + SYNC_STATUS RESTORE) =====
 function pushUndoEntry(label, items) {
   if (!items || !items.length) return;
   STATE.undoStack.push({ label, items });
@@ -3543,23 +3779,34 @@ async function undoLastEdit() {
   const btn = document.getElementById("btnUndoLast");
   if (btn) { btn.disabled = true; btn.textContent = "Reverting…"; }
 
+  const revertItems = top.items.map(({ song_id, prevUpdates, prevSyncStatus }) => {
+    const it = { song_id, updates: prevUpdates };
+    if (prevSyncStatus === "card_synced") it.restore_sync_status = "card_synced";
+    return it;
+  });
+
   let okCount = 0, failCount = 0;
-  for (let i = 0; i < top.items.length; i++) {
-    const { song_id, prevUpdates, prevSyncStatus } = top.items[i];
-    try {
-      const payload = { song_id, updates: prevUpdates };
-      if (prevSyncStatus === "card_synced") payload.restore_sync_status = "card_synced";
-      const res = await postBridge("updateSong", payload);
+  try {
+    if (revertItems.length === 1) {
+      const one = revertItems[0];
+      const res = await postBridge("updateSong", one);
       if (res && res.ok && res.song) {
-        const idx = STATE.songs.findIndex(x => x.song_id === song_id);
+        const idx = STATE.songs.findIndex(x => x.song_id === one.song_id);
         if (idx >= 0) STATE.songs[idx] = indexSong(res.song);
-        okCount++;
-      } else {
-        failCount++;
-      }
-    } catch (e) {
-      failCount++;
+        okCount = 1;
+      } else failCount = 1;
+    } else {
+      const r = await runAtomicBulkItems(revertItems, msg => { if (btn) btn.textContent = msg; });
+      r.updatedSongs.forEach(s => {
+        const idx = STATE.songs.findIndex(x => x.song_id === s.song_id);
+        if (idx >= 0) STATE.songs[idx] = indexSong(s);
+      });
+      okCount = r.okCount;
+      failCount = r.failCount;
     }
+  } catch (e) {
+    failCount = revertItems.length;
+    toast("Undo failed: " + e.message, true);
   }
 
   STATE.undoStack.pop();
@@ -5931,6 +6178,10 @@ function toast(msg, isErr) {
 }
 
 document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") attemptUnlock(); });
+
+if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 
 (async () => {
   const cfg = getConfig();

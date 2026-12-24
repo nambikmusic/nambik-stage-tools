@@ -6,7 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nambik LyricLab">
-<title>Nambik LyricLab v6.7.3 — Sight-Reading Lab &amp; Stage PDF</title>
+<meta name="theme-color" content="#0B1120">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<title>Nambik LyricLab v6.7.4 — Sight-Reading Lab &amp; Stage PDF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -15,9 +19,9 @@
  --bg: #0B1120;
  --panel: #172033;
  --panel-soft: #1E293B;
- --border: #334155;
+ --border: #3d506e;
  --text: #F8FAFC;
- --muted: #94A3B8;
+ --muted: #b6c6dc;
  --accent: #38BDF8;
  --accent-strong: #0284C7;
  --gold: #F5B942;
@@ -784,7 +788,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <div class="topbar-row">
  <div class="brand-title">
  <span class="brand-dot"></span>
- <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.3</span></h1>
+ <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.4</span></h1>
  <span class="brand-badge" id="catalogCountBadge">Stateless</span>
  </div>
  <div class="top-actions">
@@ -3233,6 +3237,8 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  if (!res.ok) {
  if (res.authError) {
  if (errEl) errEl.textContent = res.error || "Invalid passcode.";
+ const pEl = document.getElementById("stagePinInput");
+ if (pEl) { pEl.value = ""; if (autoPin === undefined) pEl.focus(); }
  if (autoPin !== undefined) lockStageCatalog(false);
  return;
  }
@@ -3938,6 +3944,9 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  }
  } else {
  renderLabReader();
+ }
+ if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
+   navigator.serviceWorker.register("sw.js").catch(() => {});
  }
  })();
 })();
