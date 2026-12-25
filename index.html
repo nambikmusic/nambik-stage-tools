@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.9 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.10 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -1181,13 +1181,16 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
   body.print-stage-a4 #stagePrintSheet {
-    display: block !important; width: 210mm !important; margin: 0 !important; padding: 0 !important;
+    display: block !important; width: 100% !important; max-width: 196mm !important;
+    height: 262mm !important; max-height: 262mm !important; overflow: hidden !important;
+    margin: 0 auto !important; padding: 0 !important;
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
   .sp-sheet {
-    position: relative; width: 210mm; min-height: 297mm; background: #ffffff; color: #111827;
-    padding: 11mm 13mm 11mm 20mm; display: flex; flex-direction: column;
-    font-family: var(--font); overflow: hidden; page-break-after: avoid;
+    position: relative; width: 100%; max-width: 196mm; height: 262mm; min-height: 262mm; max-height: 262mm;
+    background: #ffffff; color: #111827;
+    padding: 5.5mm 7mm 4.5mm 11mm; display: flex; flex-direction: column;
+    font-family: var(--font); overflow: hidden; page-break-after: avoid !important; break-after: avoid !important;
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
   .sp-watermark { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -1256,7 +1259,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.9</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.10</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1291,7 +1294,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.9</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.10</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -5229,8 +5232,7 @@ function printStageA4Lyrics() {
   if (!song || !txt) { toast("No lyrics available to print", true); return; }
 
   const parts = splitNativeEngTitle(song.title);
-  const cleanEng = (parts.eng || parts.native || song.song_id).replace(/[\\/:*?"<>|#%^&]/g, "").replace(/\s+/g, " ").trim().slice(0, 64);
-  const pdfTitle = `${song.song_id} - ${cleanEng || "Song"} - Lyrics`;
+  const pdfTitle = "Nambik Music";
 
   const shift = calcKeyShiftLabel(song.original_key, song.my_key);
   const origSub = song.original_key ? `Orig: ${song.original_key}${shift ? ` (${shift})` : ""}` : "Sa = C# (1 Katte)";
@@ -5252,13 +5254,13 @@ function printStageA4Lyrics() {
   const pallavis = stanzas.filter(st => st.isPallavi);
   const charanas = stanzas.filter(st => !st.isPallavi);
   const totalLines = stanzas.reduce((sum, st) => sum + st.lines.length, 0);
-  const useTwoCol = charanas.length >= 4 || totalLines > 16;
+  const useTwoCol = charanas.length >= 3 || totalLines > 14;
   const fontPt = useTwoCol
-    ? (totalLines > 46 ? 8.4 : (totalLines > 40 ? 8.8 : (totalLines > 34 ? 9.1 : (totalLines > 28 ? 9.6 : (totalLines > 22 ? 10.2 : 10.8)))))
-    : (totalLines > 14 ? 12.0 : 13.2);
+    ? (totalLines > 48 ? 7.6 : (totalLines > 40 ? 8.2 : (totalLines > 32 ? 8.8 : (totalLines > 24 ? 9.4 : 10.0))))
+    : (totalLines > 12 ? 11.2 : 12.4);
   const lineH = useTwoCol
-    ? (totalLines > 44 ? 1.32 : (totalLines > 36 ? 1.38 : (totalLines > 28 ? 1.45 : 1.54)))
-    : (totalLines > 14 ? 1.60 : 1.72);
+    ? (totalLines > 44 ? 1.24 : (totalLines > 34 ? 1.32 : (totalLines > 24 ? 1.40 : 1.48)))
+    : (totalLines > 12 ? 1.52 : 1.62);
 
   let bodyHtml = "";
   pallavis.forEach(p => {

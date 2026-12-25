@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik LyricLab v6.7.9 — Sing Any Indian Song in ಕನ್ನಡ • हिन्दी • मराठी</title>
+<title>Nambik LyricLab v6.8.0 — Sing Any Indian Song in ಕನ್ನಡ • हिन्दी • मराठी</title>
 <meta name="description" content="Free offline sight-reading &amp; phonetic transliteration studio for Indian singers and actors. Read Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali, Gujarati &amp; Odia songs naturally in ಕನ್ನಡ, हिन्दी, or मराठी — by Nambik Music (@NambikMusic).">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nambik LyricLab — Sing Any Indian Song in ಕನ್ನಡ • हिन्दी • मराठी">
@@ -232,6 +232,13 @@ a { color: inherit; text-decoration: none; }
 .btn-lock, a.btn-lock:link, a.btn-lock:visited {
  background: rgba(245,185,66,0.15); border-color: rgba(245,185,66,0.45); color: var(--gold); -webkit-text-fill-color: var(--gold);
 }
+.btn-share-top {
+ height: 26px !important; padding: 0 8px !important; font-size: 10.8px !important;
+ border-radius: 999px !important; background: rgba(56,189,248,0.13);
+ border-color: rgba(56,189,248,0.42); color: var(--accent); -webkit-text-fill-color: var(--accent);
+ flex-shrink: 0;
+}
+.btn-share-top .ico { width: 12.5px; height: 12.5px; }
 .btn-icon-sm { width: 32px !important; height: 32px !important; padding: 0 !important; flex-shrink: 0; }
 @keyframes labSpin { to { transform: rotate(360deg); } }
 .is-spinning .ico { animation: labSpin 0.8s linear infinite; }
@@ -792,19 +799,19 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
 /* ===== PRINT RULES (EXACT 1-PAGE A4 EXPORT) ===== */
 @page { size: A4 portrait; margin: 0; }
 @media print {
- html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; width: 210mm !important; height: 292mm !important; overflow: hidden !important; }
+ html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
  .topbar, .sidebar, .preview-toolbar, .preview-status-bar, .stage-lock-shell, .modal-bg, .toast { display: none !important; }
  .studio-grid { display: block !important; min-height: 0 !important; }
  .preview-stage { background: #FFFFFF !important; padding: 0 !important; margin: 0 !important; display: block !important; }
- .sheet-scale-outer, .sheet-scale-frame { transform: none !important; width: auto !important; height: auto !important; display: block !important; }
+ .sheet-scale-outer, .sheet-scale-frame { transform: none !important; width: 100% !important; height: auto !important; display: block !important; }
  .a4-sheet {
- width: 210mm !important; height: 292mm !important; min-height: 292mm !important; max-height: 292mm !important;
- padding: 9mm 12mm 8mm 18mm !important; box-shadow: none !important;
- margin: 0 !important; overflow: hidden !important; page-break-after: avoid !important; break-after: avoid !important;
+ width: 100% !important; max-width: 196mm !important; height: 262mm !important; min-height: 262mm !important; max-height: 262mm !important;
+ padding: 5.5mm 7mm 4.5mm 11mm !important; box-shadow: none !important;
+ margin: 0 auto !important; overflow: hidden !important; page-break-after: avoid !important; break-after: avoid !important;
  -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
  }
  body.print-lab-mode #tabStagePanel, body.print-lab-mode #tabLabPanel { display: none !important; }
- body.print-lab-mode #labPrintSheetWrap { display: block !important; width: 210mm !important; height: 292mm !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; }
+ body.print-lab-mode #labPrintSheetWrap { display: block !important; width: 100% !important; max-width: 196mm !important; height: 262mm !important; max-height: 262mm !important; overflow: hidden !important; margin: 0 auto !important; padding: 0 !important; }
 }
 </style>
 </head>
@@ -814,7 +821,11 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <div class="topbar-row">
  <div class="brand-title">
  <span class="brand-dot"></span>
- <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.9</span></h1>
+ <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.8.0</span></h1>
+ <button type="button" class="btn btn-sm btn-share-top btn-lab-act" id="labShareBtn" title="Share Nambik LyricLab URL" aria-label="Share Nambik LyricLab">
+  <svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+  <span>Share</span>
+ </button>
  <span class="brand-badge" id="catalogCountBadge">Stateless</span>
  </div>
  <div class="top-actions">
@@ -945,23 +956,37 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <span id="draftSavedTag" style="font-size:10px;color:#86EFAC;text-transform:none;letter-spacing:0;">IndexedDB draft (10K safe)</span>
  </div>
  <div class="toolbar-row">
- <button type="button" class="btn btn-sm btn-primary" id="translitBtn">Transliterate → ಕನ್ನಡ</button>
- <button type="button" class="btn btn-sm btn-green" id="loadCloudLyricsBtn" title="Pull mirrored lyrics from Lyrics_Store (Bridge v3.3)">Cloud Lyrics</button>
- <button type="button" class="btn btn-sm" id="copyLyricsInlineBtn">Copy Text</button>
- <button type="button" class="btn btn-sm" id="cleanStanzasBtn">Clean Stanzas</button>
- <button type="button" class="btn btn-sm" id="undoTranslitBtn" style="display:none;">↩ Undo</button>
- <button type="button" class="btn btn-sm btn-rose" id="clearLyricsBtn">Clear</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="translitBtn">Transliterate → ಕನ್ನಡ</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="loadCloudLyricsBtn" title="Pull mirrored lyrics from Lyrics_Store (Bridge v3.3)">Cloud Lyrics</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="copyLyricsInlineBtn">Copy Text</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="cleanStanzasBtn">Clean Stanzas</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="undoTranslitBtn" style="display:none;">↩ Undo</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="clearLyricsBtn">Clear</button>
  </div>
- <textarea id="lyricsInput" placeholder="Paste lyrics here (separate Pallavi &amp; Charanas with a blank line, or tag with [Pallavi], [Charana 1], [Mukhda], [Antara 1]...).&#10;&#10;Kannada, Hindi, Marathi &amp; English stay in their own script. For Tamil / Telugu / Malayalam, tap Transliterate above for instant sight-reading!"></textarea>
+ <textarea id="lyricsInput" placeholder="Paste lyrics here (separate Pallavi &amp; Charanas with a blank line, or tag with [Pallavi], [Charana 1], [Mukhda], [Antara 1]...).&#10;&#10;Switch ಕನ್ನಡ • हिन्दी • मराठी anytime at the top bar and tap Transliterate for instant sight-reading!"></textarea>
  <div class="check-row">
  <label><input type="checkbox" id="stripCreditsChk" checked> Strip trailing credits</label>
  <label><input type="checkbox" id="translitTitleChk"> <span id="translitTitleLbl">Kannada title (Tamil/Telugu)</span></label>
- <label><input type="checkbox" id="nativeSingerChk" checked> <strong>Native Singer Mode</strong> (Tamil/Telugu)</label>
- <label><input type="checkbox" id="convertCrossChk"> <span id="convertCrossLbl">Also convert Hindi/Marathi → ಕನ್ನಡ</span></label>
+ <label><input type="checkbox" id="nativeSingerChk" checked> <strong>Native Singer Mode</strong></label>
+ <label id="lblWrapStageCrossKn"><input type="checkbox" id="convertCrossChk"> <span id="convertCrossLbl">Also convert Hindi/Marathi → ಕನ್ನಡ</span></label>
  </div>
- <div class="hint">
- Fixes Tamil <code>ன்ப→ನ್ಬ/न्ब</code> (<code>முன்பே</code>, <code>அன்பே</code>), <code>ண்க→ಣ್ಗ/ण्ग</code> (<code>கண்கள்</code>), full Marathi nasal/liquid voicing, decomposed Telugu vowel signs, and legacy Tamil <code>ர</code> auto-repair.
- </div>
+ <details class="sargam-studio" id="stageTunerDetails">
+  <summary><span>Pronunciation Tuner &amp; Fixes (<span id="stDictLangLbl">ಕನ್ನಡ</span> • <span id="stDictCountTag">0</span>)</span><span>▾</span></summary>
+  <div class="check-row" style="flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px;">
+   <label><input type="checkbox" id="stOptSoftAi" checked> <span id="stLblSoftAi"></span></label>
+   <label><input type="checkbox" id="stOptSoftNdra" checked> <span id="stLblSoftNdra"></span></label>
+   <label><input type="checkbox" id="stOptSoftKa"> <span id="stLblSoftKa"></span></label>
+   <label><input type="checkbox" id="stOptLightM"> <span id="stLblLightM"></span></label>
+   <label id="stLblWrapCleanMrEnd"><input type="checkbox" id="stOptCleanMrEnd" checked> <span id="stLblCleanMrEnd"></span></label>
+   <label id="stLblWrapKeepHiLa"><input type="checkbox" id="stOptKeepHiLa"> <span><strong>Keep retroflex <code>ळ</code> in <code>हिन्दी</code></strong> (OFF = smoother <code>ल</code>)</span></label>
+  </div>
+  <div class="dict-add-row" style="margin-top:8px;">
+   <input type="text" class="input" id="stDictSrcInput" placeholder="Source word">
+   <input type="text" class="input" id="stDictTgtInput" placeholder="My reading">
+   <button type="button" class="btn btn-sm btn-lab-act" id="stDictAddBtn">+ Teach</button>
+  </div>
+  <div class="dict-list" id="stDictList"></div>
+ </details>
  </section>
 
  <!-- 3. LAYOUT & SARGAM STUDIO -->
@@ -1118,7 +1143,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <div class="preview-toolbar-row">
  <div class="preview-actions">
  <button type="button" class="btn btn-sm btn-gold" id="printPdfBtn" title="Export or Print this 1-page A4 sheet as PDF">Export / Print PDF</button>
- <button type="button" class="btn btn-sm" id="copyObsidianBtn" title="Copy formatted Markdown lyrics for Obsidian ## Lyrics">Copy Lyrics (MD)</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="copyObsidianBtn" title="Copy formatted Markdown lyrics for Obsidian ## Lyrics">Copy Lyrics (MD)</button>
  <a class="btn btn-sm btn-purple" id="topObsBtn" href="obsidian://open?vault=Nambik_Vocal_Vault" title="Open song note in Obsidian">Obsidian</a>
  </div>
  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -1309,19 +1334,17 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <section class="lab-stage">
  <div class="lab-toolbar-wrap">
  <div class="lab-toolbar" style="margin-bottom:0;">
+ <div class="toolbar-row" style="margin-bottom:0;width:100%;justify-content:space-between;">
  <div class="toolbar-row" style="margin-bottom:0;">
  <button type="button" class="btn btn-sm btn-active" id="labViewSyncBtn">Interlinear Sync</button>
  <button type="button" class="btn btn-sm" id="labViewPureBtn">Pure ಕನ್ನಡ</button>
  <button type="button" class="btn btn-sm" id="labScrollBtn">Auto-Scroll</button>
- <input type="range" id="labScrollSpeed" min="1" max="8" step="1" value="3" title="Auto-scroll speed" style="width:68px;accent-color:#38BDF8;padding:0;">
- <input type="range" id="labFontSlider" min="15" max="28" step="1" value="20" title="Reader font size" style="width:72px;accent-color:#38BDF8;padding:0;">
+ <input type="range" id="labScrollSpeed" min="1" max="8" step="1" value="3" title="Auto-scroll speed" style="width:62px;accent-color:#38BDF8;padding:0;">
+ <input type="range" id="labFontSlider" min="15" max="28" step="1" value="20" title="Reader font size" style="width:66px;accent-color:#38BDF8;padding:0;">
  </div>
- <div class="toolbar-row" style="margin-bottom:0;">
- <button type="button" class="btn btn-sm" id="labShareBtn" title="Share Nambik LyricLab with fellow singers &amp; actors">Share Tool</button>
- <button type="button" class="btn btn-sm btn-gold" id="labQuickPrintBtn">Print Quick Sheet</button>
+ <button type="button" class="btn btn-sm btn-gold" id="labQuickPrintBtn">Print PDF</button>
  </div>
  </div>
- <div class="lab-subnote"><strong>Clean 1-Page PDF (iPhone/iPad):</strong> tap <strong>Print Quick Sheet</strong> → turn <strong>Headers &amp; Footers OFF</strong> in Print Options (removes web URL) → pinch out preview → Save / Share.</div>
  </div>
 
  <div class="lab-reader-card" id="labReaderCard">
@@ -1350,7 +1373,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <span class="native-title" id="lp_title"></span>
  <span class="eng-inline" id="lp_sub"></span>
  </td>
- <td class="id-cell"><span class="song-id-badge">SIGHT-READ</span></td>
+ <td class="id-cell"><span class="song-id-badge">NAMBIK MUSIC</span></td>
  </tr>
  </table>
  <div id="lp_body"></div>
@@ -2572,6 +2595,16 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  document.getElementById("lblWrapCleanMrEnd").classList.toggle("dimmed", isKn);
  document.getElementById("lblWrapKeepHiLa").classList.toggle("hidden", !isHi);
  document.getElementById("lblWrapLabCrossKn").classList.toggle("hidden", !isKn);
+ document.getElementById("lblWrapStageCrossKn").classList.toggle("hidden", !isKn);
+ document.getElementById("stDictLangLbl").textContent = labelNative;
+ document.getElementById("stDictTgtInput").placeholder = `My ${labelNative} reading`;
+ document.getElementById("stLblSoftAi").innerHTML = document.getElementById("lblSoftAi").innerHTML;
+ document.getElementById("stLblSoftNdra").innerHTML = document.getElementById("lblSoftNdra").innerHTML;
+ document.getElementById("stLblSoftKa").innerHTML = document.getElementById("lblSoftKa").innerHTML;
+ document.getElementById("stLblLightM").innerHTML = document.getElementById("lblLightM").innerHTML;
+ document.getElementById("stLblCleanMrEnd").innerHTML = document.getElementById("lblCleanMrEnd").innerHTML;
+ document.getElementById("stLblWrapCleanMrEnd").classList.toggle("dimmed", isKn);
+ document.getElementById("stLblWrapKeepHiLa").classList.toggle("hidden", !isHi);
  syncSingerOptsUI();
  renderCustomDictUI();
  renderSheet();
@@ -3106,7 +3139,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const sheet = document.getElementById("a4Sheet");
  const badge = document.getElementById("fitBadge");
  const autoBtn = document.getElementById("autoFitBtn");
- const a4Px = 1123;
+ const a4Px = 1015;
  const actualH = sheet.scrollHeight;
  const pct = Math.round((actualH / a4Px) * 100);
  if (actualH <= a4Px + 4) {
@@ -3143,6 +3176,12 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  document.getElementById("optKeepHiLa").checked = Boolean(singerOpts.keepHiLa);
  document.getElementById("optLabCrossKn").checked = document.getElementById("convertCrossChk").checked;
  document.getElementById("optMarkZha").checked = singerOpts.markZha;
+ document.getElementById("stOptSoftAi").checked = singerOpts.softAi;
+ document.getElementById("stOptSoftNdra").checked = singerOpts.softNdra;
+ document.getElementById("stOptSoftKa").checked = singerOpts.softKa;
+ document.getElementById("stOptLightM").checked = singerOpts.lightM;
+ document.getElementById("stOptCleanMrEnd").checked = singerOpts.cleanMrEnd;
+ document.getElementById("stOptKeepHiLa").checked = Boolean(singerOpts.keepHiLa);
  document.querySelectorAll("#labModeRow button").forEach(b => {
  b.classList.toggle("btn-active", (b.dataset.nmode === "native") === singerOpts.nativeMode);
  });
@@ -3151,17 +3190,19 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  }
 
  function renderCustomDictUI() {
- const list = document.getElementById("dictList");
  const dict = dicts[targetScript] || {};
  const keys = Object.keys(dict);
  document.getElementById("dictCountTag").textContent = `${keys.length} custom`;
- if (!keys.length) {
- list.innerHTML = '<span class="hint" style="margin-top:0;">No custom overrides yet (built-in Tamil &amp; Telugu rules are active).</span>';
- return;
- }
- list.innerHTML = keys.map(k =>
+ const stCnt = document.getElementById("stDictCountTag");
+ if (stCnt) stCnt.textContent = `${keys.length}`;
+ const html = !keys.length
+ ? '<span class="hint" style="margin-top:0;">No custom overrides yet (built-in pan-Indian rules are active).</span>'
+ : keys.map(k =>
  `<span class="dict-chip"><span>${escapeHtml(k)} → <strong>${escapeHtml(dict[k])}</strong></span><button type="button" data-delk="${escapeHtml(k)}" title="Remove">×</button></span>`
  ).join("");
+ document.getElementById("dictList").innerHTML = html;
+ const stList = document.getElementById("stDictList");
+ if (stList) stList.innerHTML = html;
  }
 
  function formatWithZhaHtml(markedText) {
@@ -3788,7 +3829,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  renderSheet(); renderLabReader();
  });
 
- document.getElementById("translitBtn").addEventListener("click", () => {
+ document.getElementById("translitBtn").addEventListener("click", (e) => {
  const ta = document.getElementById("lyricsInput");
  const raw = ta.value;
  if (!raw.trim()) { showToast("Paste Indian-script lyrics first"); return; }
@@ -3805,6 +3846,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  document.getElementById("undoTranslitBtn").style.display = "inline-flex";
  schedulePersistDraft();
  renderSheet();
+ flashActionBtn(e.currentTarget, "✓ Converted", () => `Transliterate → ${getScriptLabelNative(targetScript)}`);
  showToast(`Converted to ${getScriptLabelNative(targetScript)} offline!`);
  });
 
@@ -3863,29 +3905,38 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  }
  });
 
- document.getElementById("copyLyricsInlineBtn").addEventListener("click", () => {
- copyTextHelper(document.getElementById("lyricsInput").value, "Copied lyrics text — ready to paste!");
+ document.getElementById("copyLyricsInlineBtn").addEventListener("click", (e) => {
+ const val = document.getElementById("lyricsInput").value;
+ if (!val.trim()) { showToast("Nothing to copy yet"); return; }
+ copyTextHelper(val, "Copied lyrics text — ready to paste!");
+ flashActionBtn(e.currentTarget, "✓ Copied", () => "Copy Text");
  });
 
- document.getElementById("cleanStanzasBtn").addEventListener("click", () => {
+ document.getElementById("cleanStanzasBtn").addEventListener("click", (e) => {
  const ta = document.getElementById("lyricsInput");
  const raw = ta.value;
  if (!raw.trim()) { showToast("Paste lyrics first"); return; }
  const cleaned = cleanAndStructureLyrics(raw);
- if (cleaned === raw.trim()) { showToast("Stanzas already look clean!"); return; }
+ if (cleaned === raw.trim()) {
+ flashActionBtn(e.currentTarget, "✓ Clean", () => "Clean Stanzas");
+ showToast("Stanzas already look clean!");
+ return;
+ }
  undoBuffer = raw;
  ta.value = cleaned;
  document.getElementById("undoTranslitBtn").style.display = "inline-flex";
  schedulePersistDraft();
  renderSheet();
+ flashActionBtn(e.currentTarget, "✓ Cleaned", () => "Clean Stanzas");
  showToast("Cleaned stanzas & folded repeated chorus!");
  });
 
- document.getElementById("clearLyricsBtn").addEventListener("click", () => {
+ document.getElementById("clearLyricsBtn").addEventListener("click", (e) => {
  if (!confirm("Clear draft lyrics for this song?")) return;
  document.getElementById("lyricsInput").value = "";
  schedulePersistDraft();
  renderSheet();
+ flashActionBtn(e.currentTarget, "✓ Cleared", () => "Clear");
  });
 
  document.getElementById("colModeRow").addEventListener("click", (e) => {
@@ -3914,15 +3965,15 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const lSlider = document.getElementById("lineSlider");
  let f = Math.min(parseFloat(fSlider.value), 11.2);
  let lh = Math.min(parseFloat(lSlider.value), 1.54);
- for (let step = 0; step < 18; step++) {
+ for (let step = 0; step < 22; step++) {
  fSlider.value = f.toFixed(1);
  lSlider.value = lh.toFixed(2);
  renderSheet();
- if (sheet.scrollHeight <= 1126) break;
- if (f > 9.0) f = Math.max(9.0, f - 0.3);
- if (lh > 1.38) lh = Math.max(1.38, lh - 0.03);
+ if (sheet.scrollHeight <= 1015) break;
+ if (f > 8.2) f = Math.max(8.2, f - 0.3);
+ if (lh > 1.30) lh = Math.max(1.30, lh - 0.03);
  }
- showToast(sheet.scrollHeight <= 1126 ? "Fitted cleanly onto 1 A4 page!" : "Compressed to minimum — try Clean Stanzas or hide Sargam Grid");
+ showToast(sheet.scrollHeight <= 1015 ? "Fitted cleanly onto 1 A4 page!" : "Compressed to minimum — try Clean Stanzas or hide Sargam Grid");
  });
 
  // Audio & Sargam Keypad
@@ -4012,7 +4063,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  });
 
  // Copy MD for Obsidian + Print A4
- document.getElementById("copyObsidianBtn").addEventListener("click", () => {
+ document.getElementById("copyObsidianBtn").addEventListener("click", (e) => {
  const eff = getEffectiveSong(currentSong);
  const raw = document.getElementById("lyricsInput").value;
  const stanzas = parseLyrics(raw, eff ? eff.language : "Kannada", document.getElementById("stripCreditsChk").checked);
@@ -4022,6 +4073,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  return `${header}\n${st.lines.join(" \n")}`;
  }).join("\n\n");
  copyTextHelper(md, "Copied clean Markdown lyrics for Obsidian!");
+ flashActionBtn(e.currentTarget, "✓ Copied MD", () => "Copy Lyrics (MD)");
  });
 
  let prevPrintTitle = null;
@@ -4040,13 +4092,9 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  showToast("Select a song or paste lyrics first", true);
  return;
  }
- const rawTitle = eff ? eff.title : (standaloneTitle || document.getElementById("labTitleInput").value.trim() || "Custom Stage Sheet");
- const sid = eff ? eff.song_id : "NAMBIK-CUSTOM";
- const parts = splitTitle(rawTitle);
- const cleanEng = (parts.eng || parts.native || "Song").replace(/[\\/:*?"<>|]/g, "").trim();
  document.body.classList.remove("print-lab-mode");
  prevPrintTitle = document.title;
- document.title = `${sid} - ${cleanEng} - Lyrics`;
+ document.title = "Nambik Music";
  window.print();
  setTimeout(() => {
  if (prevPrintTitle !== null) { document.title = prevPrintTitle; prevPrintTitle = null; }
@@ -4065,11 +4113,35 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  });
  [
  ["optSoftAi","softAi"],["optSoftNdra","softNdra"],["optSoftKa","softKa"],
- ["optLightM","lightM"],["optCleanMrEnd","cleanMrEnd"],["optKeepHiLa","keepHiLa"],["optMarkZha","markZha"]
+ ["optLightM","lightM"],["optCleanMrEnd","cleanMrEnd"],["optKeepHiLa","keepHiLa"],["optMarkZha","markZha"],
+ ["stOptSoftAi","softAi"],["stOptSoftNdra","softNdra"],["stOptSoftKa","softKa"],
+ ["stOptLightM","lightM"],["stOptCleanMrEnd","cleanMrEnd"],["stOptKeepHiLa","keepHiLa"]
  ].forEach(([elId, key]) => {
  document.getElementById(elId).addEventListener("change", (e) => {
- singerOpts[key] = e.target.checked; saveSingerOpts(); renderSheet(); renderLabReader();
+ singerOpts[key] = e.target.checked; saveSingerOpts(); syncSingerOptsUI(); renderSheet(); renderLabReader();
  });
+ });
+ document.getElementById("stDictAddBtn").addEventListener("click", (e) => {
+ const srcEl = document.getElementById("stDictSrcInput");
+ const tgtEl = document.getElementById("stDictTgtInput");
+ const src = repairLegacyTamil(srcEl.value.trim());
+ const tgt = tgtEl.value.trim();
+ if (!src || !tgt) { showToast("Enter both the source word and your reading"); return; }
+ dicts[targetScript][src] = tgt;
+ saveDict(getDictStorageKey(targetScript), dicts[targetScript]);
+ srcEl.value = ""; tgtEl.value = "";
+ renderCustomDictUI(); renderLabReader(); renderSheet();
+ flashActionBtn(e.currentTarget, "✓ Saved", () => "+ Teach");
+ showToast(`Taught: ${src} → ${tgt}`);
+ });
+ document.getElementById("stDictList").addEventListener("click", (e) => {
+ const btn = e.target.closest("button[data-delk]");
+ if (!btn) return;
+ const k = btn.dataset.delk;
+ delete dicts[targetScript][k];
+ saveDict(getDictStorageKey(targetScript), dicts[targetScript]);
+ renderCustomDictUI(); renderLabReader(); renderSheet();
+ showToast(`Removed override for ${k}`);
  });
 
  document.getElementById("dictAddBtn").addEventListener("click", () => {
@@ -4201,17 +4273,25 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  text: "Free offline sight-reading tool for singers & actors: read Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali & more in ಕನ್ನಡ • हिन्दी • मराठी! By @NambikMusic",
  url: shareUrl
  };
+ const btn = e.currentTarget;
+ const origHtml = btn.innerHTML;
+ const flashTopShare = (lbl) => {
+ clearTimeout(btn._flashT);
+ btn.classList.add("is-flashed");
+ btn.textContent = lbl;
+ btn._flashT = setTimeout(() => { btn.classList.remove("is-flashed"); btn.innerHTML = origHtml; }, 1250);
+ };
  if (navigator.share) {
  try {
  await navigator.share(shareData);
- flashActionBtn(e.currentTarget, "✓ Shared", () => "Share Tool");
+ flashTopShare("✓ Shared");
  return;
  } catch (err) {
  if (err && err.name === "AbortError") return;
  }
  }
  copyTextHelper(`${shareData.text}\n${shareUrl}`, "Copied Nambik LyricLab share link!");
- flashActionBtn(e.currentTarget, "✓ Link Copied", () => "Share Tool");
+ flashTopShare("✓ Copied");
  });
 
  function renderLabQuickPrintBody(stanzas, useTwo, fPt, lh, compactGap) {
@@ -4257,33 +4337,33 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const wrap = document.getElementById("labPrintSheetWrap");
  const sheet = document.getElementById("labPrintSheet");
  const bodyEl = document.getElementById("lp_body");
- wrap.style.cssText = "display:block;position:fixed;left:-9999px;top:0;width:210mm;visibility:hidden;pointer-events:none;";
- sheet.style.cssText = "height:auto;min-height:0;max-height:none;padding:9mm 12mm 8mm 18mm;";
+ wrap.style.cssText = "display:block;position:fixed;left:-9999px;top:0;width:196mm;visibility:hidden;pointer-events:none;";
+ sheet.style.cssText = "width:196mm;height:auto;min-height:0;max-height:none;padding:5.5mm 7mm 4.5mm 11mm;";
 
- let useTwo = stanzas.length >= 4 || totalLines > 16;
- let fPt = useTwo ? 11.0 : 13.0;
- let lh = useTwo ? 1.52 : 1.68;
+ let useTwo = stanzas.length >= 3 || totalLines > 14;
+ let fPt = useTwo ? 10.6 : 12.6;
+ let lh = useTwo ? 1.48 : 1.62;
  let compactGap = false;
- const MAX_A4_PX = 1096; // ~290mm at 96dpi -> locks lyrics + QR footer cleanly on Page 1
+ const MAX_A4_PX = 945; // ~250mm at 96dpi -> guarantees 1 single page on iOS Safari with QR footer!
 
- for (let attempt = 0; attempt < 26; attempt++) {
+ for (let attempt = 0; attempt < 30; attempt++) {
  bodyEl.innerHTML = renderLabQuickPrintBody(stanzas, useTwo, fPt, lh, compactGap);
  if (sheet.scrollHeight <= MAX_A4_PX) break;
  if (!useTwo && stanzas.filter(s => !s.isPallavi).length >= 2) {
  useTwo = true;
- fPt = Math.min(fPt, 10.8);
- lh = Math.min(lh, 1.50);
+ fPt = Math.min(fPt, 10.4);
+ lh = Math.min(lh, 1.46);
  continue;
  }
- if (fPt > 7.4) fPt = Math.max(7.4, fPt - 0.35);
- if (lh > 1.24) lh = Math.max(1.24, lh - 0.03);
- if (attempt >= 6) compactGap = true;
+ if (fPt > 7.0) fPt = Math.max(7.0, fPt - 0.35);
+ if (lh > 1.20) lh = Math.max(1.20, lh - 0.03);
+ if (attempt >= 5) compactGap = true;
  }
  wrap.removeAttribute("style");
  sheet.removeAttribute("style");
 
  prevPrintTitle = document.title;
- document.title = `Nambik Sight-Read - ${titleVal.replace(/[\\/:*?"<>|]/g, "")}`;
+ document.title = "Nambik Music";
  document.body.classList.add("print-lab-mode");
  window.print();
  setTimeout(() => {
