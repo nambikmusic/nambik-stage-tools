@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.12 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.13 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -1086,6 +1086,29 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 .set-quick-add-opt:last-child { border-bottom: none; }
 .set-quick-add-opt:hover { background: var(--bg-hover); }
 
+.set-select-row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 7px;
+}
+.set-select-row select { height: 40px; min-width: 0; }
+.set-card.is-reordering {
+  border-color: rgba(245,185,66,0.72);
+  box-shadow: 0 0 0 1px rgba(245,185,66,0.28);
+}
+.ev-inline-bar.is-reordering {
+  background: rgba(245,185,66,0.16);
+  border-bottom-color: rgba(245,185,66,0.52);
+}
+.set-seq-bar-acts {
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap;
+}
+.set-mini-bar-btn {
+  height: 26px !important; padding: 0 9px !important; font-size: 11px !important;
+  border-radius: 7px !important; line-height: 1 !important;
+}
+.set-song-row.reordering .set-song-main { cursor: default; }
+.set-song-row.reordering .set-song-main:hover .set-song-title { color: #f8fafc; text-decoration: none; }
+
+
 .b-set {
   background: var(--blue-dim); color: var(--blue); border-color: rgba(125,211,252,0.44);
   cursor: pointer; font-family: var(--font);
@@ -1373,7 +1396,7 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.12</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.13</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1408,7 +1431,7 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.12</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.13</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1671,20 +1694,18 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
           </div>
         </div>
         <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Build ordered medleys &amp; live sets, test YouTube/Karaoke transitions inline, pick songs from your catalog, and export client setlists.</p>
-        <div class="ev-search-row" style="margin-bottom:0;">
-          <div class="search-input-box">
-            <input id="setSearch" type="search" placeholder="Search set title, ID, key, taal, bhaava, or song..." autocomplete="off" oninput="onSetSearchInput()" onsearch="onSetSearchInput()">
-            <button id="setClearBtn" type="button" class="search-clr hidden" onclick="clearSetSearch()" title="Clear" aria-label="Clear set search">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
-          <select id="setTypeFilter" onchange="renderSets()" aria-label="Filter by compilation type">
-            <option value="">All Types</option>
-            <option value="Medley">Medley</option>
-            <option value="Live-Set">Live-Set</option>
-            <option value="Mashup">Mashup</option>
-            <option value="Theme-Block">Theme-Block</option>
-            <option value="Tribute-Set">Tribute-Set</option>
+        <div class="search-input-box">
+          <input id="setSearch" type="search" placeholder="Search set title, ID, key, taal, bhaava, or song..." autocomplete="off" oninput="onSetSearchInput()" onsearch="onSetSearchInput()">
+          <button id="setClearBtn" type="button" class="search-clr hidden" onclick="clearSetSearch()" title="Clear" aria-label="Clear set search">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="set-select-row">
+          <select id="setJumpSelect" onchange="onSetJumpSelect(this.value)" aria-label="Jump to set or medley">
+            <option value="">All Sets (0)</option>
+          </select>
+          <select id="setTypeFilter" onchange="onSetTypeFilterChange()" aria-label="Filter by compilation type">
+            <option value="">All Types (0)</option>
           </select>
         </div>
       </div>
@@ -2218,8 +2239,10 @@ let STATE = {
   tagEditors: { e: [], c: [], b: [], ve: [], vc: [], te: [], tc: [] },
   expandedEvents: new Set(),
   eventCardFilters: {},
-  collapsedSets: new Set(),
+  expandedSets: new Set(),
   setPlayKey: null,
+  reorderingSetId: "",
+  inlineReorderSeq: [],
   editingSetId: "",
   setEditorSeq: [],
   songSetsMap: new Map(),
@@ -2952,8 +2975,10 @@ function lockApp(wipeHash) {
   STATE.bulkTargetPreset = "";
   STATE.expandedEvents.clear();
   STATE.eventCardFilters = {};
-  STATE.collapsedSets.clear();
+  STATE.expandedSets.clear();
   STATE.setPlayKey = null;
+  STATE.reorderingSetId = "";
+  STATE.inlineReorderSeq = [];
   STATE.editingSetId = "";
   STATE.setEditorSeq = [];
   STATE.songSetsMap = new Map();
@@ -3379,6 +3404,17 @@ function populateEventDropdowns() {
     }).join("");
     fSet.innerHTML = sHtml;
     if (prevS && [...fSet.options].some(o => o.value === prevS)) fSet.value = prevS;
+  }
+  const sJump = document.getElementById("setJumpSelect");
+  if (sJump) {
+    const prevJ = sJump.value;
+    const comps = STATE.compilations || [];
+    sJump.innerHTML = `<option value="">All Sets (${comps.length})</option>` +
+      comps.map(c => {
+        const cnt = parseSetSequence(c.song_sequence).length;
+        return `<option value="${esc(c.compilation_id)}">${esc(c.title || c.compilation_id)} [${cnt}]</option>`;
+      }).join("");
+    if (prevJ && [...sJump.options].some(o => o.value === prevJ)) sJump.value = prevJ;
   }
   const stf = document.getElementById("setTypeFilter");
   if (stf) {
@@ -4393,7 +4429,7 @@ function returnToSetsFromPick() {
   STATE.bulkTargetPreset = "";
   STATE.lastBulkSavedNote = "";
   updatePickBarUi();
-  if (targetCid) STATE.collapsedSets.delete(targetCid);
+  if (targetCid) STATE.expandedSets.add(targetCid);
   switchTab("sets");
   if (targetCid) {
     setTimeout(() => {
@@ -5108,10 +5144,75 @@ function calcSequenceStats(ids) {
   };
 }
 
+function getFilteredSetsList() {
+  const qRaw = (document.getElementById("setSearch") || {}).value || "";
+  const q = normSearch(qRaw);
+  const typeFilt = (document.getElementById("setTypeFilter") || {}).value || "";
+  const jumpCid = (document.getElementById("setJumpSelect") || {}).value || "";
+
+  return STATE.compilations.filter(c => {
+    if (jumpCid && String(c.compilation_id || "") !== jumpCid) return false;
+    if (typeFilt && String(c.compilation_type || "").toLowerCase() !== typeFilt.toLowerCase()) return false;
+    if (!q) return true;
+    const ids = parseSetSequence(c.song_sequence);
+    const songTitles = ids.map(id => {
+      const s = STATE.songs.find(x => x.song_id === id);
+      return s ? `${s.song_id} ${s.title}` : id;
+    }).join(" ");
+    const hay = normSearch([c.compilation_id, c.title, c.compilation_type, c.root_key, c.taal, c.bhaava_rasa, c.status, c.bpm_arc, c.transition_notes, songTitles].join(" "));
+    return hay.includes(q);
+  });
+}
+
+function autoExpandIfSingleFilteredSet() {
+  const q = normSearch((document.getElementById("setSearch") || {}).value || "");
+  const typeFilt = (document.getElementById("setTypeFilter") || {}).value || "";
+  const jumpCid = (document.getElementById("setJumpSelect") || {}).value || "";
+  if (!q && !typeFilt && !jumpCid) return;
+  const list = getFilteredSetsList();
+  if (list.length === 1 && list[0].compilation_id) {
+    STATE.expandedSets.add(list[0].compilation_id);
+  }
+}
+
 function onSetSearchInput() {
   const inp = document.getElementById("setSearch");
   const clr = document.getElementById("setClearBtn");
-  if (clr) clr.classList.toggle("hidden", !(inp && inp.value));
+  const hasVal = Boolean(inp && inp.value);
+  if (clr) clr.classList.toggle("hidden", !hasVal);
+  if (hasVal) {
+    const jump = document.getElementById("setJumpSelect");
+    if (jump && jump.value) jump.value = "";
+  }
+  autoExpandIfSingleFilteredSet();
+  renderSets();
+}
+
+function onSetTypeFilterChange() {
+  const jump = document.getElementById("setJumpSelect");
+  if (jump && jump.value) jump.value = "";
+  autoExpandIfSingleFilteredSet();
+  renderSets();
+}
+
+function onSetJumpSelect(cid) {
+  if (STATE.reorderingSetId && STATE.reorderingSetId !== cid) {
+    if (isInlineReorderDirty(STATE.reorderingSetId) && !confirm("Discard unsaved sequence order changes?")) {
+      const jump = document.getElementById("setJumpSelect");
+      if (jump) jump.value = STATE.reorderingSetId;
+      return;
+    }
+    cancelInlineSetReorder(true);
+  }
+  if (cid) {
+    const inp = document.getElementById("setSearch");
+    if (inp) inp.value = "";
+    const clr = document.getElementById("setClearBtn");
+    if (clr) clr.classList.add("hidden");
+    const tf = document.getElementById("setTypeFilter");
+    if (tf) tf.value = "";
+    STATE.expandedSets.add(cid);
+  }
   renderSets();
 }
 
@@ -5120,6 +5221,10 @@ function clearSetSearch() {
   if (inp) inp.value = "";
   const clr = document.getElementById("setClearBtn");
   if (clr) clr.classList.add("hidden");
+  const jump = document.getElementById("setJumpSelect");
+  if (jump) jump.value = "";
+  const tf = document.getElementById("setTypeFilter");
+  if (tf) tf.value = "";
   renderSets();
 }
 
@@ -5146,9 +5251,107 @@ function toggleSetSongPlayPicker(compId, songId, btnEl) {
 
 function toggleSetCardExpand(compId) {
   closeSetPlayPicker();
-  if (STATE.collapsedSets.has(compId)) STATE.collapsedSets.delete(compId);
-  else STATE.collapsedSets.add(compId);
+  if (STATE.expandedSets.has(compId)) {
+    if (STATE.reorderingSetId === compId) {
+      if (isInlineReorderDirty(compId) && !confirm("Discard unsaved sequence order changes?")) return;
+      cancelInlineSetReorder(true);
+    }
+    STATE.expandedSets.delete(compId);
+  } else {
+    STATE.expandedSets.add(compId);
+  }
   renderSets();
+}
+
+function isInlineReorderDirty(compId) {
+  if (!compId || STATE.reorderingSetId !== compId) return false;
+  const comp = STATE.compilations.find(c => c.compilation_id === compId);
+  if (!comp) return false;
+  const orig = parseSetSequence(comp.song_sequence).join(" -> ");
+  const draft = (STATE.inlineReorderSeq || []).join(" -> ");
+  return orig !== draft;
+}
+
+function startInlineSetReorder(compId) {
+  const comp = STATE.compilations.find(c => c.compilation_id === compId);
+  if (!comp) return;
+  if (STATE.reorderingSetId && STATE.reorderingSetId !== compId) {
+    if (isInlineReorderDirty(STATE.reorderingSetId) && !confirm("Discard unsaved sequence order changes on the other medley?")) return;
+  }
+  closeSetPlayPicker();
+  STATE.expandedSets.add(compId);
+  STATE.reorderingSetId = compId;
+  STATE.inlineReorderSeq = parseSetSequence(comp.song_sequence).slice();
+  renderSets();
+}
+
+function cancelInlineSetReorder(skipRender) {
+  STATE.reorderingSetId = "";
+  STATE.inlineReorderSeq = [];
+  if (!skipRender) renderSets();
+}
+
+function moveInlineSetItem(idx, dir) {
+  const arr = STATE.inlineReorderSeq;
+  const nextIdx = idx + dir;
+  if (nextIdx < 0 || nextIdx >= arr.length) return;
+  const tmp = arr[idx]; arr[idx] = arr[nextIdx]; arr[nextIdx] = tmp;
+  renderSets();
+}
+
+function removeInlineSetItem(idx) {
+  STATE.inlineReorderSeq.splice(idx, 1);
+  renderSets();
+}
+
+async function saveInlineSetOrder(compId) {
+  const existing = STATE.compilations.find(c => c.compilation_id === compId);
+  if (!existing || STATE.reorderingSetId !== compId) return;
+  const origIds = parseSetSequence(existing.song_sequence);
+  const nextIds = (STATE.inlineReorderSeq || []).slice();
+  if (origIds.join(" -> ") === nextIds.join(" -> ")) {
+    cancelInlineSetReorder(false);
+    toast("Sequence order unchanged");
+    return;
+  }
+
+  const saveBtn = document.getElementById("btnInlineSaveOrder");
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "Saving…"; }
+
+  const oldStats = calcSequenceStats(origIds);
+  const newStats = calcSequenceStats(nextIds);
+  const hasManualDur = String(existing.est_duration_min || "").trim() !== "";
+  const curBpm = String(existing.bpm_arc || "").trim();
+  const shouldSyncBpm = !curBpm || curBpm === oldStats.bpmArc;
+
+  const payload = Object.assign({}, existing, {
+    song_sequence: nextIds.join(" -> "),
+    est_duration_min: hasManualDur ? existing.est_duration_min : (nextIds.length ? String(newStats.mins) : ""),
+    bpm_arc: shouldSyncBpm ? newStats.bpmArc : existing.bpm_arc
+  });
+
+  try {
+    const res = await postBridge("upsertCompilation", { payload });
+    if (!res || !res.ok || !res.item) {
+      const errMsg = (res && res.error) || "Save failed";
+      if (/Unknown POST action/i.test(errMsg)) {
+        throw new Error("Deploy Bridge v3.3.6 (upsertCompilation) first");
+      }
+      throw new Error(errMsg);
+    }
+    const saved = res.item;
+    const idx = STATE.compilations.findIndex(c => c.compilation_id === saved.compilation_id);
+    if (idx >= 0) STATE.compilations[idx] = saved;
+    STATE.reorderingSetId = "";
+    STATE.inlineReorderSeq = [];
+    STATE.expandedSets.add(saved.compilation_id);
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    toast(`Saved order for "${saved.title}" (${nextIds.length} songs) ✓`);
+  } catch (e) {
+    toast("Order save failed: " + e.message, true);
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Save Order"; }
+  }
 }
 
 function startPickForSet(compId) {
@@ -5276,44 +5479,67 @@ function renderSets() {
   if (!grid) return;
   STATE.setPlayKey = null;
 
-  const qRaw = (document.getElementById("setSearch") || {}).value || "";
-  const q = normSearch(qRaw);
-  const typeFilt = (document.getElementById("setTypeFilter") || {}).value || "";
-
-  const list = STATE.compilations.filter(c => {
-    if (typeFilt && String(c.compilation_type || "").toLowerCase() !== typeFilt.toLowerCase()) return false;
-    if (!q) return true;
-    const ids = parseSetSequence(c.song_sequence);
-    const songTitles = ids.map(id => {
-      const s = STATE.songs.find(x => x.song_id === id);
-      return s ? `${s.song_id} ${s.title}` : id;
-    }).join(" ");
-    const hay = normSearch([c.compilation_id, c.title, c.compilation_type, c.root_key, c.taal, c.bhaava_rasa, c.status, c.bpm_arc, c.transition_notes, songTitles].join(" "));
-    return hay.includes(q);
-  });
+  const list = getFilteredSetsList();
 
   if (!list.length) {
     grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;padding:24px 14px;">
       <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${STATE.compilations.length ? "No sets or medleys match your filter" : "No sets or medleys created yet"}</div>
       <div class="small-muted" style="margin-bottom:12px;">Create a Medley or Live-Set and pick songs straight from your catalog.</div>
-      <button type="button" class="btn btn-gold btn-sm" onclick="openSetModal('')">+ New Set / Medley</button>
+      <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
+        ${STATE.compilations.length ? `<button type="button" class="btn btn-sm" onclick="clearSetSearch()">Reset Filter</button>` : ""}
+        <button type="button" class="btn btn-gold btn-sm" onclick="openSetModal('')">+ New Set / Medley</button>
+      </div>
     </div>`;
     return;
   }
 
   grid.innerHTML = list.map(c => {
     const cid = c.compilation_id || "";
-    const ids = parseSetSequence(c.song_sequence);
+    const isReordering = STATE.reorderingSetId === cid;
+    const ids = isReordering ? STATE.inlineReorderSeq : parseSetSequence(c.song_sequence);
     const stats = calcSequenceStats(ids);
     const pct = stats.count ? Math.round((stats.ready / stats.count) * 100) : 0;
     const durShow = c.est_duration_min ? `${c.est_duration_min}m` : (stats.count ? `~${stats.mins}m` : "—");
-    const isCollapsed = STATE.collapsedSets.has(cid);
+    const isExpanded = isReordering || STATE.expandedSets.has(cid);
+    const dirtyOrder = isReordering && isInlineReorderDirty(cid);
 
-    let songsBlockHtml = "";
-    if (!isCollapsed) {
+    let expandedDetailsHtml = "";
+    if (isExpanded) {
+      const transHtml = c.transition_notes
+        ? `<div class="set-trans-box"><strong style="color:var(--gold);">Transitions:</strong> ${esc(c.transition_notes)}</div>`
+        : "";
+
       const rowsHtml = ids.length
         ? ids.map((id, idx) => {
             const s = STATE.songs.find(x => x.song_id === id);
+            const titleTxt = s ? s.title : id;
+            const metaBits = [];
+            if (s) {
+              if (s.my_key) metaBits.push(esc(s.my_key));
+              if (s.bpm) metaBits.push(`${esc(s.bpm)} BPM`);
+              if (s.stage_status === "5-Stage Ready") metaBits.push('<span style="color:var(--green);font-weight:700;">✓ Ready</span>');
+              else if (s.stage_status) metaBits.push(esc(s.stage_status));
+            } else {
+              metaBits.push("Not found in catalog");
+            }
+
+            if (isReordering) {
+              return `<div class="set-song-item">
+                <div class="set-song-row reordering">
+                  <span class="set-song-num">${idx + 1}.</span>
+                  <div class="set-song-main">
+                    <div class="set-song-title"${!s ? ' style="color:var(--muted);"' : ""}>${esc(titleTxt)}</div>
+                    <div class="set-song-meta">${metaBits.join(" • ") || esc(id)}</div>
+                  </div>
+                  <div class="set-seq-btns">
+                    <button type="button" class="set-seq-btn" ${idx === 0 ? "disabled" : ""} onclick="moveInlineSetItem(${idx},-1)" title="Move up" aria-label="Move up">↑</button>
+                    <button type="button" class="set-seq-btn" ${idx === ids.length - 1 ? "disabled" : ""} onclick="moveInlineSetItem(${idx},1)" title="Move down" aria-label="Move down">↓</button>
+                    <button type="button" class="set-seq-btn del" onclick="removeInlineSetItem(${idx})" title="Remove from medley" aria-label="Remove from medley">×</button>
+                  </div>
+                </div>
+              </div>`;
+            }
+
             if (!s) {
               return `<div class="set-song-item"><div class="set-song-row">
                 <span class="set-song-num">${idx + 1}.</span>
@@ -5323,11 +5549,6 @@ function renderSets() {
             const hasPlay = Boolean(safeHttpUrl(s.ref_link) || safeHttpUrl(s.karaoke_link));
             const playCls = hasPlay ? "act-green" : "act-rose";
             const playTitle = hasPlay ? "Play YouTube / Karaoke" : "Find YouTube / Karaoke";
-            const metaBits = [];
-            if (s.my_key) metaBits.push(esc(s.my_key));
-            if (s.bpm) metaBits.push(`${esc(s.bpm)} BPM`);
-            if (s.stage_status === "5-Stage Ready") metaBits.push('<span style="color:var(--green);font-weight:700;">✓ Ready</span>');
-            else if (s.stage_status) metaBits.push(esc(s.stage_status));
             return `<div class="set-song-item">
               <div class="set-song-row">
                 <span class="set-song-num">${idx + 1}.</span>
@@ -5340,21 +5561,38 @@ function renderSets() {
               <div class="set-play-slot"></div>
             </div>`;
           }).join("")
-        : `<div class="small-muted" style="padding:13px 10px;text-align:center;">No songs sequenced yet — tap <strong>Pick Songs</strong> or <strong>Edit Set</strong>.</div>`;
-      songsBlockHtml = `<div class="set-songs-wrap">
-        ${ids.length ? `<div class="ev-inline-bar"><span class="ev-inline-bar-lbl">Sequence • ${stats.count} song${stats.count === 1 ? "" : "s"}</span><button type="button" class="ev-inline-jump" onclick="filterBySet('${esc(cid)}')">Open in Repertoire →</button></div>` : ""}
-        ${rowsHtml}
-      </div>`;
+        : `<div class="small-muted" style="padding:13px 10px;text-align:center;">${isReordering ? 'All songs removed — tap <strong>Save Order</strong> to clear or <strong>Cancel</strong>.' : 'No songs sequenced yet — tap <strong>Pick Songs</strong> or <strong>Edit Set</strong>.'}</div>`;
+
+      let seqHeaderHtml = "";
+      if (isReordering) {
+        seqHeaderHtml = `<div class="ev-inline-bar is-reordering">
+          <span class="ev-inline-bar-lbl" style="color:var(--gold);">Reordering (${ids.length})${dirtyOrder ? " • unsaved" : ""}</span>
+          <div class="set-seq-bar-acts">
+            <button type="button" class="btn set-mini-bar-btn" onclick="cancelInlineSetReorder(false)">Cancel</button>
+            <button type="button" id="btnInlineSaveOrder" class="btn btn-gold set-mini-bar-btn" ${dirtyOrder ? "" : "disabled"} onclick="saveInlineSetOrder('${esc(cid)}')">Save Order</button>
+          </div>
+        </div>`;
+      } else if (ids.length) {
+        seqHeaderHtml = `<div class="ev-inline-bar">
+          <span class="ev-inline-bar-lbl">Sequence • ${stats.count} song${stats.count === 1 ? "" : "s"}</span>
+          <div class="set-seq-bar-acts">
+            <button type="button" class="btn btn-gold-outline set-mini-bar-btn" onclick="startInlineSetReorder('${esc(cid)}')">⇅ Reorder</button>
+            <button type="button" class="ev-inline-jump" onclick="filterBySet('${esc(cid)}')">Repertoire →</button>
+          </div>
+        </div>`;
+      }
+
+      expandedDetailsHtml = `${transHtml}<div class="set-songs-wrap">${seqHeaderHtml}${rowsHtml}</div>`;
     }
 
     return `
-    <article class="set-card" data-comp-id="${esc(cid)}">
+    <article class="set-card${isReordering ? " is-reordering" : ""}" data-comp-id="${esc(cid)}">
       <div class="ev-card-head-tap" onclick="toggleSetCardExpand('${esc(cid)}')">
         <div class="card-top-row">
           <div class="card-id">${esc(cid)} • ${stats.count} song${stats.count === 1 ? "" : "s"} • ${esc(durShow)}</div>
           <div class="card-top-badges">
             <span class="ev-top-pill ${pct === 100 && stats.count ? "b-stage-ready" : "b-amber"}">${pct}% Ready</span>
-            <span class="ev-top-pill ev-songs-btn ${!isCollapsed ? "is-open" : ""}">${!isCollapsed ? "Hide ▴" : "Songs ▾"}</span>
+            <span class="ev-top-pill ev-songs-btn ${isExpanded ? "is-open" : ""}">${isExpanded ? "Hide ▴" : "Songs ▾"}</span>
           </div>
         </div>
         <div class="card-title" style="padding:0;margin:0;">${esc(c.title)}</div>
@@ -5368,8 +5606,7 @@ function renderSets() {
         </div>
         <div class="ev-prog-track"><div class="ev-prog-fill" style="width:${pct}%;"></div></div>
       </div>
-      ${c.transition_notes ? `<div class="set-trans-box"><strong style="color:var(--gold);">Transitions:</strong> ${esc(c.transition_notes)}</div>` : ""}
-      ${songsBlockHtml}
+      ${expandedDetailsHtml}
       <div class="ev-actions-grid">
         <button type="button" class="act-btn act-teal" onclick="startPickForSet('${esc(cid)}')">Pick Songs</button>
         <button type="button" class="act-btn act-gold" onclick="openSetModal('${esc(cid)}')">Edit Set</button>
@@ -5380,6 +5617,7 @@ function renderSets() {
 }
 
 function openSetModal(compId) {
+  cancelInlineSetReorder(true);
   const comp = compId ? STATE.compilations.find(c => c.compilation_id === compId) : null;
   STATE.editingSetId = comp ? comp.compilation_id : "";
   STATE.setEditorSeq = comp ? parseSetSequence(comp.song_sequence) : [];
@@ -5547,6 +5785,7 @@ async function saveSetModal(openPickerAfter) {
     if (idx >= 0) STATE.compilations[idx] = saved;
     else STATE.compilations.push(saved);
 
+    if (!openPickerAfter) STATE.expandedSets.add(saved.compilation_id);
     await saveSnapshotToIdb();
     recomputeAndRenderAll();
     closeModal("setModal");
@@ -5580,7 +5819,8 @@ async function deleteActiveSet() {
       throw new Error(errMsg);
     }
     STATE.compilations = STATE.compilations.filter(c => c.compilation_id !== cid);
-    STATE.collapsedSets.delete(cid);
+    STATE.expandedSets.delete(cid);
+    if (STATE.reorderingSetId === cid) cancelInlineSetReorder(true);
     await saveSnapshotToIdb();
     recomputeAndRenderAll();
     closeModal("setModal");
@@ -7904,6 +8144,7 @@ function switchTab(name) {
   closeCardQuickEdit();
   closeRowPlayPicker();
   closeSetPlayPicker();
+  if (name !== "sets" && STATE.reorderingSetId) cancelInlineSetReorder(true);
   STATE.activeTab = name;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
   const svBtn = document.getElementById("btnSyncVault");
@@ -7936,7 +8177,8 @@ document.addEventListener("keydown", e => {
   if (openModal) { closeModal(openModal.id); return; }
   if (STATE.quickEditSongId) { closeCardQuickEdit(); return; }
   if (STATE.playPickerSongId) { closeRowPlayPicker(); return; }
-  if (STATE.setPlayKey) { closeSetPlayPicker(); }
+  if (STATE.setPlayKey) { closeSetPlayPicker(); return; }
+  if (STATE.reorderingSetId) { cancelInlineSetReorder(false); }
 });
 
 if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
