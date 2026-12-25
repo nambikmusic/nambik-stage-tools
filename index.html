@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.5 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.6 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -509,18 +509,26 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   grid-template-columns: minmax(0, 1fr); gap: 6px;
 }
 .card.card-compact {
-  padding: 8px 10px; gap: 5px;
+  padding: 8px 10px; gap: 5px; cursor: pointer;
+}
+.card.card-compact.is-expanded {
+  border-color: rgba(125,211,252,0.52);
+  box-shadow: inset 3px 0 0 var(--blue);
 }
 .list-row-main {
   display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%;
 }
 .list-row-info {
-  flex: 1; min-width: 0; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
 }
 .list-row-title {
   font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.38;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.lr-title-tap {
+  cursor: pointer; display: inline; border-radius: 4px;
+}
+.lr-title-tap:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 .list-row-meta {
   font-size: 11.2px; color: var(--muted); display: flex; align-items: center; gap: 5px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -554,6 +562,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .qe-ev-row { display: flex; gap: 6px; align-items: center; min-width: 0; margin-top: 5px; }
 .qe-ev-row select { flex: 1; min-width: 0; }
 .qe-ev-row input { flex: 1; min-width: 0; height: 34px !important; font-size: 12.5px; }
+.qe-ev-row .btn { height: 34px; padding: 0 10px; flex-shrink: 0; font-size: 11.2px; }
 @media (max-width: 720px) { .qe-ev-row input { font-size: 16px; } }
 
 /* Pre-Record, Planner, Sets & Sync Panels */
@@ -1116,7 +1125,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.5</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.6</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1151,7 +1160,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.5</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.6</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -3306,6 +3315,10 @@ function buildCompactSongRowHtml(s) {
     ? `<button type="button" class="act-btn act-blue" onclick="openSongModal('${esc(s.song_id)}','lyrics')" aria-label="Open Lyrics">Lyrics</button>`
     : `<button type="button" class="act-btn act-teal" onclick="openSongModal('${esc(s.song_id)}','lyrics')" aria-label="Add Lyrics">+ Lyr</button>`;
 
+  const ytBtn = safeRef
+    ? `<a class="act-btn act-ico act-green" href="${esc(safeRef)}" target="_blank" rel="noopener" title="Listen on YouTube" aria-label="Listen on YouTube">${SVG_PLAY}</a>`
+    : `<a class="act-btn act-ico act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener" title="Find on YouTube" aria-label="Find on YouTube">${SVG_PLAY}</a>`;
+
   const todayStr = getLocalTodayIso();
   const lpVal = String(s.last_practiced || "").trim();
   const isPracticedToday = lpVal === todayStr;
@@ -3315,7 +3328,7 @@ function buildCompactSongRowHtml(s) {
   const isExpanded = STATE.expandedListIds.has(s.song_id);
   const isSel = STATE.pickMode && STATE.bulkSelectedIds.has(s.song_id);
   const pickChkHtml = STATE.pickMode
-    ? `<button type="button" class="list-pick-chk ${isSel ? "sel" : ""}" onclick="toggleBulkSelectSong('${esc(s.song_id)}')" aria-label="Select song">${isSel ? "✓" : "+"}</button>`
+    ? `<button type="button" class="list-pick-chk ${isSel ? "sel" : ""}" onclick="event.stopPropagation();toggleBulkSelectSong('${esc(s.song_id)}')" aria-label="Select song">${isSel ? "✓" : "+"}</button>`
     : "";
 
   const metaParts = [];
@@ -3331,14 +3344,11 @@ function buildCompactSongRowHtml(s) {
 
   let extraHtml = "";
   if (isExpanded) {
-    const listenBtn = safeRef
-      ? `<a class="act-btn act-green" href="${esc(safeRef)}" target="_blank" rel="noopener">Listen</a>`
-      : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">Find YT</a>`;
     const driveBtn = safeMedia
       ? `<a class="act-btn" href="${esc(safeMedia)}" target="_blank" rel="noopener">Drive</a>`
       : `<button type="button" class="act-btn act-teal" onclick="createDriveFolder('${esc(s.song_id)}')">+ Drive</button>`;
     extraHtml = `
-      <div class="list-row-extra">
+      <div class="list-row-extra" onclick="event.stopPropagation()">
         <div class="small-muted">${esc(s.song_id)} • ${esc(s.language || "")}${s.main_singers ? " • " + esc(s.main_singers) : ""}</div>
         <div class="badges">
           ${s.reel_status && s.reel_status !== "0-Not Planned" ? `<span class="badge b-reel">Reel: ${esc(s.reel_status)}</span>` : ""}
@@ -3346,7 +3356,7 @@ function buildCompactSongRowHtml(s) {
           ${renderCardCustomTagBadges(s)}
         </div>
         <div class="card-actions">
-          ${listenBtn}
+          <button type="button" class="act-btn" onclick="openSongModal('${esc(s.song_id)}','read')">Card</button>
           <a class="act-btn act-blue" href="${esc(stageHref)}">Stage ↗</a>
           <a class="act-btn act-purple" href="${esc(obsHref)}">Obsidian</a>
           ${driveBtn}
@@ -3356,21 +3366,21 @@ function buildCompactSongRowHtml(s) {
   }
 
   return `
-  <article class="card card-compact${isSel ? " pick-staged-add" : ""}" data-song-id="${esc(s.song_id)}">
+  <article class="card card-compact${isExpanded ? " is-expanded" : ""}${isSel ? " pick-staged-add" : ""}" data-song-id="${esc(s.song_id)}" onclick="toggleCompactRowExpand('${esc(s.song_id)}')">
     <div class="list-row-main">
       ${pickChkHtml}
-      <div class="list-row-info" onclick="openSongModal('${esc(s.song_id)}','read')">
-        <div class="list-row-title">${esc(s.title)}</div>
+      <div class="list-row-info">
+        <div class="list-row-title"><span class="lr-title-tap" onclick="event.stopPropagation();openSongModal('${esc(s.song_id)}','read')" title="Tap title to open Read-Only Card">${esc(s.title)}</span></div>
         <div class="list-row-meta">${metaParts.join(" • ") || esc(s.song_id)}</div>
       </div>
-      <div class="list-row-btns">
+      <div class="list-row-btns" onclick="event.stopPropagation()">
         ${lyricsBtn}
         <button type="button" class="act-btn act-ico ${smartCls}" onclick="toggleCardQuickEdit('${esc(s.song_id)}', this)" title="${esc(smartTitle)}" aria-label="${esc(smartTitle)}">${SVG_SMART_EDIT}</button>
-        <button type="button" class="act-btn act-ico" onclick="toggleCompactRowExpand('${esc(s.song_id)}')" title="${isExpanded ? "Collapse row" : "More actions"}" aria-label="${isExpanded ? "Collapse row" : "More actions"}">${isExpanded ? "▴" : "▾"}</button>
+        ${ytBtn}
       </div>
     </div>
     ${extraHtml}
-    <div class="qe-slot"></div>
+    <div class="qe-slot" onclick="event.stopPropagation()"></div>
   </article>`;
 }
 
@@ -5384,8 +5394,11 @@ function buildQuickEditDrawerHtml(s, ctx) {
   const cls = ctx === "modal" ? "qe-drawer qe-modal-drawer" : "qe-drawer qe-card-drawer";
   const closeFn = ctx === "modal" ? "closeModalQuickEdit()" : "closeCardQuickEdit()";
   const allEvs = getAllEventTags();
-  const evOpts = `<option value="">+ Pick existing event…</option>` +
+  const evOpts = `<option value="">+ Existing event…</option>` +
     allEvs.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("");
+  const allTags = getAllCustomTags();
+  const tagOpts = `<option value="">+ Existing tag…</option>` +
+    allTags.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("");
 
   return `
     <div class="${cls}" onclick="event.stopPropagation()">
@@ -5419,9 +5432,13 @@ function buildQuickEditDrawerHtml(s, ctx) {
       <div>
         <span class="qe-lbl">Custom Tags / Memories</span>
         <div id="qe_tags_${ctx}" class="qe-tags-list"></div>
-        <div class="qe-row" style="margin-top:5px;">
-          <input id="qe_tag_in_${ctx}" type="text" placeholder="Add tag or memory..." onkeydown="onQuickTagKeydown(event,'${ctx}')">
+        <div class="qe-ev-row">
+          <select id="qe_tag_sel_${ctx}" onchange="addQuickTagFromSelect('${ctx}', this)">${tagOpts}</select>
           <button type="button" class="btn btn-sm btn-green" onclick="addQuickTagToday('${ctx}')" title="Stamp today's date">+ Today</button>
+        </div>
+        <div class="qe-row" style="margin-top:5px;">
+          <input id="qe_tag_in_${ctx}" type="text" placeholder="Or type new tag / memory..." onkeydown="onQuickTagKeydown(event,'${ctx}')">
+          <button type="button" class="btn btn-sm" onclick="addQuickTagFromInput('${ctx}')" title="Add typed tag">+ Add</button>
         </div>
       </div>
       <div class="qe-foot">
@@ -5483,6 +5500,16 @@ function renderQuickEditTags(ctx) {
   el.innerHTML = tags.map((tag, idx) =>
     `<span class="tag-pill-rem custom"><span>${esc(tag)}</span><button type="button" class="tag-pill-x" onclick="removeQuickTag('${ctx}',${idx})" aria-label="Remove ${esc(tag)}">×</button></span>`
   ).join("");
+}
+
+function addQuickTagFromSelect(ctx, selEl) {
+  if (!selEl || !selEl.value) return;
+  const val = selEl.value.trim();
+  selEl.value = "";
+  const cur = STATE.quickEditTags[ctx] || [];
+  if (val && !cur.some(x => x.toLowerCase() === val.toLowerCase())) cur.push(val);
+  STATE.quickEditTags[ctx] = cur;
+  renderQuickEditTags(ctx);
 }
 
 function addQuickTagFromInput(ctx) {

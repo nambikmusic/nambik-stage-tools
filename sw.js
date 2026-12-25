@@ -1,8 +1,8 @@
-/* Nambik Repertoire PWA Service Worker v3.5.5
+/* Nambik Repertoire PWA Service Worker v3.5.6
  * Network-first for same-origin app shell so GitHub Pages updates apply immediately.
  * Never caches POST requests or external Google Apps Script traffic.
  */
-const CACHE_NAME = "nambik-shell-v3-5-5";
+const CACHE_NAME = "nambik-shell-v3-5-6";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

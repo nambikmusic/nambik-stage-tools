@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik LyricLab v6.7.5 — Sight-Reading Lab &amp; Stage PDF</title>
+<title>Nambik LyricLab v6.7.6 — Sight-Reading Lab &amp; Stage PDF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -380,9 +380,11 @@ a { color: inherit; text-decoration: none; }
 .input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 textarea { resize: vertical; min-height: 165px; line-height: 1.6; }
 
-.search-box { position: relative; display: flex; align-items: center; }
-.search-box .input { padding-right: 30px; }
+.search-row { display: flex; gap: 5px; align-items: center; min-width: 0; }
+.search-box { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
 .search-box .input { height: 38px; padding: 0 36px 0 11px; }
+.search-row .btn-filt { height: 38px; padding: 0 10px; flex-shrink: 0; font-size: 11.5px; }
+.search-row .btn-filt.has-active { border-color: var(--gold); color: var(--gold); -webkit-text-fill-color: var(--gold); background: rgba(245,185,66,0.14); }
 .sidebar select, #langFilterSelect, #songSelect, .filter-grid-2 select {
  height: 38px; padding: 0 30px 0 10px; line-height: 1.2;
  -webkit-appearance: none; appearance: none;
@@ -788,7 +790,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <div class="topbar-row">
  <div class="brand-title">
  <span class="brand-dot"></span>
- <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.5</span></h1>
+ <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.6</span></h1>
  <span class="brand-badge" id="catalogCountBadge">Stateless</span>
  </div>
  <div class="top-actions">
@@ -860,40 +862,52 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  </div>
 
  <div id="catalogUnlockedView">
- <div class="search-box">
- <input type="search" class="input" id="songSearch" placeholder="Search ID, title, singer, raaga..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
- <button type="button" class="search-clr hidden" id="searchClearBtn" aria-label="Clear search">×</button>
+ <div class="search-row">
+  <div class="search-box">
+   <input type="search" class="input" id="songSearch" placeholder="Search ID, title, singer, raaga, tag..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+   <button type="button" class="search-clr hidden" id="searchClearBtn" aria-label="Clear search">×</button>
+  </div>
+  <button type="button" class="btn btn-filt" id="resetFiltersBtn">Reset</button>
+  <button type="button" class="btn btn-filt" id="stageToggleFiltersBtn" aria-expanded="true" title="Show or hide filters">Filters ▾</button>
  </div>
  <div class="lang-pills" id="langPills">
- <button type="button" class="pill active" data-lang="ALL">All</button>
- <button type="button" class="pill" data-lang="Kannada">Kannada</button>
- <button type="button" class="pill" data-lang="Hindi">Hindi</button>
- <button type="button" class="pill" data-lang="Marathi">Marathi</button>
- <button type="button" class="pill" data-lang="Tamil">Tamil</button>
- <button type="button" class="pill" data-lang="Telugu">Telugu</button>
- <button type="button" class="pill" data-lang="Malayalam">Malayalam</button>
- <button type="button" class="pill" data-lang="English">English</button>
+  <button type="button" class="pill active" data-lang="ALL">All</button>
+  <button type="button" class="pill" data-lang="Kannada">Kannada</button>
+  <button type="button" class="pill" data-lang="Hindi">Hindi</button>
+  <button type="button" class="pill" data-lang="Marathi">Marathi</button>
+  <button type="button" class="pill" data-lang="Tamil">Tamil</button>
+  <button type="button" class="pill" data-lang="Telugu">Telugu</button>
+  <button type="button" class="pill" data-lang="Malayalam">Malayalam</button>
+  <button type="button" class="pill" data-lang="English">English</button>
  </div>
- <div style="margin-bottom:6px;">
- <select id="langFilterSelect" aria-label="Filter by any Indian language"></select>
- </div>
- <div class="filter-grid-2">
- <select id="fStage" aria-label="Stage status filter"><option value="">All Stage Status</option></select>
- <select id="fReel" aria-label="Reel status filter"><option value="">All Reel Status</option></select>
- <select id="fSlot" aria-label="Set slot filter"><option value="">All Set Slots</option></select>
- <select id="fSort" aria-label="Sort songs">
- <option value="id">Sort: Song ID</option>
- <option value="title">Sort: Title A–Z</option>
- <option value="least_practiced">Sort: Least Practiced</option>
- <option value="practiced">Sort: Recently Practiced</option>
- <option value="bpm">Sort: BPM</option>
- <option value="stage">Sort: Stage Readiness</option>
- </select>
+ <div id="stageFiltersBody">
+  <div style="margin-bottom:6px;">
+   <select id="langFilterSelect" aria-label="Filter by any Indian language"></select>
+  </div>
+  <div class="filter-grid-2">
+   <select id="fStage" aria-label="Stage status filter"><option value="">All Stage Status</option></select>
+   <select id="fReel" aria-label="Reel status filter"><option value="">All Reel Status</option></select>
+   <select id="fSlot" aria-label="Set slot filter"><option value="">All Set Slots</option></select>
+   <select id="fVibe" aria-label="Vibe or energy filter"><option value="">All Vibes / Energy</option></select>
+   <select id="fEvent" aria-label="Event or gig filter"><option value="">All Events / Gigs</option></select>
+   <select id="fTier" aria-label="Repertoire tier filter"><option value="">All Tiers</option></select>
+   <select id="fCustomTag" aria-label="Custom tag filter"><option value="">All Custom Tags</option></select>
+   <select id="fSort" aria-label="Sort songs">
+    <option value="id">Sort: Song ID</option>
+    <option value="slot">Sort: Set Slot (1→5)</option>
+    <option value="tier">Sort: Tier (1→5)</option>
+    <option value="missing_yt">Sort: Missing YT First</option>
+    <option value="least_practiced">Sort: Least Practiced</option>
+    <option value="practiced">Sort: Recently Practiced</option>
+    <option value="title">Sort: Title A–Z</option>
+    <option value="bpm">Sort: BPM</option>
+    <option value="stage">Sort: Stage Readiness</option>
+   </select>
+  </div>
  </div>
  <select id="songSelect" aria-label="Select song"></select>
  <div class="hint" id="matchHint" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
- <span id="matchHintText">0 songs available</span>
- <button type="button" class="btn btn-sm" id="resetFiltersBtn" style="padding:2px 7px;font-size:10.5px;">Reset Filters</button>
+  <span id="matchHintText">0 songs available</span>
  </div>
  <div class="quick-song-row" id="songQuickBtns"></div>
  </div>
@@ -1429,6 +1443,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const STORAGE_DICT_KN_KEY = "nambik_pronunciation_dict_v4";
  const STORAGE_DICT_MR_KEY = "nambik_pronunciation_dict_mr_v5";
  const STORAGE_LAB_TEXT_KEY = "nambik_lab_text_v4";
+ const STORAGE_STAGE_FILTERS_COL = "nambik_stage_filters_collapsed";
 
  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwMNxFlJzYlWP9PLVKy7BiE8raUUK6R87WuuJe4u2AmY-FHpSPqjoyMilpHcgMJTHOE/exec";
  const DEFAULT_VAULT = "Nambik_Vocal_Vault";
@@ -1451,7 +1466,8 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const DEFAULT_LOVS = {
  "Stage Status": ["0-Not Planned","1-Backlog","2-Wishlist","3-Learning","4-In Progress","5-Stage Ready"],
  "Reel Status": ["0-Not Planned","1-Backlog","2-Wishlist","3-Ready to Record","4-In Progress","5-Published"],
- "Set Slot": ["1-Opener","2-Core","3-Mashup","4-Crowd-Collab","5-Closer"]
+ "Set Slot": ["1-Opener","2-Core","3-Mashup","4-Crowd-Collab","5-Closer"],
+ "Repertoire Tier": ["Tier-1-Core","Tier-2-Active","Tier-3-Development","Tier-4-Wishlist","Tier-5-Archived"]
  };
 
  const META_KEYS = [
@@ -1482,6 +1498,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  let stageUnlocked = false;
  let activePin = "";
  let activeWorkspaceTab = "lab";
+ let stageFiltersCollapsed = (() => { try { return localStorage.getItem(STORAGE_STAGE_FILTERS_COL) === "1"; } catch (e) { return false; } })();
 
  let targetScript = (() => {
  try {
@@ -1800,7 +1817,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const raw = [
  s.song_id, s.title, s.language, s.main_singers, s.composer, s.lyricist,
  s.film_album, s.raaga_or_scale, s.taal, s.my_key, s.original_key,
- s.genres, s.vibe_energy, s.song_origin, s.stage_status, s.reel_status, s.set_slot
+ s.genres, s.vibe_energy, s.events, s.custom_tags, s.repertoire_tier, s.quick_cues_sargam, s.music_label, s.song_origin, s.stage_status, s.reel_status, s.set_slot
  ].join(" ");
  let hay = normSearch(raw);
  if (hay.includes("balasubrahmanyam")) hay += " spb s p b";
@@ -2372,6 +2389,41 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  });
 
  // ===== DROPDOWNS, FILTERS, SORT & 200-CAP PICKER =====
+ function parseTagList(str) {
+ return String(str || "").split(",").map(x => x.trim()).filter(Boolean);
+ }
+ function songHasTagItem(str, wanted) {
+ if (wanted === "__ANY__") return parseTagList(str).length > 0;
+ const low = String(wanted || "").toLowerCase();
+ return parseTagList(str).some(t => t.toLowerCase() === low);
+ }
+ function collectTagCounts(field) {
+ const counts = {};
+ for (let i = 0; i < SONGS.length; i++) {
+ const arr = parseTagList(SONGS[i][field]);
+ for (let j = 0; j < arr.length; j++) counts[arr[j]] = (counts[arr[j]] || 0) + 1;
+ }
+ return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+ }
+ function updateStageFiltersCollapseUi() {
+ const body = document.getElementById("stageFiltersBody");
+ const btn = document.getElementById("stageToggleFiltersBtn");
+ if (!body || !btn) return;
+ body.classList.toggle("hidden", stageFiltersCollapsed);
+ btn.setAttribute("aria-expanded", String(!stageFiltersCollapsed));
+ let n = 0;
+ ["fStage", "fReel", "fSlot", "fVibe", "fEvent", "fTier", "fCustomTag"].forEach(id => {
+ const el = document.getElementById(id);
+ if (el && el.value) n++;
+ });
+ const quickPillLangs = new Set(["ALL", "Kannada", "Hindi", "Marathi", "Tamil", "Telugu", "Malayalam", "English"]);
+ if (activeLang && !quickPillLangs.has(activeLang)) n++;
+ const fSort = document.getElementById("fSort");
+ if (fSort && fSort.value && fSort.value !== "id") n++;
+ btn.classList.toggle("has-active", stageFiltersCollapsed && n > 0);
+ btn.textContent = stageFiltersCollapsed ? (n > 0 ? `Filters (${n}) ▸` : "Filters ▸") : "Filters ▾";
+ }
+
  function populateStaticFilters() {
  const fill = (id, arr, firstLbl) => {
  const el = document.getElementById(id);
@@ -2384,6 +2436,22 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  fill("fStage", getLov("Stage Status"), "All Stage Status");
  fill("fReel", getLov("Reel Status"), "All Reel Status");
  fill("fSlot", getLov("Set Slot"), "All Set Slots");
+ fill("fTier", getLov("Repertoire Tier"), "All Tiers");
+
+ const fillDynamic = (id, pairs, firstLbl, addAnyLbl) => {
+ const el = document.getElementById(id);
+ if (!el) return;
+ const prev = el.value;
+ let html = `<option value="">${firstLbl}</option>`;
+ if (addAnyLbl && pairs.length) html += `<option value="__ANY__">${addAnyLbl}</option>`;
+ html += pairs.map(([t, c]) => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${c})</option>`).join("");
+ el.innerHTML = html;
+ if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
+ };
+ fillDynamic("fVibe", collectTagCounts("vibe_energy"), "All Vibes / Energy", "");
+ fillDynamic("fEvent", collectTagCounts("events"), "All Events / Gigs", "Any Event Tagged");
+ fillDynamic("fCustomTag", collectTagCounts("custom_tags"), "All Custom Tags", "");
+ updateStageFiltersCollapseUi();
  }
 
  function populateLanguageSelectors() {
@@ -2429,18 +2497,30 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const fStage = document.getElementById("fStage").value;
  const fReel = document.getElementById("fReel").value;
  const fSlot = document.getElementById("fSlot").value;
+ const fVibe = (document.getElementById("fVibe") || {}).value || "";
+ const fEvent = (document.getElementById("fEvent") || {}).value || "";
+ const fTier = (document.getElementById("fTier") || {}).value || "";
+ const fCustomTag = (document.getElementById("fCustomTag") || {}).value || "";
  const fSort = document.getElementById("fSort").value;
+ updateStageFiltersCollapseUi();
 
  const list = SONGS.filter(s => {
  if (activeLang !== "ALL" && s.language !== activeLang) return false;
  if (fStage && s.stage_status !== fStage) return false;
  if (fReel && s.reel_status !== fReel) return false;
  if (fSlot && s.set_slot !== fSlot) return false;
+ if (fVibe && !songHasTagItem(s.vibe_energy, fVibe)) return false;
+ if (fEvent && !songHasTagItem(s.events, fEvent)) return false;
+ if (fTier && s.repertoire_tier !== fTier) return false;
+ if (fCustomTag && !songHasTagItem(s.custom_tags, fCustomTag)) return false;
  if (qNorm && !matchesQuery(s, qNorm)) return false;
  return true;
  });
 
  list.sort((a, b) => {
+ if (fSort === "slot") return (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || "");
+ if (fSort === "tier") return (a.repertoire_tier || "Tier-9").localeCompare(b.repertoire_tier || "Tier-9") || (a.song_id || "").localeCompare(b.song_id || "");
+ if (fSort === "missing_yt") return (safeHttpUrl(a.ref_link) ? 1 : 0) - (safeHttpUrl(b.ref_link) ? 1 : 0) || (a.song_id || "").localeCompare(b.song_id || "");
  if (fSort === "title") return (a.title || "").localeCompare(b.title || "");
  if (fSort === "practiced") return (b.last_practiced || "").localeCompare(a.last_practiced || "");
  if (fSort === "least_practiced") return (a.last_practiced || "0000-00-00").localeCompare(b.last_practiced || "0000-00-00");
@@ -3452,14 +3532,20 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  if (btn) setLanguageFilter(btn.dataset.lang);
  });
  document.getElementById("langFilterSelect").addEventListener("change", (e) => setLanguageFilter(e.target.value));
- ["fStage","fReel","fSlot","fSort"].forEach(id => {
- document.getElementById(id).addEventListener("change", () => populateSongDropdown(false, false));
+ ["fStage","fReel","fSlot","fVibe","fEvent","fTier","fCustomTag","fSort"].forEach(id => {
+ const el = document.getElementById(id);
+ if (el) el.addEventListener("change", () => populateSongDropdown(false, false));
+ });
+ document.getElementById("stageToggleFiltersBtn").addEventListener("click", () => {
+ stageFiltersCollapsed = !stageFiltersCollapsed;
+ try { localStorage.setItem(STORAGE_STAGE_FILTERS_COL, stageFiltersCollapsed ? "1" : "0"); } catch (e) {}
+ updateStageFiltersCollapseUi();
  });
  document.getElementById("resetFiltersBtn").addEventListener("click", () => {
  document.getElementById("songSearch").value = "";
- document.getElementById("fStage").value = "";
- document.getElementById("fReel").value = "";
- document.getElementById("fSlot").value = "";
+ ["fStage","fReel","fSlot","fVibe","fEvent","fTier","fCustomTag"].forEach(id => {
+ const el = document.getElementById(id); if (el) el.value = "";
+ });
  document.getElementById("fSort").value = "id";
  setLanguageFilter("ALL");
  });
