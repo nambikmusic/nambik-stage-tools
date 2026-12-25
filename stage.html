@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik LyricLab v6.7.7 — Sight-Reading Lab &amp; Stage PDF</title>
+<title>Nambik LyricLab v6.7.8 — Sight-Reading Lab &amp; Stage PDF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -796,7 +796,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <div class="topbar-row">
  <div class="brand-title">
  <span class="brand-dot"></span>
- <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.7</span></h1>
+ <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.8</span></h1>
  <span class="brand-badge" id="catalogCountBadge">Stateless</span>
  </div>
  <div class="top-actions">
@@ -2537,18 +2537,25 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  });
 
  const curId = currentSong ? currentSong.song_id : deepSongId;
+ const curInFiltered = Boolean(curId && list.some(x => x.song_id === curId));
  const displayList = list.slice(0, MAX_DROPDOWN_OPTIONS);
  if (curId && !displayList.some(x => x.song_id === curId)) {
+ // Only pin curId if it matches the active filters (beyond 200 cap) OR during silent background refresh
+ if (curInFiltered || isBackgroundRefresh) {
  const pinned = SONGS.find(x => x.song_id === curId);
  if (pinned) displayList.unshift(pinned);
  }
+ }
+
+ const keepCur = Boolean(curId && displayList.some(x => x.song_id === curId) && (autoPickFirst === false || deepSongId));
+ const targetId = displayList.length ? (keepCur ? curId : displayList[0].song_id) : "";
 
  const sel = document.getElementById("songSelect");
  if (!displayList.length) {
  sel.innerHTML = `<option value="">${SONGS.length ? "No songs match these filters" : "No songs loaded yet — tap Settings to connect"}</option>`;
  } else {
  sel.innerHTML = displayList.map(s =>
- `<option value="${escapeHtml(s.song_id)}" ${s.song_id === curId ? "selected" : ""}>${escapeHtml(s.song_id)} — ${escapeHtml(s.title)}</option>`
+ `<option value="${escapeHtml(s.song_id)}" ${s.song_id === targetId ? "selected" : ""}>${escapeHtml(s.song_id)} — ${escapeHtml(s.title)}</option>`
  ).join("");
  }
 
@@ -2557,7 +2564,6 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  : `${list.length.toLocaleString()} of ${SONGS.length.toLocaleString()} songs`;
 
  if (displayList.length) {
- const targetId = (curId && SONGS.some(x => x.song_id === curId) && (autoPickFirst === false || deepSongId)) ? curId : displayList[0].song_id;
  // Preserve unsaved lyrics/sargam/undoBuffer during background refresh!
  if (isBackgroundRefresh && currentSong && currentSong.song_id === targetId) {
  const refreshed = SONGS.find(x => x.song_id === targetId);
@@ -2571,7 +2577,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  }
  return;
  }
- if (autoPickFirst || !currentSong || !displayList.some(x => x.song_id === currentSong.song_id)) {
+ if (autoPickFirst || !currentSong || currentSong.song_id !== targetId) {
  selectSong(targetId);
  }
  } else if (!SONGS.length) {

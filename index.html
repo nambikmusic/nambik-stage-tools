@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.7 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.8 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -83,6 +83,11 @@ a { color: inherit; text-decoration: none; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-gold, a.btn-gold:link, a.btn-gold:visited { background: var(--gold); color: #0b0e14; -webkit-text-fill-color: #0b0e14; border-color: var(--gold); }
 .btn-gold:hover, a.btn-gold:hover { background: #fbbf24; }
+.btn-gold-outline, a.btn-gold-outline:link, a.btn-gold-outline:visited {
+  background: var(--gold-dim); color: var(--gold); -webkit-text-fill-color: var(--gold);
+  border: 1.5px solid var(--gold);
+}
+.btn-gold-outline:hover, a.btn-gold-outline:hover { background: rgba(245,185,66,0.26); }
 .btn-green, a.btn-green:link, a.btn-green:visited { background: var(--green-dim); color: var(--green); -webkit-text-fill-color: var(--green); border-color: rgba(52,211,153,0.42); }
 .btn-blue, a.btn-blue:link, a.btn-blue:visited { background: var(--blue-dim); color: var(--blue); -webkit-text-fill-color: var(--blue); border-color: rgba(125,211,252,0.45); }
 .btn-purple, a.btn-purple:link, a.btn-purple:visited { background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.42); }
@@ -918,9 +923,66 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
   border-radius: 8px; padding: 2px; margin: -2px; transition: background 0.14s;
 }
 .ev-card-head-tap:hover { background: rgba(255,255,255,0.03); }
-.ev-inline-songs {
+.ev-top-pill {
+  height: 29px; padding: 0 9.5px; border-radius: 7px; font-size: 11.8px; font-weight: 800;
+  line-height: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  white-space: nowrap; border: 1px solid #41577d; background: var(--bg-elev); color: var(--text);
+}
+.ev-top-pill.b-stage-ready { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.45); }
+.ev-top-pill.b-amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,0.48); }
+.ev-top-pill.ev-songs-btn {
+  border-color: rgba(245,185,66,0.5); color: #f8fafc; cursor: pointer;
+}
+.ev-top-pill.ev-songs-btn.is-open { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+.ev-stats-bar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  width: 100%; margin-top: 2px;
+}
+.ev-stat-pill, a.ev-stat-pill:link, a.ev-stat-pill:visited {
+  height: 31px; padding: 0 4px; border-radius: 7px; font-family: var(--font);
+  font-size: 11.2px; font-weight: 800; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  border: 1px solid #394f75; background: var(--bg-elev); color: #cbd5e1;
+  -webkit-text-fill-color: currentColor; transition: filter 0.14s, box-shadow 0.14s, transform 0.1s;
+}
+@media (max-width: 375px) {
+  .ev-stat-pill, a.ev-stat-pill:link, a.ev-stat-pill:visited { font-size: 10.3px; padding: 0 2px; }
+}
+.ev-stat-pill:active { transform: scale(0.96); }
+.ev-stat-pill.st-ready { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.42); }
+.ev-stat-pill.st-learn { background: var(--blue-dim); color: var(--blue); border-color: rgba(125,211,252,0.42); }
+.ev-stat-pill.st-due { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,0.42); }
+.ev-stat-pill.st-obs, a.ev-stat-pill.st-obs:link, a.ev-stat-pill.st-obs:visited {
+  background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.42);
+}
+.ev-stat-pill.is-active {
+  outline: 2px solid var(--gold); outline-offset: 0px; filter: brightness(1.18);
+  box-shadow: 0 0 0 2px rgba(245,185,66,0.22);
+}
+.ev-stat-pill.st-ready.is-active { background: var(--green); color: #052e16; border-color: var(--green); }
+.ev-stat-pill.st-learn.is-active { background: var(--blue); color: #0b0e14; border-color: var(--blue); }
+.ev-stat-pill.st-due.is-active { background: var(--gold); color: #0b0e14; border-color: var(--gold); }
+.ev-inline-wrap {
   background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-  max-height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.ev-inline-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; background: rgba(245,185,66,0.08);
+  border-bottom: 1px solid rgba(245,185,66,0.32);
+}
+.ev-inline-bar-lbl {
+  font-size: 11.2px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ev-inline-jump {
+  background: transparent; border: none; padding: 2px 0; cursor: pointer;
+  font-family: var(--font); font-size: 11.6px; font-weight: 800; color: var(--gold);
+  white-space: nowrap; flex-shrink: 0;
+}
+.ev-inline-jump:hover { text-decoration: underline; }
+.ev-inline-songs {
+  max-height: 225px; overflow-y: auto; -webkit-overflow-scrolling: touch;
 }
 .ev-inline-row {
   width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
@@ -929,7 +991,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 }
 .ev-inline-row:last-child { border-bottom: none; }
 .ev-inline-row:hover { background: var(--bg-hover); }
-.ev-inline-num { width: 20px; color: var(--muted); font-weight: 700; font-size: 10.5px; text-align: right; flex-shrink: 0; }
+.ev-inline-num { width: 22px; color: var(--muted); font-weight: 700; font-size: 10.5px; text-align: right; flex-shrink: 0; }
 .ev-inline-title { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ev-inline-meta { font-size: 10px; color: var(--muted); flex-shrink: 0; white-space: nowrap; }
 .ev-actions-grid {
@@ -955,7 +1017,8 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 .bulk-row:last-child { border-bottom: none; }
 .bulk-row input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--gold); flex-shrink: 0; }
 .pin-inline-btn {
-  height: 28px; padding: 0 9px; font-size: 11px; border-radius: 999px;
+  height: 33px !important; padding: 0 13px !important; font-size: 12.2px !important;
+  font-weight: 800; border-radius: 999px !important; gap: 5px;
 }
 
 /* Sync Strip Header + Undo Pill */
@@ -1188,7 +1251,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.7</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.8</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1223,7 +1286,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.7</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.8</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1341,8 +1404,8 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       <div class="results-meta">
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
           <span id="resCount">Showing 0 songs</span>
-          <button type="button" id="btnPinFilteredEvent" class="btn btn-sm pin-inline-btn hidden" onclick="togglePinFromFilter()"></button>
-          <button type="button" id="btnPickMode" class="btn btn-sm pin-inline-btn btn-blue" onclick="togglePickMode()">Bulk Organize</button>
+          <button type="button" id="btnPinFilteredEvent" class="btn btn-sm pin-inline-btn btn-gold-outline hidden" onclick="togglePinFromFilter()"></button>
+          <button type="button" id="btnPickMode" class="btn btn-sm pin-inline-btn btn-gold-outline" onclick="togglePickMode()">★ Bulk Organize</button>
         </div>
         <div class="results-meta-right">
           <div class="view-switch" role="group" aria-label="View Mode">
@@ -1402,7 +1465,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
             <button type="button" class="btn btn-sm btn-gold" onclick="openCaptureModal('bulk')">+ Bulk Add to Event</button>
           </div>
         </div>
-        <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Powered directly by your songs' <code>events</code> tags (single-pass &amp; lazy-rendered — zero extra sheet tabs or lag even at 10,000 songs). Pin an upcoming gig, organize songs across your catalog, drill unlearned client requests, and export client-safe lists.</p>
+        <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Pin an upcoming gig, track readiness, organize songs, and export client-ready setlists.</p>
         <div class="ev-search-row">
           <div class="search-input-box">
             <input id="evSearch" type="search" placeholder="Filter events or type a new event name..." autocomplete="off" oninput="onEventSearchInput()" onsearch="onEventSearchInput()">
@@ -1909,6 +1972,7 @@ let STATE = {
   exportSelectedIds: new Set(),
   tagEditors: { e: [], c: [], b: [], ve: [], vc: [], te: [], tc: [] },
   expandedEvents: new Set(),
+  eventCardFilters: {},
   bulkItems: [],
   activeLyricsRec: null,
   lyricsReqSeq: 0,
@@ -2610,6 +2674,7 @@ function lockApp(wipeHash) {
   STATE.bulkActionType = "add_event";
   STATE.bulkTargetPreset = "";
   STATE.expandedEvents.clear();
+  STATE.eventCardFilters = {};
   const errEl = document.getElementById("pinErr");
   if (errEl) errEl.textContent = "";
   setSessionPin("");
@@ -3588,8 +3653,8 @@ function renderRepertoire() {
     if (fEvent && fEvent !== "__ANY__") {
       const isPinned = getConfig().activeEvent.toLowerCase() === fEvent.toLowerCase();
       pinBtn.classList.remove("hidden");
-      pinBtn.className = "btn btn-sm pin-inline-btn " + (isPinned ? "btn-green" : "btn-blue");
-      pinBtn.textContent = isPinned ? "Pinned Active ✓" : "Pin as Active Event";
+      pinBtn.className = "btn btn-sm pin-inline-btn " + (isPinned ? "btn-green" : "btn-gold-outline");
+      pinBtn.textContent = isPinned ? "✓ Pinned Active" : "★ Pin as Active Event";
     } else {
       pinBtn.classList.add("hidden");
     }
@@ -3790,23 +3855,40 @@ function renderEventsTab() {
 
     const evKeyLow = evName.toLowerCase();
     const isExpanded = STATE.expandedEvents.has(evKeyLow);
+    const activeFilter = isExpanded ? (STATE.eventCardFilters[evKeyLow] || "all") : "";
     let inlineSongsHtml = "";
     if (isExpanded) {
-      const evSongs = STATE.songs
-        .filter(s => songHasEvent(s, evName) && (!evTag || songHasCustomTag(s, evTag)))
-        .sort((a, b) => (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || ""));
-      const shownEvSongs = evSongs.slice(0, 60);
-      inlineSongsHtml = `<div class="ev-inline-songs">` +
-        shownEvSongs.map((s, idx) => `
-          <button type="button" class="ev-inline-row" onclick="openSongModal('${esc(s.song_id)}','read')">
-            <span class="ev-inline-num">${idx + 1}.</span>
-            <span class="ev-inline-title">${esc(s.title)}</span>
-            <span class="ev-inline-meta">${esc(s.my_key || "")}${s.stage_status === "5-Stage Ready" ? " • ✓" : ""}</span>
-          </button>`).join("") +
-        (evSongs.length > 60
-          ? `<button type="button" class="ev-inline-row" style="justify-content:center;color:var(--gold);font-weight:800;" onclick="openEventInRepertoire(decodeURIComponent('${encEv}'), false)">View all ${evSongs.length} songs in Repertoire →</button>`
-          : "") +
-        `</div>`;
+      let evSongs = STATE.songs.filter(s => songHasEvent(s, evName) && (!evTag || songHasCustomTag(s, evTag)));
+      if (activeFilter === "ready") evSongs = evSongs.filter(s => s.stage_status === "5-Stage Ready");
+      else if (activeFilter === "learn") evSongs = evSongs.filter(s => s.stage_status !== "5-Stage Ready");
+      else if (activeFilter === "due") evSongs = evSongs.filter(s => isPracticeOverdue(s, 14));
+
+      evSongs.sort((a, b) => {
+        if (activeFilter === "due") return (a.last_practiced || "0000-00-00").localeCompare(b.last_practiced || "0000-00-00") || (a.title || "").localeCompare(b.title || "");
+        return (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || "");
+      });
+
+      const shownEvSongs = evSongs.slice(0, 50);
+      const filtLabelMap = { all: "All Songs", ready: "Ready", learn: "To Learn", due: "Due 14d+" };
+      const filtLbl = filtLabelMap[activeFilter] || "All Songs";
+      const countNote = evSongs.length > 50 ? `Top 50 of ${evSongs.length}` : `${evSongs.length}`;
+      const rowsHtml = shownEvSongs.length
+        ? shownEvSongs.map((s, idx) => `
+            <button type="button" class="ev-inline-row" onclick="openSongModal('${esc(s.song_id)}','read')">
+              <span class="ev-inline-num">${idx + 1}.</span>
+              <span class="ev-inline-title">${esc(s.title)}</span>
+              <span class="ev-inline-meta">${esc(s.my_key || "")}${s.stage_status === "5-Stage Ready" ? " • ✓" : ""}</span>
+            </button>`).join("")
+        : `<div class="small-muted" style="padding:14px 10px;text-align:center;">No <strong>${esc(filtLbl)}</strong> songs in this event — tap <strong>${esc(filtLbl)}</strong> again to view All Songs.</div>`;
+
+      inlineSongsHtml = `
+        <div class="ev-inline-wrap">
+          <div class="ev-inline-bar">
+            <span class="ev-inline-bar-lbl">${esc(filtLbl)} • ${esc(countNote)}</span>
+            <button type="button" class="ev-inline-jump" onclick="openEventInRepertoire(decodeURIComponent('${encEv}'), '${esc(activeFilter)}')">View all ${evSongs.length} in Repertoire →</button>
+          </div>
+          <div class="ev-inline-songs">${rowsHtml}</div>
+        </div>`;
     }
 
     return `
@@ -3815,19 +3897,19 @@ function renderEventsTab() {
         <div class="card-top-row">
           <div class="card-id">${rec.count} song${rec.count === 1 ? "" : "s"} • ~${mins}m${hrsStr}</div>
           <div class="card-top-badges">
-            ${isPinned ? `<span class="badge b-event">ACTIVE GIG</span>` : ""}
-            <span class="badge ${pct === 100 ? "b-stage-ready" : "b-amber"}">${pct}% Ready</span>
-            <span class="badge">${isExpanded ? "Hide ▴" : "Songs ▾"}</span>
+            ${isPinned ? `<span class="badge b-event">ACTIVE</span>` : ""}
+            <span class="ev-top-pill ${pct === 100 ? "b-stage-ready" : "b-amber"}">${pct}% Ready</span>
+            <span class="ev-top-pill ev-songs-btn ${isExpanded ? "is-open" : ""}">${isExpanded ? "Hide ▴" : "All Songs ▾"}</span>
           </div>
         </div>
         <div class="card-title" style="padding:0;margin:0;">${esc(evName)}</div>
         <div class="small-muted">${esc(langLine || "—")}</div>
         <div class="ev-prog-track"><div class="ev-prog-fill" style="width:${pct}%;"></div></div>
-        <div class="badges">
-          <span class="badge b-stage-ready">Ready: ${rec.ready}</span>
-          <span class="badge ${toLearnCount ? "b-learning" : ""}">To Learn: ${toLearnCount}</span>
-          <span class="badge ${rec.due ? "b-amber" : ""}">Due 14d+: ${rec.due}</span>
-          <a class="badge b-reel" href="${esc(buildObsidianEventBaseUri(evName))}" onclick="event.stopPropagation()" title="Open auto-generated Obsidian Bases view in 01_Bases/Events/">Obsidian View ↗</a>
+        <div class="ev-stats-bar" onclick="event.stopPropagation()">
+          <button type="button" class="ev-stat-pill st-ready ${activeFilter === "ready" ? "is-active" : ""}" onclick="toggleEventCardFilter(decodeURIComponent('${encEv}'), 'ready')" title="Filter Ready songs">Ready ${rec.ready}</button>
+          <button type="button" class="ev-stat-pill st-learn ${activeFilter === "learn" ? "is-active" : ""}" onclick="toggleEventCardFilter(decodeURIComponent('${encEv}'), 'learn')" title="Filter To Learn songs">Learn ${toLearnCount}</button>
+          <button type="button" class="ev-stat-pill st-due ${activeFilter === "due" ? "is-active" : ""}" onclick="toggleEventCardFilter(decodeURIComponent('${encEv}'), 'due')" title="Filter Due 14d+ songs">Due ${rec.due}</button>
+          <a class="ev-stat-pill st-obs" href="${esc(buildObsidianEventBaseUri(evName))}" title="Open auto-generated Obsidian Bases view in 01_Bases/Events/">Obsidian ↗</a>
         </div>
       </div>
       ${inlineSongsHtml}
@@ -3847,8 +3929,27 @@ function renderEventsTab() {
 function toggleEventCardExpand(evName) {
   const key = String(evName || "").toLowerCase();
   if (!key) return;
-  if (STATE.expandedEvents.has(key)) STATE.expandedEvents.delete(key);
-  else STATE.expandedEvents.add(key);
+  if (STATE.expandedEvents.has(key)) {
+    STATE.expandedEvents.delete(key);
+    delete STATE.eventCardFilters[key];
+  } else {
+    STATE.expandedEvents.add(key);
+    STATE.eventCardFilters[key] = "all";
+  }
+  renderEventsTab();
+}
+
+function toggleEventCardFilter(evName, mode) {
+  const key = String(evName || "").toLowerCase();
+  if (!key) return;
+  const isOpen = STATE.expandedEvents.has(key);
+  const curMode = STATE.eventCardFilters[key] || "all";
+  if (isOpen && curMode === mode) {
+    STATE.eventCardFilters[key] = "all";
+  } else {
+    STATE.expandedEvents.add(key);
+    STATE.eventCardFilters[key] = mode;
+  }
   renderEventsTab();
 }
 
@@ -4056,8 +4157,8 @@ function updatePickBarUi() {
   const modeBtn = document.getElementById("btnPickMode");
   if (bar) bar.classList.toggle("hidden", !STATE.pickMode);
   if (modeBtn) {
-    modeBtn.className = "btn btn-sm pin-inline-btn " + (STATE.pickMode ? "btn-gold" : "btn-blue");
-    modeBtn.textContent = STATE.pickMode ? "Organizing…" : "Bulk Organize";
+    modeBtn.className = "btn btn-sm pin-inline-btn " + (STATE.pickMode ? "btn-gold" : "btn-gold-outline");
+    modeBtn.textContent = STATE.pickMode ? "★ Organizing…" : "★ Bulk Organize";
   }
   if (!STATE.pickMode) return;
   const cnt = STATE.bulkSelectedIds.size;
@@ -4313,23 +4414,35 @@ async function undoLastEdit() {
   toast(`Reverted ${okCount} song${okCount === 1 ? "" : "s"}${failCount ? ` (${failCount} failed)` : ""}`);
 }
 
-function openEventInRepertoire(evName, unlearnedOnly, customToastMsg) {
+function openEventInRepertoire(evName, modeOrUnlearned, customToastMsg) {
   const carryTag = STATE.eventTabTagFilter || "";
+  const mode = modeOrUnlearned === true ? "learn" : (modeOrUnlearned === false || !modeOrUnlearned ? "all" : String(modeOrUnlearned));
   resetFilters(true);
   const fEv = document.getElementById("fEvent");
   if (fEv && [...fEv.options].some(o => o.value === evName)) fEv.value = evName;
   if (carryTag) STATE.customTagFilter = carryTag;
-  STATE.eventUnlearnedOnly = Boolean(unlearnedOnly);
-  document.getElementById("fSort").value = unlearnedOnly ? "stage" : "least_practiced";
+  if (mode === "learn") {
+    STATE.eventUnlearnedOnly = true;
+    document.getElementById("fSort").value = "stage";
+  } else if (mode === "ready") {
+    document.getElementById("fStage").value = "5-Stage Ready";
+    document.getElementById("fSort").value = "slot";
+  } else {
+    document.getElementById("fSort").value = "least_practiced";
+  }
   switchTab("repertoire");
   renderKpisAndLangs();
   renderSyncPills();
   renderRepertoire();
   const anchor = document.getElementById("resCount") || document.getElementById("cardsGrid");
   if (anchor) setTimeout(() => anchor.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  toast(customToastMsg || (unlearnedOnly
-    ? `Showing "${evName}"${carryTag ? ` (#${carryTag})` : ""} songs to learn`
-    : `Showing "${evName}"${carryTag ? ` (#${carryTag})` : ""} • Least Practiced`));
+  const tagTxt = carryTag ? ` (#${carryTag})` : "";
+  const defaultMsg = mode === "learn"
+    ? `Showing "${evName}"${tagTxt} • To Learn`
+    : (mode === "ready"
+      ? `Showing "${evName}"${tagTxt} • Stage Ready`
+      : `Showing "${evName}"${tagTxt} • Least Practiced`);
+  toast(customToastMsg || defaultMsg);
 }
 
 function exportEventDirect(evName) {
