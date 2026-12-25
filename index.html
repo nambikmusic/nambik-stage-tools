@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.4 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.5 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -349,16 +349,18 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .tab.active .tab-badge { background: rgba(0,0,0,0.2); }
 
-/* Filters — EXACT 40px height across Search, Reset, 7 dropdowns & Export List (2x4 mobile / 4x2 desktop) */
+/* Filters — Collapsible 2x4 mobile / 4x2 desktop grid with persistent search row */
 .filters {
   background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 10px; margin-bottom: 10px; display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; min-width: 0; max-width: 100%;
+  padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%;
 }
-@media (min-width: 900px) { .filters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.filters-body {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; min-width: 0; max-width: 100%;
+}
+@media (min-width: 900px) { .filters-body { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.filters-body > * { min-width: 0; max-width: 100%; }
 #btnExportList { height: 40px; width: 100%; padding: 0 10px; font-size: 12px; }
-.filters > * { min-width: 0; max-width: 100%; }
-.filters .search-wrap { grid-column: 1 / -1; display: flex; gap: 7px; align-items: center; min-width: 0; }
+.filters .search-wrap { display: flex; gap: 6px; align-items: center; min-width: 0; width: 100%; }
 .search-input-box { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; }
 .search-input-box input { height: 40px; padding: 0 38px 0 12px; }
 .search-clr {
@@ -367,14 +369,26 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 7px;
 }
 .search-clr:hover { color: var(--text); background: rgba(255,255,255,0.06); }
-#btnResetFilters { height: 40px; padding: 0 14px; flex-shrink: 0; }
+#btnResetFilters { height: 40px; padding: 0 12px; flex-shrink: 0; }
+#btnToggleFilters { height: 40px; padding: 0 11px; flex-shrink: 0; gap: 5px; }
+#btnToggleFilters.has-active { border-color: var(--gold); color: var(--gold); -webkit-text-fill-color: var(--gold); background: var(--gold-dim); }
 .filters select { height: 40px; padding: 0 28px 0 11px; }
 
 .results-meta {
   font-size: 12px; color: var(--muted); margin-bottom: 9px;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
 }
-.results-meta-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.results-meta-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.view-switch {
+  display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 8px; padding: 2px; gap: 2px; height: 34px; align-items: center;
+}
+.view-btn {
+  border: none; background: transparent; color: var(--muted); font-family: var(--font);
+  font-size: 11.4px; font-weight: 700; height: 28px; padding: 0 9px; border-radius: 6px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; line-height: 1; white-space: nowrap;
+}
+.view-btn.active { background: var(--gold); color: #0b0e14; }
 .pager-bar {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
   margin-top: 14px; padding: 10px; background: var(--bg-elev); border: 1px solid var(--border);
@@ -481,6 +495,66 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .act-btn.act-purple, a.act-btn.act-purple:link, a.act-btn.act-purple:visited {
   background: var(--purple-dim); color: var(--purple); -webkit-text-fill-color: var(--purple); border-color: rgba(216,180,254,0.46);
 }
+.act-btn.act-smart, .btn.btn-smart {
+  background: #1c263b; color: var(--gold); -webkit-text-fill-color: var(--gold); border-color: rgba(245,185,66,0.48);
+}
+.act-btn.act-smart:hover, .btn.btn-smart:hover { background: var(--gold-dim); border-color: var(--gold); }
+.act-btn.act-full-edit {
+  background: #1e2940; color: #e8f0fa; -webkit-text-fill-color: #e8f0fa; border-color: #4e638a;
+}
+.act-btn.act-full-edit:hover { background: #263452; border-color: #7c96c2; color: #ffffff; -webkit-text-fill-color: #ffffff; }
+
+/* Compact List View (Cards | List toggle — 10K-safe, ~3x density) */
+.cards-grid.list-view {
+  grid-template-columns: minmax(0, 1fr); gap: 6px;
+}
+.card.card-compact {
+  padding: 8px 10px; gap: 5px;
+}
+.list-row-main {
+  display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%;
+}
+.list-row-info {
+  flex: 1; min-width: 0; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+}
+.list-row-title {
+  font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.38;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.list-row-meta {
+  font-size: 11.2px; color: var(--muted); display: flex; align-items: center; gap: 5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.list-row-meta .lr-key { color: var(--gold); font-weight: 700; }
+.list-row-meta .lr-ready { color: var(--green); font-weight: 700; }
+.list-row-meta .lr-pend { color: var(--amber); font-weight: 700; }
+.list-row-btns {
+  display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.list-row-btns .act-btn {
+  height: 34px; padding: 0 8px; font-size: 11px;
+}
+.list-row-btns .act-ico { width: 34px; padding: 0; }
+.list-pick-chk {
+  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; cursor: pointer;
+  border: 1.5px dashed rgba(94,234,212,0.55); background: rgba(45,212,191,0.08); color: var(--teal);
+  font-weight: 900; font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+}
+.list-pick-chk.sel {
+  border-style: solid; border-color: var(--teal); background: #14b8a6; color: #042f2e;
+}
+.list-row-extra {
+  display: flex; flex-direction: column; gap: 6px; padding-top: 6px;
+  border-top: 1px solid rgba(52,71,105,0.65);
+}
+.list-row-extra .card-actions {
+  border-top: none; padding-top: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 36px;
+}
+.qe-ev-row { display: flex; gap: 6px; align-items: center; min-width: 0; margin-top: 5px; }
+.qe-ev-row select { flex: 1; min-width: 0; }
+.qe-ev-row input { flex: 1; min-width: 0; height: 34px !important; font-size: 12.5px; }
+@media (max-width: 720px) { .qe-ev-row input { font-size: 16px; } }
 
 /* Pre-Record, Planner, Sets & Sync Panels */
 .prerecord-box {
@@ -1042,7 +1116,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.4</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.5</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1077,7 +1151,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.4</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.5</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1162,29 +1236,32 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
             </button>
           </div>
           <button type="button" id="btnResetFilters" class="btn" onclick="resetFilters()">Reset</button>
+          <button type="button" id="btnToggleFilters" class="btn" onclick="toggleFiltersBody()" aria-expanded="true" title="Show or hide filters">Filters ▾</button>
         </div>
-        <select id="fStage" onchange="resetPageAndRender()"><option value="">All Stage Status</option></select>
-        <select id="fReel" onchange="resetPageAndRender()"><option value="">All Reel Status</option></select>
-        <select id="fSlot" onchange="resetPageAndRender()"><option value="">All Set Slots</option></select>
-        <select id="fVibe" onchange="resetPageAndRender()"><option value="">All Vibes / Energy</option></select>
-        <select id="fEvent" onchange="resetPageAndRender()"><option value="">All Events / Gigs</option></select>
-        <select id="fTier" onchange="resetPageAndRender()"><option value="">All Tiers</option></select>
-        <select id="fSort" onchange="resetPageAndRender()">
-          <option value="id">Sort: Song ID</option>
-          <option value="slot">Sort: Set Slot (1→5)</option>
-          <option value="tier">Sort: Tier (1→5)</option>
-          <option value="missing_lyrics">Sort: Missing Lyrics First</option>
-          <option value="missing_yt">Sort: Missing YT First</option>
-          <option value="least_practiced">Sort: Least Practiced (Riyaaz)</option>
-          <option value="practiced">Sort: Recently Practiced</option>
-          <option value="title">Sort: Title A–Z</option>
-          <option value="bpm">Sort: BPM</option>
-          <option value="stage">Sort: Stage Readiness</option>
-        </select>
-        <button type="button" id="btnExportList" class="btn btn-blue" onclick="openExportModal()">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Export List</span>
-        </button>
+        <div id="filtersBody" class="filters-body">
+          <select id="fStage" onchange="resetPageAndRender()"><option value="">All Stage Status</option></select>
+          <select id="fReel" onchange="resetPageAndRender()"><option value="">All Reel Status</option></select>
+          <select id="fSlot" onchange="resetPageAndRender()"><option value="">All Set Slots</option></select>
+          <select id="fVibe" onchange="resetPageAndRender()"><option value="">All Vibes / Energy</option></select>
+          <select id="fEvent" onchange="resetPageAndRender()"><option value="">All Events / Gigs</option></select>
+          <select id="fTier" onchange="resetPageAndRender()"><option value="">All Tiers</option></select>
+          <select id="fSort" onchange="resetPageAndRender()">
+            <option value="id">Sort: Song ID</option>
+            <option value="slot">Sort: Set Slot (1→5)</option>
+            <option value="tier">Sort: Tier (1→5)</option>
+            <option value="missing_lyrics">Sort: Missing Lyrics First</option>
+            <option value="missing_yt">Sort: Missing YT First</option>
+            <option value="least_practiced">Sort: Least Practiced (Riyaaz)</option>
+            <option value="practiced">Sort: Recently Practiced</option>
+            <option value="title">Sort: Title A–Z</option>
+            <option value="bpm">Sort: BPM</option>
+            <option value="stage">Sort: Stage Readiness</option>
+          </select>
+          <button type="button" id="btnExportList" class="btn btn-blue" onclick="openExportModal()">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export List</span>
+          </button>
+        </div>
       </div>
       <div class="results-meta">
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
@@ -1193,7 +1270,10 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
           <button type="button" id="btnPickMode" class="btn btn-sm pin-inline-btn btn-blue" onclick="togglePickMode()">Select / Bulk</button>
         </div>
         <div class="results-meta-right">
-          <span class="small-muted">Tap card for Read-Only &amp; Lyrics</span>
+          <div class="view-switch" role="group" aria-label="View Mode">
+            <button type="button" id="btnViewCards" class="view-btn active" onclick="setViewMode('cards')">Cards</button>
+            <button type="button" id="btnViewList" class="view-btn" onclick="setViewMode('list')">List</button>
+          </div>
           <select id="fPageSize" class="sel-compact" onchange="changePageSize(this.value)">
             <option value="50" selected>50 / page</option>
             <option value="100">100 / page</option>
@@ -1228,7 +1308,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="pick-bar-actions">
           <span class="small-muted">Select songs below (or filter + Select Filtered), choose action, then tap <strong>Apply</strong>.</span>
           <div class="pick-bar-btns">
-            <button type="button" class="btn btn-sm" onclick="cancelPickMode()">Cancel</button>
+            <button type="button" class="btn btn-sm" onclick="cancelPickMode()">Done</button>
             <button type="button" class="btn btn-sm btn-gold" id="btnApplyPick" onclick="applyBulkAction()" disabled>Apply (0)</button>
           </div>
         </div>
@@ -1246,9 +1326,10 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
           </div>
         </div>
         <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Powered directly by your songs' <code>events</code> tags (single-pass &amp; lazy-rendered — zero extra sheet tabs or lag even at 10,000 songs). Pin an upcoming gig, pick songs across your catalog, drill unlearned client requests, and export client-safe lists.</p>
-        <div class="search-input-box" style="margin-bottom:2px;">
-          <input id="evSearch" type="search" placeholder="Filter events by name..." autocomplete="off" oninput="renderEventsTab()">
+        <div class="search-input-box" style="margin-bottom:8px;">
+          <input id="evSearch" type="search" placeholder="Filter events or type a new event name..." autocomplete="off" oninput="renderEventsTab()">
         </div>
+        <div id="evCustomTagStrip" class="tag-filter-strip hidden" style="margin-bottom:0;padding-bottom:0;"></div>
       </div>
       <div id="eventsGrid" class="cards-grid"></div>
     </section>
@@ -1361,7 +1442,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       <button type="button" id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
       <button type="button" id="mtabLyrics" class="btn btn-sm" onclick="setModalMode('lyrics')">Lyrics</button>
       <a id="mtabYt" class="btn btn-sm btn-m-ico btn-green" href="#" target="_blank" rel="noopener" title="Listen on YouTube" aria-label="Listen on YouTube"><svg class="ico ico-btn" viewBox="0 0 24 24"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/></svg></a>
-      <button type="button" id="mtabQuick" class="btn btn-sm btn-m-ico" onclick="toggleModalQuickEdit()" title="Quick Smart Edit &amp; Riyaaz Log" aria-label="Quick Smart Edit"><svg class="ico ico-btn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+      <button type="button" id="mtabQuick" class="btn btn-sm btn-m-ico btn-smart" onclick="toggleModalQuickEdit()" title="Quick Smart Edit &amp; Riyaaz Log" aria-label="Quick Smart Edit"><svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
     </div>
     <div class="modal-body" id="songModalBody">
       <div id="mQuickDrawer" class="hidden"></div>
@@ -1632,6 +1713,8 @@ const STORAGE_CFG = "nambik_v3_cfg";
 const SESSION_PIN_KEY = "nambik_session_pin";
 const STORAGE_LYR_FONT = "nambik_repertoire_lyr_px";
 const STORAGE_LAB_TEXT_KEY = "nambik_lab_text_v4";
+const STORAGE_VIEW_MODE = "nambik_view_mode";
+const STORAGE_FILTERS_COLLAPSED = "nambik_filters_collapsed";
 const IDB_NAME = "nambik_v3_idb";
 const IDB_STORE = "snapshots";
 const IDB_KEY = "master_v3_2";
@@ -1647,9 +1730,8 @@ const LYRICS_CHECK_COOLDOWN_MS = 60 * 1000;
 const SVG_REFRESH = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
 const SVG_FOLDER = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
 const SVG_FOLDER_PLUS = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>';
-const SVG_CALENDAR = '<svg class="ico ico-btn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
-const SVG_CALENDAR_CHECK = '<svg class="ico ico-btn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 15 11 17 15 13"/></svg>';
-const SVG_EDIT = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+const SVG_SMART_EDIT = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+const SVG_FULL_EDIT = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
 const SVG_PLAY = '<svg class="ico ico-btn" viewBox="0 0 24 24"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/></svg>';
 const SVG_DRONE_OFF = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
 const SVG_DRONE_ON = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
@@ -1722,10 +1804,16 @@ let STATE = {
   activeSongId: null,
   eventUnlearnedOnly: false,
   lyricsIdSet: new Set(),
+  lyricsHashMap: {},
   lyricsIdsLoaded: false,
   quickEditSongId: null,
   quickEditTags: { card: [], modal: [] },
+  quickEditEvents: { card: [], modal: [] },
   modalQuickEditOpen: false,
+  viewMode: (() => { try { return localStorage.getItem(STORAGE_VIEW_MODE) === "list" ? "list" : "cards"; } catch (e) { return "cards"; } })(),
+  filtersCollapsed: (() => { try { return localStorage.getItem(STORAGE_FILTERS_COLLAPSED) === "1"; } catch (e) { return false; } })(),
+  expandedListIds: new Set(),
+  eventTabTagFilter: "",
   pickMode: false,
   bulkActionType: "add_event",
   bulkTargetPreset: "",
@@ -2010,6 +2098,7 @@ async function saveSnapshotToIdb() {
       conflicts: STATE.conflicts,
       syncCounts: STATE.syncCounts,
       lyricsIds: Array.from(STATE.lyricsIdSet),
+      lyricsHashes: STATE.lyricsHashMap,
       lyricsIdsLoaded: STATE.lyricsIdsLoaded,
       timestamp: STATE.lastUpdated || new Date().toISOString()
     });
@@ -2220,7 +2309,9 @@ async function fetchLyricsIdsQuiet(overridePin) {
   try {
     const res = await postBridge("getLyricsIds", {}, overridePin);
     if (res && res.ok && Array.isArray(res.song_ids)) {
-      return res.song_ids.map(x => String(x || "").trim()).filter(Boolean);
+      const ids = res.song_ids.map(x => String(x || "").trim()).filter(Boolean);
+      const hashes = (res.hashes && typeof res.hashes === "object") ? res.hashes : {};
+      return { ids, hashes };
     }
   } catch (e) {}
   return null;
@@ -2228,9 +2319,10 @@ async function fetchLyricsIdsQuiet(overridePin) {
 
 async function refreshLyricsIdsInBg() {
   if (!STATE.unlocked) return;
-  const ids = await fetchLyricsIdsQuiet();
-  if (!ids || !STATE.unlocked) return;
-  STATE.lyricsIdSet = new Set(ids);
+  const meta = await fetchLyricsIdsQuiet();
+  if (!meta || !STATE.unlocked) return;
+  STATE.lyricsIdSet = new Set(meta.ids);
+  STATE.lyricsHashMap = Object.assign({}, meta.hashes);
   STATE.lyricsIdsLoaded = true;
   await saveSnapshotToIdb();
   renderKpisAndLangs();
@@ -2261,8 +2353,9 @@ async function attemptUnlock(autoPin) {
       throw new Error(res.error);
     }
     const data = res.data;
-    if (Array.isArray(lyrIds)) {
-      data.lyricsIds = lyrIds;
+    if (lyrIds && Array.isArray(lyrIds.ids)) {
+      data.lyricsIds = lyrIds.ids;
+      data.lyricsHashes = lyrIds.hashes || {};
       data.lyricsIdsLoaded = true;
     }
 
@@ -2320,8 +2413,9 @@ async function pullLiveFromCloud(showToast) {
       }
       throw new Error(res.error);
     }
-    if (Array.isArray(lyrIds)) {
-      res.data.lyricsIds = lyrIds;
+    if (lyrIds && Array.isArray(lyrIds.ids)) {
+      res.data.lyricsIds = lyrIds.ids;
+      res.data.lyricsHashes = lyrIds.hashes || {};
       res.data.lyricsIdsLoaded = true;
     }
     STATE.isLive = true;
@@ -2353,6 +2447,7 @@ function hydrateApp(data) {
   STATE.conflicts = data.conflicts || {};
   if (Array.isArray(data.lyricsIds)) {
     STATE.lyricsIdSet = new Set(data.lyricsIds.map(x => String(x || "").trim()).filter(Boolean));
+    STATE.lyricsHashMap = (data.lyricsHashes && typeof data.lyricsHashes === "object") ? Object.assign({}, data.lyricsHashes) : {};
     STATE.lyricsIdsLoaded = Boolean(data.lyricsIdsLoaded || data.lyricsIds.length > 0);
   }
   STATE.lastUpdated = data.timestamp || new Date().toISOString();
@@ -2414,10 +2509,14 @@ function lockApp(wipeHash) {
   STATE.activeLyricsRec = null;
   STATE.customTagFilter = "";
   STATE.lyricsIdSet = new Set();
+  STATE.lyricsHashMap = {};
   STATE.lyricsIdsLoaded = false;
   STATE.quickEditSongId = null;
   STATE.quickEditTags = { card: [], modal: [] };
+  STATE.quickEditEvents = { card: [], modal: [] };
   STATE.modalQuickEditOpen = false;
+  STATE.expandedListIds.clear();
+  STATE.eventTabTagFilter = "";
   STATE.undoStack = [];
   STATE.pickMode = false;
   STATE.bulkSelectedIds.clear();
@@ -2979,6 +3078,60 @@ function resetFilters(silent) {
 }
 function resetPageAndRender() { STATE.eventUnlearnedOnly = false; STATE.repPage = 1; closeCardQuickEdit(); renderRepertoire(); }
 
+function countActiveDropdownFilters() {
+  const ids = ["fStage", "fReel", "fSlot", "fVibe", "fEvent", "fTier"];
+  let n = 0;
+  ids.forEach(id => { const el = document.getElementById(id); if (el && el.value) n++; });
+  const fSort = document.getElementById("fSort");
+  if (fSort && fSort.value && fSort.value !== "id") n++;
+  return n;
+}
+
+function updateFiltersCollapseUi() {
+  const body = document.getElementById("filtersBody");
+  const btn = document.getElementById("btnToggleFilters");
+  if (!body || !btn) return;
+  const col = Boolean(STATE.filtersCollapsed);
+  body.classList.toggle("hidden", col);
+  btn.setAttribute("aria-expanded", String(!col));
+  const actCnt = countActiveDropdownFilters();
+  btn.classList.toggle("has-active", col && actCnt > 0);
+  btn.textContent = col
+    ? (actCnt > 0 ? `Filters (${actCnt}) ▸` : "Filters ▸")
+    : "Filters ▾";
+}
+
+function toggleFiltersBody(forceCollapsed) {
+  STATE.filtersCollapsed = forceCollapsed !== undefined ? Boolean(forceCollapsed) : !STATE.filtersCollapsed;
+  try { localStorage.setItem(STORAGE_FILTERS_COLLAPSED, STATE.filtersCollapsed ? "1" : "0"); } catch (e) {}
+  updateFiltersCollapseUi();
+}
+
+function updateViewModeUi() {
+  const isList = STATE.viewMode === "list";
+  const bC = document.getElementById("btnViewCards");
+  const bL = document.getElementById("btnViewList");
+  if (bC) bC.classList.toggle("active", !isList);
+  if (bL) bL.classList.toggle("active", isList);
+  const grid = document.getElementById("cardsGrid");
+  if (grid) grid.classList.toggle("list-view", isList);
+}
+
+function setViewMode(mode) {
+  STATE.viewMode = mode === "list" ? "list" : "cards";
+  try { localStorage.setItem(STORAGE_VIEW_MODE, STATE.viewMode); } catch (e) {}
+  closeCardQuickEdit();
+  updateViewModeUi();
+  renderRepertoire();
+}
+
+function toggleCompactRowExpand(songId) {
+  closeCardQuickEdit();
+  if (STATE.expandedListIds.has(songId)) STATE.expandedListIds.delete(songId);
+  else STATE.expandedListIds.add(songId);
+  renderRepertoire();
+}
+
 function setActiveEventPin(eventName) {
   const cur = getConfig().activeEvent;
   const next = (cur && cur.toLowerCase() === String(eventName || "").toLowerCase()) ? "" : String(eventName || "").trim();
@@ -3085,8 +3238,8 @@ function buildSongCardHtml(s) {
   const todayStr = getLocalTodayIso();
   const lpVal = String(s.last_practiced || "").trim();
   const isPracticedToday = lpVal === todayStr;
-  const calCls = isPracticedToday ? "act-green" : (lpVal ? "act-gold" : "");
-  const calIco = isPracticedToday ? SVG_CALENDAR_CHECK : SVG_CALENDAR;
+  const calCls = isPracticedToday ? "act-green" : (lpVal ? "act-gold" : "act-smart");
+  const calIco = SVG_SMART_EDIT;
   const calTitle = lpVal ? `Quick Smart Edit (Last practiced: ${lpVal})` : "Quick Smart Edit & Log Riyaaz";
 
   let pickCls = "";
@@ -3135,8 +3288,88 @@ function buildSongCardHtml(s) {
       <a class="act-btn act-purple" href="${esc(obsHref)}" aria-label="Open in Obsidian">Obsidian</a>
       ${driveBtn}
       <button type="button" class="act-btn act-ico ${calCls}" onclick="toggleCardQuickEdit('${esc(s.song_id)}', this)" title="${esc(calTitle)}" aria-label="${esc(calTitle)}">${calIco}</button>
-      <button type="button" class="act-btn act-ico act-gold" onclick="openSongModal('${esc(s.song_id)}','edit')" title="Full Edit" aria-label="Full Edit">${SVG_EDIT}</button>
+      <button type="button" class="act-btn act-ico act-full-edit" onclick="openSongModal('${esc(s.song_id)}','edit')" title="Full Song Form" aria-label="Full Song Form">${SVG_FULL_EDIT}</button>
     </div>
+    <div class="qe-slot"></div>
+  </article>`;
+}
+
+function buildCompactSongRowHtml(s) {
+  const cfg = getConfig();
+  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
+  const safeRef = safeHttpUrl(s.ref_link);
+  const safeMedia = safeHttpUrl(s.media_link);
+  const stageHref = cfg.stageUrl + "?song=" + encodeURIComponent(s.song_id);
+  const obsHref = buildObsidianSongUri(s);
+  const hasLyrics = STATE.lyricsIdSet.has(s.song_id);
+  const lyricsBtn = (!STATE.lyricsIdsLoaded || hasLyrics)
+    ? `<button type="button" class="act-btn act-blue" onclick="openSongModal('${esc(s.song_id)}','lyrics')" aria-label="Open Lyrics">Lyrics</button>`
+    : `<button type="button" class="act-btn act-teal" onclick="openSongModal('${esc(s.song_id)}','lyrics')" aria-label="Add Lyrics">+ Lyr</button>`;
+
+  const todayStr = getLocalTodayIso();
+  const lpVal = String(s.last_practiced || "").trim();
+  const isPracticedToday = lpVal === todayStr;
+  const smartCls = isPracticedToday ? "act-green" : (lpVal ? "act-gold" : "act-smart");
+  const smartTitle = lpVal ? `Quick Smart Edit (Last practiced: ${lpVal})` : "Quick Smart Edit & Log Riyaaz";
+
+  const isExpanded = STATE.expandedListIds.has(s.song_id);
+  const isSel = STATE.pickMode && STATE.bulkSelectedIds.has(s.song_id);
+  const pickChkHtml = STATE.pickMode
+    ? `<button type="button" class="list-pick-chk ${isSel ? "sel" : ""}" onclick="toggleBulkSelectSong('${esc(s.song_id)}')" aria-label="Select song">${isSel ? "✓" : "+"}</button>`
+    : "";
+
+  const metaParts = [];
+  if (s.my_key) metaParts.push(`<span class="lr-key">${esc(s.my_key)}</span>`);
+  if (s.stage_status) {
+    const stCls = s.stage_status === "5-Stage Ready" ? "lr-ready" : "";
+    metaParts.push(`<span class="${stCls}">${esc(s.stage_status)}</span>`);
+  }
+  if (s.set_slot) metaParts.push(esc(s.set_slot));
+  if (s.sync_status === "pending_sync" || s.sync_status === "new_card") {
+    metaParts.push(`<span class="lr-pend">${esc(s.sync_status)}</span>`);
+  }
+
+  let extraHtml = "";
+  if (isExpanded) {
+    const listenBtn = safeRef
+      ? `<a class="act-btn act-green" href="${esc(safeRef)}" target="_blank" rel="noopener">Listen</a>`
+      : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">Find YT</a>`;
+    const driveBtn = safeMedia
+      ? `<a class="act-btn" href="${esc(safeMedia)}" target="_blank" rel="noopener">Drive</a>`
+      : `<button type="button" class="act-btn act-teal" onclick="createDriveFolder('${esc(s.song_id)}')">+ Drive</button>`;
+    extraHtml = `
+      <div class="list-row-extra">
+        <div class="small-muted">${esc(s.song_id)} • ${esc(s.language || "")}${s.main_singers ? " • " + esc(s.main_singers) : ""}</div>
+        <div class="badges">
+          ${s.reel_status && s.reel_status !== "0-Not Planned" ? `<span class="badge b-reel">Reel: ${esc(s.reel_status)}</span>` : ""}
+          ${renderCardEventBadges(s)}
+          ${renderCardCustomTagBadges(s)}
+        </div>
+        <div class="card-actions">
+          ${listenBtn}
+          <a class="act-btn act-blue" href="${esc(stageHref)}">Stage ↗</a>
+          <a class="act-btn act-purple" href="${esc(obsHref)}">Obsidian</a>
+          ${driveBtn}
+          <button type="button" class="act-btn act-ico act-full-edit" onclick="openSongModal('${esc(s.song_id)}','edit')" title="Full Song Form" aria-label="Full Song Form">${SVG_FULL_EDIT}</button>
+        </div>
+      </div>`;
+  }
+
+  return `
+  <article class="card card-compact${isSel ? " pick-staged-add" : ""}" data-song-id="${esc(s.song_id)}">
+    <div class="list-row-main">
+      ${pickChkHtml}
+      <div class="list-row-info" onclick="openSongModal('${esc(s.song_id)}','read')">
+        <div class="list-row-title">${esc(s.title)}</div>
+        <div class="list-row-meta">${metaParts.join(" • ") || esc(s.song_id)}</div>
+      </div>
+      <div class="list-row-btns">
+        ${lyricsBtn}
+        <button type="button" class="act-btn act-ico ${smartCls}" onclick="toggleCardQuickEdit('${esc(s.song_id)}', this)" title="${esc(smartTitle)}" aria-label="${esc(smartTitle)}">${SVG_SMART_EDIT}</button>
+        <button type="button" class="act-btn act-ico" onclick="toggleCompactRowExpand('${esc(s.song_id)}')" title="${isExpanded ? "Collapse row" : "More actions"}" aria-label="${isExpanded ? "Collapse row" : "More actions"}">${isExpanded ? "▴" : "▾"}</button>
+      </div>
+    </div>
+    ${extraHtml}
     <div class="qe-slot"></div>
   </article>`;
 }
@@ -3217,9 +3450,17 @@ function renderRepertoire() {
     }
   }
 
+  updateFiltersCollapseUi();
+  updateViewModeUi();
+  if (STATE.quickEditSongId && STATE.activeTab === "repertoire") {
+    STATE.quickEditSongId = null;
+    STATE.quickEditTags.card = [];
+    STATE.quickEditEvents.card = [];
+  }
   const grid = document.getElementById("cardsGrid");
   if (slice.length) {
-    grid.innerHTML = slice.map(buildSongCardHtml).join("");
+    const rowFn = STATE.viewMode === "list" ? buildCompactSongRowHtml : buildSongCardHtml;
+    grid.innerHTML = slice.map(rowFn).join("");
   } else {
     let hintHtml = `No songs match these filters.`;
     if (qNorm && hasExtraFilters) {
@@ -3237,11 +3478,46 @@ function renderRepertoire() {
   pagerEl.classList.toggle("hidden", !pagerHtml);
 }
 
-// ===== DEDICATED EVENT PLANNER TAB (SINGLE-PASS O(N) & LAZY — 10K-SAFE) =====
-function buildEventStatsMap() {
+// ===== DEDICATED EVENT PLANNER TAB (SINGLE-PASS O(N) + CUSTOM TAG CROSS-FILTER) =====
+function setEventTabTagFilter(encodedTag) {
+  const tag = decodeURIComponent(encodedTag || "").trim();
+  STATE.eventTabTagFilter = (tag && STATE.eventTabTagFilter.toLowerCase() === tag.toLowerCase()) ? "" : tag;
+  renderEventsTab();
+}
+
+function renderEventTabCustomTagStrip() {
+  const strip = document.getElementById("evCustomTagStrip");
+  if (!strip) return;
+  const tags = getAllCustomTags();
+  if (STATE.eventTabTagFilter && !tags.some(([t]) => t.toLowerCase() === STATE.eventTabTagFilter.toLowerCase())) {
+    STATE.eventTabTagFilter = "";
+  }
+  if (!tags.length) {
+    strip.classList.add("hidden");
+    strip.innerHTML = "";
+    return;
+  }
+  strip.classList.remove("hidden");
+  const MAX_STRIP = 12;
+  let visible = tags.slice(0, MAX_STRIP);
+  if (STATE.eventTabTagFilter && !visible.some(([t]) => t.toLowerCase() === STATE.eventTabTagFilter.toLowerCase())) {
+    const hit = tags.find(([t]) => t.toLowerCase() === STATE.eventTabTagFilter.toLowerCase());
+    if (hit) visible = [hit, ...visible.slice(0, MAX_STRIP - 1)];
+  }
+  const hiddenCnt = Math.max(0, tags.length - visible.length);
+  const allBtn = `<button type="button" class="pill-tag ${!STATE.eventTabTagFilter ? "active" : ""}" onclick="setEventTabTagFilter('')">All Tags</button>`;
+  const moreBadge = hiddenCnt > 0 ? `<span class="pill-tag-more">+${hiddenCnt} more</span>` : "";
+  strip.innerHTML = allBtn + visible.map(([t, c]) => {
+    const isAct = STATE.eventTabTagFilter.toLowerCase() === t.toLowerCase();
+    return `<button type="button" class="pill-tag ${isAct ? "active" : ""}" onclick="setEventTabTagFilter('${encJsUri(t)}')">${esc(t)} (${c})</button>`;
+  }).join("") + moreBadge;
+}
+
+function buildEventStatsMap(customTagFilter) {
   const map = new Map();
   for (let i = 0; i < STATE.songs.length; i++) {
     const s = STATE.songs[i];
+    if (customTagFilter && !songHasCustomTag(s, customTagFilter)) continue;
     const tags = parseEventTags(s.events);
     if (!tags.length) continue;
     const isReady = s.stage_status === "5-Stage Ready";
@@ -3270,11 +3546,14 @@ function buildEventStatsMap() {
 function renderEventsTab() {
   const grid = document.getElementById("eventsGrid");
   if (!grid) return;
-  const q = normSearch((document.getElementById("evSearch") || {}).value || "");
+  renderEventTabCustomTagStrip();
+  const rawQ = ((document.getElementById("evSearch") || {}).value || "").trim();
+  const q = normSearch(rawQ);
+  const evTag = STATE.eventTabTagFilter;
   const cfg = getConfig();
   const activeEv = (cfg.activeEvent || "").toLowerCase();
 
-  let list = Array.from(buildEventStatsMap().values());
+  let list = Array.from(buildEventStatsMap(evTag).values());
   if (q) list = list.filter(rec => normSearch(rec.name).includes(q));
 
   // Always sort Pinned Active Event to top, then by song count descending
@@ -3286,12 +3565,16 @@ function renderEventsTab() {
   });
 
   if (!list.length) {
+    const encRawQ = encJsUri(rawQ);
+    const pickLbl = rawQ ? `Pick Songs for "${rawQ}"` : "Pick Songs from Catalog";
+    const bulkLbl = rawQ ? `+ Bulk Add to "${rawQ}"` : "+ Bulk Add Client List";
     grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;padding:24px 14px;">
-      <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${q ? "No events match that search." : "No event gig lists created yet"}</div>
-      <div class="small-muted" style="margin-bottom:12px;">Use <strong>Pick for Event</strong> in Repertoire to browse &amp; tag songs, or paste a client's requested list in Bulk Mode.</div>
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${rawQ ? `No existing event matches "${esc(rawQ)}"${evTag ? ` with tag #${esc(evTag)}` : ""}` : (evTag ? `No events have songs tagged #${esc(evTag)}` : "No event gig lists created yet")}</div>
+      <div class="small-muted" style="margin-bottom:12px;">${rawQ ? "Create it immediately by picking songs from your catalog or pasting a client song list." : "Use <strong>Select / Bulk</strong> in Repertoire to tag songs, or paste a client's requested list in Bulk Mode."}</div>
       <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="btn btn-blue btn-sm" onclick="startPickForEvent('')">Pick Songs from Catalog</button>
-        <button type="button" class="btn btn-gold btn-sm" onclick="openCaptureModal('bulk')">+ Bulk Add Client List</button>
+        ${evTag ? `<button type="button" class="btn btn-sm" onclick="setEventTabTagFilter('')">Clear #${esc(evTag)}</button>` : ""}
+        <button type="button" class="btn btn-blue btn-sm" onclick="startPickForEvent(decodeURIComponent('${encRawQ}'))">${esc(pickLbl)}</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="openBulkForEvent(decodeURIComponent('${encRawQ}'))">${esc(bulkLbl)}</button>
       </div>
     </div>`;
     return;
@@ -3312,7 +3595,7 @@ function renderEventsTab() {
     let inlineSongsHtml = "";
     if (isExpanded) {
       const evSongs = STATE.songs
-        .filter(s => songHasEvent(s, evName))
+        .filter(s => songHasEvent(s, evName) && (!evTag || songHasCustomTag(s, evTag)))
         .sort((a, b) => (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || ""));
       const shownEvSongs = evSongs.slice(0, 60);
       inlineSongsHtml = `<div class="ev-inline-songs">` +
@@ -3671,16 +3954,26 @@ async function applyBulkAction() {
     if (act === "add_event" || act === "remove_event") {
       field = "events";
       const cur = parseEventTags(song.events);
-      const next = act === "add_event"
-        ? (cur.some(x => x.toLowerCase() === val.toLowerCase()) ? cur : [...cur, val])
-        : cur.filter(x => x.toLowerCase() !== val.toLowerCase());
+      const incoming = parseEventTags(val);
+      let next = cur.slice();
+      if (act === "add_event") {
+        incoming.forEach(t => { if (!next.some(x => x.toLowerCase() === t.toLowerCase())) next.push(t); });
+      } else {
+        const remLow = new Set(incoming.map(x => x.toLowerCase()));
+        next = next.filter(x => !remLow.has(x.toLowerCase()));
+      }
       nextVal = next.join(", ");
     } else if (act === "add_tag" || act === "remove_tag") {
       field = "custom_tags";
       const cur = parseEventTags(song.custom_tags);
-      const next = act === "add_tag"
-        ? (cur.some(x => x.toLowerCase() === val.toLowerCase()) ? cur : [...cur, val])
-        : cur.filter(x => x.toLowerCase() !== val.toLowerCase());
+      const incoming = parseEventTags(val);
+      let next = cur.slice();
+      if (act === "add_tag") {
+        incoming.forEach(t => { if (!next.some(x => x.toLowerCase() === t.toLowerCase())) next.push(t); });
+      } else {
+        const remLow = new Set(incoming.map(x => x.toLowerCase()));
+        next = next.filter(x => !remLow.has(x.toLowerCase()));
+      }
       nextVal = next.join(", ");
     } else {
       field = act;
@@ -3738,13 +4031,11 @@ async function applyBulkAction() {
     if (appliedUndo.length) {
       pushUndoEntry(`Bulk ${actLabel} (${appliedUndo.length})`, appliedUndo);
     }
-    STATE.pickMode = false;
-    STATE.bulkSelectedIds.clear();
-    STATE.bulkTargetPreset = "";
-    updatePickBarUi();
     await saveSnapshotToIdb();
     recomputeAndRenderAll();
-    toast(`Updated ${okCount} song${okCount === 1 ? "" : "s"} (${actLabel})${failCount ? ` • ${failCount} failed` : ""} • Undo ready`);
+    renderBulkValueControl("");
+    updatePickBarUi();
+    toast(`Updated ${okCount} song${okCount === 1 ? "" : "s"} (${actLabel})${failCount ? ` • ${failCount} failed` : ""} • Selection kept — chain another or tap Done`);
   } catch (e) {
     toast("Bulk update failed: " + e.message, true);
     updatePickBarUi();
@@ -3825,9 +4116,11 @@ async function undoLastEdit() {
 }
 
 function openEventInRepertoire(evName, unlearnedOnly, customToastMsg) {
+  const carryTag = STATE.eventTabTagFilter || "";
   resetFilters(true);
   const fEv = document.getElementById("fEvent");
   if (fEv && [...fEv.options].some(o => o.value === evName)) fEv.value = evName;
+  if (carryTag) STATE.customTagFilter = carryTag;
   STATE.eventUnlearnedOnly = Boolean(unlearnedOnly);
   document.getElementById("fSort").value = unlearnedOnly ? "stage" : "least_practiced";
   switchTab("repertoire");
@@ -3837,15 +4130,16 @@ function openEventInRepertoire(evName, unlearnedOnly, customToastMsg) {
   const anchor = document.getElementById("resCount") || document.getElementById("cardsGrid");
   if (anchor) setTimeout(() => anchor.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   toast(customToastMsg || (unlearnedOnly
-    ? `Showing "${evName}" songs to learn`
-    : `Showing "${evName}" • sorted by Least Practiced`));
+    ? `Showing "${evName}"${carryTag ? ` (#${carryTag})` : ""} songs to learn`
+    : `Showing "${evName}"${carryTag ? ` (#${carryTag})` : ""} • Least Practiced`));
 }
 
 function exportEventDirect(evName) {
+  const carryTag = STATE.eventTabTagFilter || "";
   const songs = STATE.songs
-    .filter(s => songHasEvent(s, evName))
+    .filter(s => songHasEvent(s, evName) && (!carryTag || songHasCustomTag(s, carryTag)))
     .sort((a, b) => (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || ""));
-  openExportModal(songs, `Nambik Live — ${evName}`);
+  openExportModal(songs, `Nambik Live — ${evName}${carryTag ? ` (${carryTag})` : ""}`);
 }
 
 function openBulkForEvent(evName) {
@@ -4130,11 +4424,11 @@ function updateModalTopActions(s) {
     const todayStr = getLocalTodayIso();
     const lpVal = String(s.last_practiced || "").trim();
     const isPracticedToday = lpVal === todayStr;
-    const cls = isPracticedToday ? "btn-green" : (lpVal ? "btn-gold" : "");
-    qBtn.className = "btn btn-sm btn-m-ico" + (cls ? " " + cls : "");
+    const cls = isPracticedToday ? "btn-green" : (lpVal ? "btn-gold" : "btn-smart");
+    qBtn.className = "btn btn-sm btn-m-ico " + cls;
     qBtn.title = lpVal ? `Quick Smart Edit (Last practiced: ${lpVal})` : "Quick Smart Edit & Log Riyaaz";
     qBtn.setAttribute("aria-label", qBtn.title);
-    qBtn.innerHTML = isPracticedToday ? SVG_CALENDAR_CHECK : SVG_CALENDAR;
+    qBtn.innerHTML = SVG_SMART_EDIT;
   }
 }
 
@@ -4220,12 +4514,12 @@ function formatLyricsForDisplay(rawText) {
 
 // ===== BUILT-IN NON-DESTRUCTIVE LYRICS CLEANER & OBSIDIAN MD FORMATTER =====
 const STAGE_A4_ASSETS = {
-  wm: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OTUgODQyIiB3aWR0aD0iNTk1IiBoZWlnaHQ9Ijg0MiI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk3LjUsIDQyMSkgcm90YXRlKC0zNikiPgogICAgPHRleHQgeD0iMCIgeT0iMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIKICAgICAgICAgIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsIE5vdG8gU2FucywgRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiCiAgICAgICAgICBmb250LXNpemU9IjcyIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iNCIKICAgICAgICAgIGZpbGw9IiMwRjE3MkEiIGZpbGwtb3BhY2l0eT0iMC4wNTUiPk5hbWJpay5NdXNpYzwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==",
-  igQr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAADcklEQVR42u3d24ojIRQF0Dj0//+y8x6QczPVF9Z+zFS6MguFjWXM2i/J5B8CUKBAgQIFSkCBAgUKFChQAgoUKFCgQAkoUKBAgQIFSkCBAgXqt+UrumA1//AO3v/+7zu4b3T9rc9rRJl6oECBAiWgbvWobM+I+k+2H51eX8H99qXPa0SZeqBAgQIloG73qKh3ROtDO3g925uq/W4132dEmXqgQIECBUpu96hqsutN0XrSSvYzI8rUAwUKlIAC9Vd6VDbVnpTdL2VEmXqgQIESUKB+So+q9pV16D3R313D+07fZ0SBAgUKFChQcqtHrYc+0Kl3VdeflhFl6oECBUpAgfrmHjVdzznte/qu8wuMKFMPFChQoATUUz2quh5UPfcge75UtSdlvyeYXd8yokw9UKBAgQIl1R6V7T872Ztezeuy+6yidaydvM6IMvVAgQIFCpTc6lHZ3pM932Al+9dOfq5qr6r2KSMKFChQoECBkveaUd2vXe072X3jUe+KelG1txlRph4oUKBACahP96ioX3XXkaKelt0XNe1L9keZeqBAgQIloJop74/aQW+p7uue9rhuP7I/ytQDBQoUKAH1VI/ayde75xXcPp9zuq/KiDL1QIECBQqURPVluj+q24umzwWz+6yMKFMPFChQAgrUh5I+hzP7+3fdfenR9+2q+6PSRTLZu4woUw8UKFCgQEm1R2X71fT8glfQq6r7nbrf9zOiTD1QoECBElDZutL9nbrs+tDp70yf2037XrXnGVGmHihQoECBkmqPyvabbG+a/l5L91zNbUSZeqBAgRJQoO4m/ft6pz7SPSezm9P9qucgVJ83GlGgQIECBQqUvNeL/ekbHHpQ93yn7nnqr+bnMKJMPVCgQIECJYeU16Oyme4rn/amPfw8RhQoUKBAgQIl0x5V7SHR+lP29/a6z9+2EWXqgQIFSkCBeibr1vfmps/rsr1oDf/D3XM7jShTDxQoUKBAyVu+nrpR9XeHo/d1v9/XPU/BiAIFChQoUKDk6R516i3T53nV53fTdS0jChQoUKBAgZJpj9ofuv60L7y7rzzqZduIMvVAgQIFSkA91KO6+5Ki53LRddP7Za+3P8rUAwUKFCgBVa0Rm4ERBQoUKFCgBBQoUKBAgQIloECBAgUKlIACBQoUKFCgBBQoUKBA/c38B6nJvWpF7gryAAAAAElFTkSuQmCC",
+  wm: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OTUgODQyIiB3aWR0aD0iNTk1IiBoZWlnaHQ9Ijg0MiI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk3LjUsIDQyMSkgcm90YXRlKC0zNikiPgogICAgPHRleHQgeD0iMCIgeT0iMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIKICAgICAgICAgIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsIE5vdG8gU2FucywgRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiCiAgICAgICAgICBmb250LXNpemU9IjcyIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iNCIKICAgICAgICAgIGZpbGw9IiMwRjE3MkEiIGZpbGwtb3BhY2l0eT0iMC4wNTUiPk5hbWJpa011c2ljPC90ZXh0PgogIDwvZz4KPC9zdmc+",
+  igQr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAABgElEQVR42u2Zy07FMBBDbcT//7JZjDN5NL1iCZIrIaDy6sieOFMKv3i+EFVUUUX111TfAMD6WwBFgQBEzbfhtfOCTI2q/8bvwTK8dl7gdBfY3qKZhde7SgUOyvz64C8/NpbGRAuvF16a9qoxJmp5G147r2EnUXN6LSYLr42XtkTK00vJ41v/8tgS3bu6huV8PB4KACEQLhNrDv0ivA5ew0wcVdUMlTzeVCKrd7nRc1iO9lp4bSq3eoCsxupi3w4Lry2PFUj16Nd2Aw+vh0qsHwew4innNLxu/poNtU/MOf7D67GfKDRmRbnsp3/d5333eVZtJQnOMhZe535ibLymwZzR5PHaVzuWDiHX4zG8TlWfigTUdaILa3jt5+O0V3kMvkyOQIbXcd/2qOKyWhWV/f3LvB/3RrFXOMSyYA2vR/9y9WJfHtnUwuvZJ3rhRQrk8UkyvO685IpayNK/XlVS7284TsVlhx9eu7+WD0KE6A/dXVfD696/krSooorqH6l+ABF4qmA/02EFAAAAAElFTkSuQmCC",
   igIco: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImlnIiB4MT0iMCUiIHkxPSIxMDAlIiB4Mj0iMTAwJSIgeTI9IjAlIj4KICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRDU5NDkiLz48c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI0Q2MjQ5RiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI4NUFFQiIvPgogIDwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iMjEiIGhlaWdodD0iMjEiIHJ4PSI1LjUiIGZpbGw9InVybCgjaWcpIi8+CiAgPHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogIDxjaXJjbGUgY3g9IjE2LjIiIGN5PSI3LjgiIHI9IjEuMSIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4=",
-  ytQr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAADUklEQVR42u3d227DIBAFQKj6/79M3yNZu8tiu1XnvDXNxRqBdIQJmWtIJl8IQIECBQoUKAEFChQoUKBACShQoECBAiWgQIECBQoUKAEFChSov5bv6Alz843Xxfus4HOi183k53Sv14gy9UCBAgUKlHR7VLZnVHvMTD6+kj3s7us1okCBAgUKFCjZ7VFR76j2llV8PNu3Tl+vEQUKFChQoEDJqR7VTdSTsvftlhFl6oECJaBAgfpnPSq6bxc9/lafMqJAgQIFChQo6faoam/p7gvPrl+tQ9drRIECBQoUKAF1ukfN5gdF+8VXsSdl16uMKFMPFChQAgrUTZlv/S5Md7+5/VGmHihQAgoUqN/eo7rnOp06N6ray07vnzKiQIECBQoUKPnI9rkH1b6Sfd0svn4U33e3rxlRph4oUKBAgZLPGnFqParad7I9JrsPvdrLRrI/GVGmHihQoECBkm6Pqvag3X1Op/ZBnd5nZUSBAgUKFChQ0u1R2ezeZ8v2uNm8jmqfMqJMPVCgQIECJbs9Kttfdu8TVp93975yIwoUKFCgQIGSbo+66i+j2a9Onc85k3+P4vUZUaYeKFCgQIGS0z1qXPSVqG9FPaj6/2ov6q5fGVGgQIECBQqUnO5RI+gnp/vU2ryOag80okw9UKBAgQIlQbZ/Fya7b3w13y/KZ2/Knj9VXZcyokw9UKBAgQIl1R5VXV/Krg9F35s7tY7U7WlGFChQoECBAiVXtaT7/bbdfVK7501FPWn33HTrUaYeKFCgQAmo0z0q+3243XPFu7/bl033fAQjChQoUKBAgZJqj2p/QLJ3ZXvVSL4u28ui1xtRph4oUKBAgZKLpPdHVRPt587uB4/efxZf79wDUw8UKFCgBNRTPWoU+8ZM/r17vlO2J53qg0YUKFCgQIECJd0eFfWR7PrPKD6vev+u2gOde2DqgQIFCpSAeqpH7fauao+5WoeazevI9isjytQDBQoUKFDydo86dV+u2nuy/cl6lKkHChQoUALqqR511+/xZZ9X7UV+F8bUAwUKlIAC9XaPOn0/rXqeVPb/RpSpBwoUKAEF6qHcfn6UEQVKQIECBQoUKFACChQoUKBACShQoECBAgVKQIECBQoUKAEFCtRL+QHXscJZ6j8VcwAAAABJRU5ErkJggg==",
+  ytQr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAABgElEQVR42u2ZwW6AMAxD7Wn//8tvhyQFCmw7bpI5IKh8ekpcNzX6xfOhqKKKKqq/pvqUJNc3MpKRsThWw2vjJRY1SxbmuhpeV17y0EGmoR2r4bXzmgdZ7saMf/2sspGwx7zC67m+6K4sl0eWmdXwuvGaasIIq96nGguv1YDc/k25ffrxTWXJKtPCwgLJqa93lXEzYugxn+F1VzWcqi/cmdW1X4bX5l+duNq4lnkdRhZeG6+jyJpfFxvO+fGBF+4M5nmZ884ZXlue6IriiKzGXWTh9ZC/XMdrUZlizXfi9y8qn3tRUFtl+vFRZYMRIMGaVCzjD69rvq/ZV8WumXwtaOG1qxAynVP7fNRn7vTj4/nRWiPVyRaWJRO/f59PuAPqBHvj5ImH+de4VUUuU7miRq2przuvuQlyX6Yx01XHvx559U0QnVjXFklXW3htvE4hHyH7jDG8XnitPlz3H21g4bXx4jKtGFLTjuG18Traz+chReY53+evJPeooorqH6m+AH74r2j61R05AAAAAElFTkSuQmCC",
   ytIco: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2Ij4KICA8cmVjdCB4PSIxIiB5PSI0IiB3aWR0aD0iMjIiIGhlaWdodD0iMTYiIHJ4PSI0LjUiIGZpbGw9IiNGRjAwMDAiLz4KICA8cG9seWdvbiBwb2ludHM9IjkuOCw4LjUgMTYuMiwxMiA5LjgsMTUuNSIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4=",
-  fbQr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAADWklEQVR42u3d227jIBQFUDPq//8yfR8JcS7gNtXab5OmbmYJpC1M8JiPRPIPAShQoECBAiWgQIECBQoUKAEFChQoUKAEFChQoECBAiWgQIEC9Wn52r1hFC88g9ebi593f//U5zWiTD1QoECBAiXVHhXtGases+o9I9iLVv1qXPq8RpSpBwoUKFAC6nSP2vWOGXx9t960el/1e4XZz2tEmXqgQIECJaBu9ahTWa0vzc3r0R5mRJl6oECBElCgPr1H7daDRvM6RpSpBwqUgAIF6lN61Cy+f7e/qdur5qHPa0SBAgUKFCgBdbpHVdeDdvfloutV2d8fRpSpBwoUKAEF6m7GTz0XJnv+wW79ahpRph4oUKAEFKh3Ez4/ahb//RT7zun7f93PY0SBAgUKFChQku1R2b4TXSdanSNVPR9q1bey3wc0okw9UKBAgRJQwYzoOU7Z/tTtY9H3Vz9v9HpGlKkHChQoUKCk2qOeTV/KrutE79N17+tlz/k0okw9UKBAgRJQybSfC1PtU3PTj05/3667T8qIMvVAgQIFCpRke9SpfeTR7989ydffuo9oRIECBQoUKFCS7VHRnhTtR93zC049P2YYUaYeKFCgQAmol3pUtI9kz9es7qt6Nv2p+/8yokw9UKBAgQIlp3rUbp3p9Pf3sj0tep9w18OMKFMPFChQoATUqR51+r7c7rrRfVLVnlbteUYUKFCgQIECJf/Xiux+pOzz8arXi/a3aD/KXs+IMvVAgQIFCpR0e1S1dzzF6676WPTvR9fLnB9l6oECBQqUgLrdo6r3wW6dr9l9vxFl6oECBQqUgDqU9P6obh/JnhtVvc+3ep/nwph6oECBAiWg3upR3XMuu9+b654vtXrd+VGmHihQoEAJqNs96in2oezPs+tc2X1T3b9nRIECBQoUKFBS7VHVHhQ9j7Pbe6rPLXZ+lKkHChQoUALqrR6VTfS8hOxz+7LnGkT7lhFl6oECBQqUgPotPSq6flW939fdf+UcTlMPFChQoATUWz2qu4+puo6U7WnR3ub8KFMPFChQoATU7R5VvR+W3Qee3cfUPYfK/ihTDxQoUKAEVLXmTAZGFChQoECBElCgQIECBQqUgAIFChQoUAIKFChQoECBElCgQIEC9TfzDcnWvmktRybjAAAAAElFTkSuQmCC",
+  fbQr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAABfklEQVR42u2ZyW7lQAwDi8H8/y8zB6k3Ly9zTAD6ZDd4KkhsSpb5j+eLqKKKKqrfpvoHoHr3eDMCr9PwOnnhpiYjQMbbaXhdeaGqLgvLMlZXm9OPH1Si+nCCin99VhlhhIZ7hddjP/qEdn0Jr5PXKCbLQmVh6zS8Lry8+1eDO2ouvM78VW5lzxjmymC5H1/8CyyDcFWW+q4EJa8+qAxW0wKpA9gosPA6VJZQZ3twN6ZAfRRe0+G9/Gs1ZV+QKP71yAtqEqpv7Uks/vWg8piDhMA2npaW+rr7FwiVaxmhWuZY7f/hdfUvmJm+DS3+9cM+Z1iYRo3VUfzrJX8hj6WqKP9K/vpYX8O7WPC6L8Pr5l+jJ719zbE7vA5e1w/N5Ep4Pe0n2qo616sHbmc/8eJf3YG1Kdwm7dGc4XX3ezeyGoIsbZUXXi+quiGrE+3+VRRet/pi7idUywptP73D68Zr2w12dVXMz/z4ss9Z2y8vMxtxNbye81ecPKqoovpDqm8f+LFU8XG9igAAAABJRU5ErkJggg==",
   fbIco: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2Ij4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjIxIiBoZWlnaHQ9IjIxIiByeD0iNS41IiBmaWxsPSIjMTg3N0YyIi8+CiAgPHBhdGggZD0iTTE1LjQgMTIuN2wuNC0yLjdoLTIuNlY4LjJjMC0uNy40LTEuNSAxLjUtMS41aDEuMlY0LjRzLTEuMS0uMi0yLjEtLjJjLTIuMSAwLTMuNSAxLjMtMy41IDMuNnYyLjJIOHYyLjdoMi4zdjYuNWgyLjl2LTYuNWgyLjJ6IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPg=="
 };
 
@@ -4532,6 +4826,7 @@ async function saveSeedLyrics(songId) {
     STATE.activeLyricsRec = freshRec;
     STATE.lyricsLastCheckedAt[songId] = Date.now();
     STATE.lyricsIdSet.add(songId);
+    if (freshRec.content_hash) STATE.lyricsHashMap[songId] = freshRec.content_hash;
     STATE.lyricsIdsLoaded = true;
     STATE.seedLyricsClean = { cleanedText: "", rawBackup: null };
     await idbPutLyrics(freshRec);
@@ -4652,9 +4947,9 @@ function printStageA4Lyrics() {
         <div>${bodyHtml}</div>
       </div>
       <footer class="sp-footer"><div class="sp-frule"><table class="sp-ftbl"><tbody><tr>
-        <td><table class="sp-pill"><tr><td><img class="sp-qr" src="${STAGE_A4_ASSETS.igQr}" alt="IG"></td><td><div class="sp-chrow"><img src="${STAGE_A4_ASSETS.igIco}" alt=""><span class="sp-chplat">Instagram</span></div><span class="sp-chhdl">@nambik.music</span></td></tr></table></td>
+        <td><table class="sp-pill"><tr><td><img class="sp-qr" src="${STAGE_A4_ASSETS.igQr}" alt="IG"></td><td><div class="sp-chrow"><img src="${STAGE_A4_ASSETS.igIco}" alt=""><span class="sp-chplat">Instagram</span></div><span class="sp-chhdl">@NambikMusic</span></td></tr></table></td>
         <td><table class="sp-pill"><tr><td><img class="sp-qr" src="${STAGE_A4_ASSETS.ytQr}" alt="YT"></td><td><div class="sp-chrow"><img src="${STAGE_A4_ASSETS.ytIco}" alt=""><span class="sp-chplat">YouTube</span></div><span class="sp-chhdl">@NambikMusic</span></td></tr></table></td>
-        <td><table class="sp-pill"><tr><td><img class="sp-qr" src="${STAGE_A4_ASSETS.fbQr}" alt="FB"></td><td><div class="sp-chrow"><img src="${STAGE_A4_ASSETS.fbIco}" alt=""><span class="sp-chplat">Facebook</span></div><span class="sp-chhdl">Nambik.Music</span></td></tr></table></td>
+        <td><table class="sp-pill"><tr><td><img class="sp-qr" src="${STAGE_A4_ASSETS.fbQr}" alt="FB"></td><td><div class="sp-chrow"><img src="${STAGE_A4_ASSETS.fbIco}" alt=""><span class="sp-chplat">Facebook</span></div><span class="sp-chhdl">NambikMusik</span></td></tr></table></td>
       </tr></tbody></table></div></footer>
     </article>`;
 
@@ -4767,38 +5062,43 @@ async function loadLyricsTab(songId, forceRefresh) {
   const cached = await idbGetLyrics(songId);
   if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
 
-  const lastChecked = STATE.lyricsLastCheckedAt[songId] || 0;
-  const withinCooldown = !forceRefresh && (Date.now() - lastChecked < LYRICS_CHECK_COOLDOWN_MS);
-
   STATE.activeLyricsRec = cached;
-  if (withinCooldown && cached && cached.lyrics_text) {
-    renderLyricsPaneState(song, cached, `Up to date (${formatLyricsDate(cached.updated_at)}) • Read-only`, "", false);
+  const cloudHash = String((STATE.lyricsHashMap && STATE.lyricsHashMap[songId]) || "").trim();
+  const hasCachedText = Boolean(cached && cached.lyrics_text);
+  const hashMismatch = Boolean(hasCachedText && cloudHash && cached.content_hash && cached.content_hash !== cloudHash);
+
+  // 1. Offline-first instant render: zero network call if cached & no newer hash detected
+  if (!forceRefresh && hasCachedText && !hashMismatch) {
+    renderLyricsPaneState(song, cached, `Saved offline (${formatLyricsDate(cached.updated_at)}) • Tap ↻ to check updates`, "", false);
     return;
   }
-  if (withinCooldown && !cached && lastChecked > 0) {
+
+  // 2. Instant empty seed box if cloud index already confirms song has no lyrics yet
+  if (!forceRefresh && !hasCachedText && STATE.lyricsIdsLoaded && !STATE.lyricsIdSet.has(songId)) {
     renderLyricsPaneState(song, null, "Not mirrored in Lyrics_Store yet.", "", false);
     return;
   }
 
-  if (cached && cached.lyrics_text) {
-    renderLyricsPaneState(song, cached, forceRefresh ? "Checking Lyrics_Store…" : `Cached • Checking Lyrics_Store…`, "", false);
+  // 3. Need network (either hash changed in Sheet/Obsidian, first download, or manual Refresh)
+  if (hasCachedText) {
+    renderLyricsPaneState(song, cached, hashMismatch ? "Newer lyrics detected — updating…" : "Checking Lyrics_Store…", "", false);
   } else {
-    renderLyricsPaneState(song, null, "Checking Lyrics_Store…", "", true);
+    renderLyricsPaneState(song, null, "Loading lyrics from Lyrics_Store…", "", true);
   }
   const refBtn = document.getElementById("btnLyrRefresh");
   if (refBtn) refBtn.classList.add("is-spinning");
 
   try {
-    const knownHash = (!forceRefresh && cached && cached.content_hash) ? cached.content_hash : "";
+    const knownHash = (!forceRefresh && !hashMismatch && cached && cached.content_hash) ? cached.content_hash : "";
     const res = await postBridge("getLyrics", { song_id: songId, known_hash: knownHash });
     if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
 
     if (!res || !res.ok) {
       const msg = (res && res.error) || "Lyrics fetch failed";
-      if (/Unknown POST action/i.test(msg)) {
-        renderLyricsPaneState(song, cached, "", "Deploy Nambik_Apps_Script_Bridge_v3_3_3.js (same /exec URL) to enable cloud lyrics.");
+      if (hasCachedText) {
+        renderLyricsPaneState(song, cached, `Saved offline (${formatLyricsDate(cached.updated_at)}) • Could not check cloud`, "", false);
       } else {
-        renderLyricsPaneState(song, cached, "", msg);
+        renderLyricsPaneState(song, null, "Lyrics unavailable right now — tap ↻ to retry.", "", false);
       }
       return;
     }
@@ -4807,26 +5107,36 @@ async function loadLyricsTab(songId, forceRefresh) {
 
     if (!res.found) {
       if (cached) await idbDeleteLyrics(songId);
-      if (STATE.lyricsIdSet.delete(songId)) {
+      const removed = STATE.lyricsIdSet.delete(songId);
+      if (STATE.lyricsHashMap[songId]) delete STATE.lyricsHashMap[songId];
+      if (removed) {
         await saveSnapshotToIdb();
         renderKpisAndLangs();
         renderActiveTabView();
       }
       STATE.activeLyricsRec = null;
-      renderLyricsPaneState(song, null, "Not mirrored in Lyrics_Store yet.", "");
+      renderLyricsPaneState(song, null, "Not mirrored in Lyrics_Store yet.", "", false);
       return;
     }
 
+    let metaChanged = false;
     if (!STATE.lyricsIdSet.has(songId)) {
       STATE.lyricsIdSet.add(songId);
       STATE.lyricsIdsLoaded = true;
+      metaChanged = true;
+    }
+    if (res.content_hash && STATE.lyricsHashMap[songId] !== res.content_hash) {
+      STATE.lyricsHashMap[songId] = res.content_hash;
+      metaChanged = true;
+    }
+    if (metaChanged) {
       await saveSnapshotToIdb();
       renderKpisAndLangs();
       renderActiveTabView();
     }
 
     if (res.unchanged && cached) {
-      renderLyricsPaneState(song, cached, `Up to date (${formatLyricsDate(res.updated_at || cached.updated_at)}) • Read-only`, "");
+      renderLyricsPaneState(song, cached, `Up to date (${formatLyricsDate(res.updated_at || cached.updated_at)}) • Saved offline`, "", false);
       if (forceRefresh) toast("Lyrics already up to date");
       return;
     }
@@ -4840,14 +5150,16 @@ async function loadLyricsTab(songId, forceRefresh) {
     };
     STATE.activeLyricsRec = freshRec;
     await idbPutLyrics(freshRec);
-    renderLyricsPaneState(song, freshRec, `Live (${formatLyricsDate(freshRec.updated_at)}) • Cached offline`, "");
+    renderLyricsPaneState(song, freshRec, `Updated (${formatLyricsDate(freshRec.updated_at)}) • Saved offline`, "", false);
     if (forceRefresh) toast("Lyrics refreshed from Lyrics_Store");
   } catch (e) {
     if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
-    if (cached && cached.lyrics_text) {
-      renderLyricsPaneState(song, cached, `Offline cache (${formatLyricsDate(cached.updated_at)})`, "");
+    // Calm offline handling — zero red error states during performance
+    if (hasCachedText) {
+      renderLyricsPaneState(song, cached, `Offline — showing saved lyrics (${formatLyricsDate(cached.updated_at)})`, "", false);
+      if (forceRefresh) toast("Offline — using saved lyrics");
     } else {
-      renderLyricsPaneState(song, null, "", "Offline — connect once to load mirrored lyrics.");
+      renderLyricsPaneState(song, null, "Offline — lyrics not cached yet. Connect once & tap ↻ Refresh.", "", false);
     }
   }
 }
@@ -5071,6 +5383,10 @@ function buildQuickEditDrawerHtml(s, ctx) {
   const lpVal = String(s.last_practiced || "").trim();
   const cls = ctx === "modal" ? "qe-drawer qe-modal-drawer" : "qe-drawer qe-card-drawer";
   const closeFn = ctx === "modal" ? "closeModalQuickEdit()" : "closeCardQuickEdit()";
+  const allEvs = getAllEventTags();
+  const evOpts = `<option value="">+ Pick existing event…</option>` +
+    allEvs.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("");
+
   return `
     <div class="${cls}" onclick="event.stopPropagation()">
       <div class="qe-head">
@@ -5088,9 +5404,17 @@ function buildQuickEditDrawerHtml(s, ctx) {
         <div><span class="qe-lbl">Stage Status</span>${selHtml(`qe_stage_${ctx}`, s.stage_status, getLov("Stage Status"))}</div>
         <div><span class="qe-lbl">Reel Status</span>${selHtml(`qe_reel_${ctx}`, s.reel_status, getLov("Reel Status"))}</div>
       </div>
+      <div class="qe-grid-2">
+        <div><span class="qe-lbl">Track Status</span>${selHtml(`qe_track_${ctx}`, s.track_status, getLov("Track Status"))}</div>
+        <div><span class="qe-lbl">Set Slot</span>${selHtml(`qe_slot_${ctx}`, s.set_slot, getLov("Set Slot"))}</div>
+      </div>
       <div>
-        <span class="qe-lbl">Track Status</span>
-        ${selHtml(`qe_track_${ctx}`, s.track_status, getLov("Track Status"))}
+        <span class="qe-lbl">Events / Gigs</span>
+        <div id="qe_events_${ctx}" class="qe-tags-list"></div>
+        <div class="qe-ev-row">
+          <select id="qe_ev_sel_${ctx}" onchange="addQuickEventFromSelect('${ctx}', this)">${evOpts}</select>
+          <input id="qe_ev_in_${ctx}" type="text" placeholder="Or new event..." onkeydown="onQuickEventKeydown(event,'${ctx}')">
+        </div>
       </div>
       <div>
         <span class="qe-lbl">Custom Tags / Memories</span>
@@ -5105,6 +5429,51 @@ function buildQuickEditDrawerHtml(s, ctx) {
         <button type="button" id="qe_save_${ctx}" class="btn btn-sm btn-gold" onclick="saveQuickEdit('${esc(s.song_id)}','${ctx}')">Save</button>
       </div>
     </div>`;
+}
+
+function renderQuickEditEvents(ctx) {
+  const el = document.getElementById(`qe_events_${ctx}`);
+  if (!el) return;
+  const evs = STATE.quickEditEvents[ctx] || [];
+  el.innerHTML = evs.map((ev, idx) =>
+    `<span class="tag-pill-rem"><span>${esc(ev)}</span><button type="button" class="tag-pill-x" onclick="removeQuickEvent('${ctx}',${idx})" aria-label="Remove ${esc(ev)}">×</button></span>`
+  ).join("");
+}
+
+function addQuickEventFromSelect(ctx, selEl) {
+  if (!selEl || !selEl.value) return;
+  const val = selEl.value.trim();
+  selEl.value = "";
+  const cur = STATE.quickEditEvents[ctx] || [];
+  if (val && !cur.some(x => x.toLowerCase() === val.toLowerCase())) cur.push(val);
+  STATE.quickEditEvents[ctx] = cur;
+  renderQuickEditEvents(ctx);
+}
+
+function addQuickEventFromInput(ctx) {
+  const inp = document.getElementById(`qe_ev_in_${ctx}`);
+  if (!inp) return;
+  const incoming = parseEventTags(inp.value);
+  inp.value = "";
+  if (!incoming.length) return;
+  const cur = STATE.quickEditEvents[ctx] || [];
+  incoming.forEach(t => { if (!cur.some(x => x.toLowerCase() === t.toLowerCase())) cur.push(t); });
+  STATE.quickEditEvents[ctx] = cur;
+  renderQuickEditEvents(ctx);
+}
+
+function removeQuickEvent(ctx, idx) {
+  const cur = STATE.quickEditEvents[ctx] || [];
+  cur.splice(idx, 1);
+  STATE.quickEditEvents[ctx] = cur;
+  renderQuickEditEvents(ctx);
+}
+
+function onQuickEventKeydown(ev, ctx) {
+  if (ev.key === "Enter" || ev.key === ",") {
+    ev.preventDefault();
+    addQuickEventFromInput(ctx);
+  }
 }
 
 function renderQuickEditTags(ctx) {
@@ -5162,6 +5531,7 @@ function closeCardQuickEdit() {
   document.querySelectorAll(".qe-slot").forEach(el => { if (el.innerHTML) el.innerHTML = ""; });
   STATE.quickEditSongId = null;
   STATE.quickEditTags.card = [];
+  STATE.quickEditEvents.card = [];
 }
 
 function toggleCardQuickEdit(songId, btnEl) {
@@ -5175,7 +5545,9 @@ function toggleCardQuickEdit(songId, btnEl) {
   if (!slot) return;
   STATE.quickEditSongId = songId;
   STATE.quickEditTags.card = parseEventTags(s.custom_tags);
+  STATE.quickEditEvents.card = parseEventTags(s.events);
   slot.innerHTML = buildQuickEditDrawerHtml(s, "card");
+  renderQuickEditEvents("card");
   renderQuickEditTags("card");
 }
 
@@ -5184,6 +5556,7 @@ function closeModalQuickEdit() {
   if (el) { el.classList.add("hidden"); el.innerHTML = ""; }
   STATE.modalQuickEditOpen = false;
   STATE.quickEditTags.modal = [];
+  STATE.quickEditEvents.modal = [];
 }
 
 function toggleModalQuickEdit() {
@@ -5200,8 +5573,10 @@ function toggleModalQuickEdit() {
   }
   STATE.modalQuickEditOpen = true;
   STATE.quickEditTags.modal = parseEventTags(s.custom_tags);
+  STATE.quickEditEvents.modal = parseEventTags(s.events);
   el.innerHTML = buildQuickEditDrawerHtml(s, "modal");
   el.classList.remove("hidden");
+  renderQuickEditEvents("modal");
   renderQuickEditTags("modal");
   const bodyEl = document.getElementById("songModalBody");
   if (bodyEl) bodyEl.scrollTop = 0;
@@ -5217,6 +5592,8 @@ async function saveQuickEdit(songId, ctx) {
   const stageEl = document.getElementById(`qe_stage_${ctx}`);
   const reelEl = document.getElementById(`qe_reel_${ctx}`);
   const trackEl = document.getElementById(`qe_track_${ctx}`);
+  const slotEl = document.getElementById(`qe_slot_${ctx}`);
+  const evInp = document.getElementById(`qe_ev_in_${ctx}`);
   const tagInp = document.getElementById(`qe_tag_in_${ctx}`);
 
   const dateVal = dateEl ? dateEl.value.trim() : (prevSong.last_practiced || "");
@@ -5227,6 +5604,13 @@ async function saveQuickEdit(songId, ctx) {
     }
     toast("Last Practiced cannot be a future date", true);
     return;
+  }
+
+  const mergedEvents = [...(STATE.quickEditEvents[ctx] || [])];
+  if (evInp && evInp.value.trim()) {
+    parseEventTags(evInp.value).forEach(t => {
+      if (!mergedEvents.some(x => x.toLowerCase() === t.toLowerCase())) mergedEvents.push(t);
+    });
   }
 
   const mergedTags = [...(STATE.quickEditTags[ctx] || [])];
@@ -5241,6 +5625,8 @@ async function saveQuickEdit(songId, ctx) {
     stage_status: stageEl ? stageEl.value.trim() : (prevSong.stage_status || ""),
     reel_status: reelEl ? reelEl.value.trim() : (prevSong.reel_status || ""),
     track_status: trackEl ? trackEl.value.trim() : (prevSong.track_status || ""),
+    set_slot: slotEl ? slotEl.value.trim() : (prevSong.set_slot || ""),
+    events: mergedEvents.join(", "),
     custom_tags: mergedTags.join(", ")
   };
 
@@ -5536,6 +5922,7 @@ async function submitCaptureSong(ev, force, addAnother) {
         });
         if (lRes && lRes.ok) {
           STATE.lyricsIdSet.add(res.song.song_id);
+          if (lRes.content_hash) STATE.lyricsHashMap[res.song.song_id] = lRes.content_hash;
           STATE.lyricsIdsLoaded = true;
           await saveSnapshotToIdb();
           await idbPutLyrics({
@@ -6017,7 +6404,7 @@ async function copyClientWhatsApp() {
     const tagStr = extras.filter(Boolean).join(" • ");
     lines.push(`${i + 1}. ${s.title}${tagStr ? ` (${tagStr})` : ""}`);
   });
-  lines.push("", "— Nambik Music (@nambik.music)");
+  lines.push("", "— Nambik Music (@NambikMusic)");
 
   const out = lines.join("\n");
   try {
@@ -6089,7 +6476,7 @@ function printClientPdf() {
     <div class="cp-head">
       <h1 class="cp-title">${esc(title)}</h1>
       <div class="cp-meta-right">
-        <div class="cp-brand">Nambik Music • @nambik.music</div>
+        <div class="cp-brand">Nambik Music • @NambikMusic</div>
         <div class="cp-date">${esc(dateOnly)}</div>
       </div>
     </div>
