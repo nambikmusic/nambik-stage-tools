@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.10 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.11 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -1005,6 +1005,87 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 }
 .ev-actions-grid .act-btn { height: 34px; font-size: 10.8px; }
 
+
+/* Sets & Medleys — Compact Numbered List + Mini Play Picker + Sequence Editor */
+.set-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.set-songs-wrap {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.set-song-item {
+  border-bottom: 1px solid rgba(38,51,77,0.55); display: flex; flex-direction: column;
+}
+.set-song-item:last-child { border-bottom: none; }
+.set-song-row {
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px; min-width: 0;
+}
+.set-song-row:hover { background: rgba(255,255,255,0.03); }
+.set-song-num {
+  width: 20px; color: var(--gold); font-weight: 800; font-size: 11px; text-align: right; flex-shrink: 0;
+}
+.set-song-main {
+  flex: 1; min-width: 0; cursor: pointer; display: flex; flex-direction: column; gap: 1px;
+}
+.set-song-title {
+  font-size: 12.6px; font-weight: 700; color: #f8fafc; line-height: 1.32;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.set-song-main:hover .set-song-title { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.set-song-meta {
+  font-size: 10.4px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.set-play-mini {
+  width: 28px; height: 28px; padding: 0; border-radius: 7px; flex-shrink: 0;
+  border: 1px solid #41577d; background: #1e2940; color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, transform 0.1s;
+}
+.set-play-mini .ico { width: 13.5px; height: 13.5px; }
+.set-play-mini:active { transform: scale(0.94); }
+.set-play-mini.act-green { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.45); }
+.set-play-mini.act-rose { background: var(--rose-dim); color: var(--rose); border-color: rgba(253,164,175,0.45); }
+.set-play-mini.play-open { border-color: var(--gold); box-shadow: 0 0 0 1.5px rgba(245,185,66,0.45); }
+.set-play-slot { padding: 0 8px 7px; }
+.set-play-slot:empty { display: none; padding: 0; }
+.set-play-slot .play-picker-bar { border-top: none; margin-top: 0; padding-top: 2px; }
+.set-play-slot .play-picker-bar .act-btn { height: 32px; font-size: 11.2px; }
+.set-trans-box {
+  background: rgba(245,185,66,0.06); border: 1px solid rgba(245,185,66,0.25);
+  border-radius: 8px; padding: 6px 9px; font-size: 11.4px; color: #e2e8f0; line-height: 1.4;
+}
+.set-seq-editor {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+  overflow: hidden; margin-top: 6px;
+}
+.set-seq-row {
+  display: flex; align-items: center; gap: 6px; padding: 7px 8px;
+  border-bottom: 1px solid rgba(38,51,77,0.55); font-size: 12px;
+}
+.set-seq-row:last-child { border-bottom: none; }
+.set-seq-btns { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.set-seq-btn {
+  width: 26px; height: 26px; padding: 0; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text); font-size: 12px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.set-seq-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.set-seq-btn.del { color: var(--rose); border-color: rgba(253,164,175,0.4); background: var(--rose-dim); }
+.set-quick-add-list {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px;
+  max-height: 155px; overflow-y: auto; margin-top: 5px;
+}
+.set-quick-add-opt {
+  width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+  font-family: var(--font); font-size: 11.8px; padding: 7px 9px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(38,51,77,0.45);
+}
+.set-quick-add-opt:last-child { border-bottom: none; }
+.set-quick-add-opt:hover { background: var(--bg-hover); }
+
 /* Bulk Intake Preview & Mode Switch */
 .cap-mode-tabs {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
@@ -1259,7 +1340,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.10</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.11</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1294,7 +1375,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.10</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.11</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1442,6 +1523,8 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
           <select id="bulkActionType" onchange="onBulkActionChange()" aria-label="Bulk Action Type">
             <option value="add_event">+ Add Event</option>
             <option value="remove_event">− Remove Event</option>
+            <option value="add_to_set">+ Add to Set / Medley</option>
+            <option value="remove_from_set">− Remove from Set / Medley</option>
             <option value="add_tag">+ Add Custom Tag</option>
             <option value="remove_tag">− Remove Custom Tag</option>
             <option value="stage_status">Set Stage Status</option>
@@ -1544,6 +1627,31 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     </section>
 
     <section id="tab-sets" class="hidden">
+      <div class="panel">
+        <div class="panel-hdr-row">
+          <h3>Sets &amp; Medleys Builder</h3>
+          <div class="panel-ctrl-row">
+            <button type="button" class="btn btn-sm btn-gold" onclick="openSetModal('')">+ New Set / Medley</button>
+          </div>
+        </div>
+        <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Build ordered medleys &amp; live sets, test YouTube/Karaoke transitions inline, pick songs from your catalog, and export client setlists.</p>
+        <div class="ev-search-row" style="margin-bottom:0;">
+          <div class="search-input-box">
+            <input id="setSearch" type="search" placeholder="Search set title, ID, key, taal, bhaava, or song..." autocomplete="off" oninput="onSetSearchInput()" onsearch="onSetSearchInput()">
+            <button id="setClearBtn" type="button" class="search-clr hidden" onclick="clearSetSearch()" title="Clear" aria-label="Clear set search">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <select id="setTypeFilter" onchange="renderSets()" aria-label="Filter by compilation type">
+            <option value="">All Types</option>
+            <option value="Medley">Medley</option>
+            <option value="Live-Set">Live-Set</option>
+            <option value="Mashup">Mashup</option>
+            <option value="Theme-Block">Theme-Block</option>
+            <option value="Tribute-Set">Tribute-Set</option>
+          </select>
+        </div>
+      </div>
       <div id="setsGrid" class="cards-grid"></div>
     </section>
 
@@ -1759,6 +1867,88 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="modal-footer-right">
           <button type="button" class="btn" onclick="closeModal('scheduleModal')">Cancel</button>
           <button type="button" class="btn btn-gold" onclick="saveScheduleItem()">Commit Plan Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="setModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('setModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <div style="min-width:0;flex:1;">
+        <div id="smCompId" class="card-id">NEW SET / MEDLEY</div>
+        <h2 id="smHeading">Create Set / Medley</h2>
+      </div>
+      <button type="button" class="modal-close" onclick="closeModal('setModal')" aria-label="Close">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="setModalBody">
+      <div class="grid-2">
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Set / Medley Title *</label>
+          <input id="smTitle" placeholder="e.g., SPB Romantic 90s Medley (C#)">
+        </div>
+        <div>
+          <label class="fld-lbl">Type</label>
+          <select id="smType">
+            <option value="Medley">Medley</option>
+            <option value="Live-Set">Live-Set</option>
+            <option value="Mashup">Mashup</option>
+            <option value="Theme-Block">Theme-Block</option>
+            <option value="Tribute-Set">Tribute-Set</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-lbl">Status</label>
+          <select id="smStatus">
+            <option value="1-Concept">1-Concept</option>
+            <option value="2-Arranging">2-Arranging</option>
+            <option value="3-Rehearsing">3-Rehearsing</option>
+            <option value="4-Stage Ready">4-Stage Ready</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-lbl">Root Key</label>
+          <select id="smRootKey"></select>
+        </div>
+        <div>
+          <label class="fld-lbl">Taal / Groove</label>
+          <input id="smTaal" placeholder="e.g., Keherwa -> Dadra">
+        </div>
+        <div>
+          <label class="fld-lbl">BPM Arc</label>
+          <input id="smBpmArc" placeholder="e.g., 92 -> 108 -> 124">
+        </div>
+        <div>
+          <label class="fld-lbl">Est. Duration (min)</label>
+          <input id="smDur" type="number" step="0.5" inputmode="decimal" placeholder="e.g., 14">
+        </div>
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Bhaava / Rasa</label>
+          <input id="smBhaava" placeholder="e.g., Soulful -> Uplifting Singalong">
+        </div>
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Transition Notes (Bridges, Chords &amp; Cues)</label>
+          <textarea id="smNotes" rows="3" placeholder="e.g., Song 1 fades on Pa -> drop into Song 2 Pallavi on Sam..."></textarea>
+        </div>
+        <div style="grid-column:1/-1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+            <label class="fld-lbl" style="margin:0;">Ordered Song Sequence (<span id="smSeqCount">0</span>)</label>
+            <button type="button" class="btn btn-sm btn-blue" onclick="autoCalcSetMetrics()">Auto-Calc Min &amp; BPM</button>
+          </div>
+          <input id="smSongSearch" type="search" placeholder="Quick-add song by title, ID, singer, key..." autocomplete="off" oninput="renderSetModalQuickAdd()">
+          <div id="smQuickAddList" class="set-quick-add-list hidden"></div>
+          <div id="smSeqList" class="set-seq-editor"></div>
+        </div>
+      </div>
+      <div class="modal-footer-actions">
+        <button type="button" id="btnDeleteSet" class="btn btn-rose hidden" onclick="deleteActiveSet()">Delete</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-blue" id="btnSaveAndPickSet" onclick="saveSetModal(true)">Save &amp; Pick Songs</button>
+          <button type="button" class="btn btn-gold" id="btnSaveSet" onclick="saveSetModal(false)">Save Set</button>
         </div>
       </div>
     </div>
@@ -1983,6 +2173,10 @@ let STATE = {
   tagEditors: { e: [], c: [], b: [], ve: [], vc: [], te: [], tc: [] },
   expandedEvents: new Set(),
   eventCardFilters: {},
+  collapsedSets: new Set(),
+  setPlayKey: null,
+  editingSetId: "",
+  setEditorSeq: [],
   bulkItems: [],
   activeLyricsRec: null,
   lyricsReqSeq: 0,
@@ -2686,6 +2880,10 @@ function lockApp(wipeHash) {
   STATE.bulkTargetPreset = "";
   STATE.expandedEvents.clear();
   STATE.eventCardFilters = {};
+  STATE.collapsedSets.clear();
+  STATE.setPlayKey = null;
+  STATE.editingSetId = "";
+  STATE.setEditorSeq = [];
   const errEl = document.getElementById("pinErr");
   if (errEl) errEl.textContent = "";
   setSessionPin("");
@@ -3434,6 +3632,14 @@ function buildSongCardHtml(s) {
     } else if (STATE.bulkActionType === "add_tag" || STATE.bulkActionType === "remove_tag") {
       const targetTag = getBulkActionValue();
       if (targetTag && songHasCustomTag(s, targetTag)) hintTag = ` • #${targetTag}`;
+    } else if (STATE.bulkActionType === "add_to_set" || STATE.bulkActionType === "remove_from_set") {
+      const targetSet = getBulkActionValue();
+      const comp = STATE.compilations.find(c => c.compilation_id === targetSet || String(c.title || "").trim().toLowerCase() === String(targetSet || "").trim().toLowerCase());
+      if (comp) {
+        const seq = parseSetSequence(comp.song_sequence);
+        const pos = seq.indexOf(s.song_id);
+        if (pos >= 0) hintTag = ` • #${pos + 1} in ${comp.compilation_id}`;
+      }
     }
     const btnCls = isSel ? "staged-add" : (hintTag ? "in-event" : "");
     if (isSel) pickCls = " pick-staged-add";
@@ -3516,6 +3722,14 @@ function buildCompactSongRowHtml(s) {
   if (s.set_slot) metaParts.push(esc(s.set_slot));
   if (s.sync_status === "pending_sync" || s.sync_status === "new_card") {
     metaParts.push(`<span class="lr-pend">${esc(s.sync_status)}</span>`);
+  }
+  if (STATE.pickMode && (STATE.bulkActionType === "add_to_set" || STATE.bulkActionType === "remove_from_set")) {
+    const tVal = getBulkActionValue();
+    const comp = STATE.compilations.find(c => c.compilation_id === tVal || String(c.title || "").trim().toLowerCase() === String(tVal || "").trim().toLowerCase());
+    if (comp) {
+      const pos = parseSetSequence(comp.song_sequence).indexOf(s.song_id);
+      if (pos >= 0) metaParts.push(`<span class="lr-ready">#${pos + 1} in ${esc(comp.compilation_id)}</span>`);
+    }
   }
 
   let extraHtml = "";
@@ -4036,6 +4250,23 @@ function renderBulkValueControl(presetVal) {
       ? `<option value="">— Choose Event to Remove —</option>` + evs.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("")
       : `<option value="">No events tagged yet</option>`;
     wrap.innerHTML = `<select id="bulkValSelect" onchange="onBulkValInputChange('select')">${opts}</select>`;
+  } else if (act === "add_to_set") {
+    const sets = STATE.compilations || [];
+    const opts = `<option value="">— Existing Set / Medley —</option>` +
+      sets.map(c => {
+        const cnt = parseSetSequence(c.song_sequence).length;
+        return `<option value="${esc(c.compilation_id)}" ${c.compilation_id === pre ? "selected" : ""}>${esc(c.compilation_id)} — ${esc(c.title)} (${cnt})</option>`;
+      }).join("");
+    const typedPre = (pre && !sets.some(c => c.compilation_id === pre)) ? pre : "";
+    wrap.innerHTML = `
+      <select id="bulkValSelect" onchange="onBulkValInputChange('select')">${opts}</select>
+      <input id="bulkValText" type="text" placeholder="Or type new medley title..." value="${esc(typedPre)}" oninput="onBulkValInputChange('text')">`;
+  } else if (act === "remove_from_set") {
+    const sets = STATE.compilations || [];
+    const opts = sets.length
+      ? `<option value="">— Choose Set / Medley —</option>` + sets.map(c => `<option value="${esc(c.compilation_id)}" ${c.compilation_id === pre ? "selected" : ""}>${esc(c.compilation_id)} — ${esc(c.title)} (${parseSetSequence(c.song_sequence).length})</option>`).join("")
+      : `<option value="">No sets or medleys yet</option>`;
+    wrap.innerHTML = `<select id="bulkValSelect" onchange="onBulkValInputChange('select')">${opts}</select>`;
   } else if (act === "add_tag") {
     const tags = getAllCustomTags();
     const opts = `<option value="">— Existing Tag —</option>` +
@@ -4236,6 +4467,11 @@ async function applyBulkAction() {
     const dEl = document.getElementById("bulkValDate");
     if (dEl) { dEl.classList.add("input-invalid"); dEl.focus(); }
     toast("Last Practiced cannot be a future date", true);
+    return;
+  }
+
+  if (act === "add_to_set" || act === "remove_from_set") {
+    await applyBulkSetAction(act, val, ids);
     return;
   }
 
@@ -4627,28 +4863,501 @@ async function deletePlanItem(planId) {
   }
 }
 
+
+function parseSetSequence(seqStr) {
+  return String(seqStr || "").split(/\s*->\s*|\s*,\s*/).map(x => x.trim()).filter(Boolean);
+}
+
+function calcSequenceStats(ids) {
+  let mins = 0, ready = 0;
+  const bpms = [];
+  const songs = [];
+  for (let i = 0; i < ids.length; i++) {
+    const s = STATE.songs.find(x => x.song_id === ids[i]);
+    if (s) {
+      songs.push(s);
+      if (s.stage_status === "5-Stage Ready") ready++;
+      const d = parseFloat(s.duration_min);
+      mins += (!Number.isNaN(d) && d > 0 && d < 45) ? d : 4.5;
+      const b = parseInt(s.bpm, 10);
+      if (!Number.isNaN(b) && b > 20 && b < 300) bpms.push(b);
+    } else {
+      mins += 4.5;
+    }
+  }
+  return {
+    songs,
+    ready,
+    count: ids.length,
+    mins: Math.round(mins),
+    bpmArc: bpms.length ? bpms.join(" -> ") : ""
+  };
+}
+
+function onSetSearchInput() {
+  const inp = document.getElementById("setSearch");
+  const clr = document.getElementById("setClearBtn");
+  if (clr) clr.classList.toggle("hidden", !(inp && inp.value));
+  renderSets();
+}
+
+function clearSetSearch() {
+  const inp = document.getElementById("setSearch");
+  if (inp) inp.value = "";
+  const clr = document.getElementById("setClearBtn");
+  if (clr) clr.classList.add("hidden");
+  renderSets();
+}
+
+function closeSetPlayPicker() {
+  document.querySelectorAll(".set-play-slot").forEach(el => { if (el.innerHTML) el.innerHTML = ""; });
+  document.querySelectorAll(".set-play-mini.play-open").forEach(b => b.classList.remove("play-open"));
+  STATE.setPlayKey = null;
+}
+
+function toggleSetSongPlayPicker(compId, songId, btnEl) {
+  const key = `${compId}::${songId}`;
+  const wasSame = STATE.setPlayKey === key;
+  closeSetPlayPicker();
+  if (wasSame) return;
+  const s = STATE.songs.find(x => x.song_id === songId);
+  if (!s || !btnEl) return;
+  const item = btnEl.closest(".set-song-item");
+  const slot = item ? item.querySelector(".set-play-slot") : null;
+  if (!slot) return;
+  STATE.setPlayKey = key;
+  btnEl.classList.add("play-open");
+  slot.innerHTML = buildPlayPickerBarHtml(s);
+}
+
+function toggleSetCardExpand(compId) {
+  closeSetPlayPicker();
+  if (STATE.collapsedSets.has(compId)) STATE.collapsedSets.delete(compId);
+  else STATE.collapsedSets.add(compId);
+  renderSets();
+}
+
+function startPickForSet(compId) {
+  STATE.eventUnlearnedOnly = false;
+  STATE.repPage = 1;
+  closeCardQuickEdit();
+  closeRowPlayPicker();
+  STATE.pickMode = true;
+  STATE.bulkSelectedIds.clear();
+  STATE.bulkActionType = "add_to_set";
+  STATE.bulkTargetPreset = compId || "";
+  const actSel = document.getElementById("bulkActionType");
+  if (actSel) actSel.value = "add_to_set";
+  switchTab("repertoire");
+  renderBulkValueControl(compId || "");
+  updatePickBarUi();
+  renderRepertoire();
+  const bar = document.getElementById("pickEventBar");
+  if (bar) setTimeout(() => bar.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+  const comp = STATE.compilations.find(c => c.compilation_id === compId);
+  toast(comp ? `Pick songs in order to append into "${comp.title}"` : "Select songs & pick a Set / Medley");
+}
+
+function exportSetDirect(compId) {
+  const comp = STATE.compilations.find(c => c.compilation_id === compId);
+  if (!comp) return;
+  const ids = parseSetSequence(comp.song_sequence);
+  const orderedSongs = ids.map(id => STATE.songs.find(x => x.song_id === id)).filter(Boolean);
+  if (!orderedSongs.length) {
+    toast("Add songs to this set first before exporting", true);
+    return;
+  }
+  openExportModal(orderedSongs, `Nambik Live — ${comp.title}`);
+}
+
+async function applyBulkSetAction(act, val, ids) {
+  const applyBtn = document.getElementById("btnApplyPick");
+  const sumEl = document.getElementById("pickStagedSummary");
+  if (applyBtn) applyBtn.disabled = true;
+  if (sumEl) sumEl.textContent = "Saving set…";
+
+  const existing = STATE.compilations.find(c => c.compilation_id === val || String(c.title || "").trim().toLowerCase() === String(val || "").trim().toLowerCase());
+  let payload;
+  if (existing) {
+    const curSeq = parseSetSequence(existing.song_sequence);
+    let nextSeq;
+    if (act === "add_to_set") {
+      nextSeq = curSeq.slice();
+      ids.forEach(id => { if (!nextSeq.includes(id)) nextSeq.push(id); });
+      if (nextSeq.length === curSeq.length) {
+        toast("All selected songs are already in this Set / Medley");
+        updatePickBarUi();
+        return;
+      }
+    } else {
+      const remSet = new Set(ids);
+      nextSeq = curSeq.filter(id => !remSet.has(id));
+      if (nextSeq.length === curSeq.length) {
+        toast("None of the selected songs were in this Set / Medley");
+        updatePickBarUi();
+        return;
+      }
+    }
+    const stats = calcSequenceStats(nextSeq);
+    payload = Object.assign({}, existing, {
+      song_sequence: nextSeq.join(" -> "),
+      est_duration_min: stats.mins || existing.est_duration_min || "",
+      bpm_arc: existing.bpm_arc || stats.bpmArc
+    });
+  } else {
+    if (act === "remove_from_set") {
+      toast("Choose an existing Set / Medley to remove from", true);
+      updatePickBarUi();
+      return;
+    }
+    const stats = calcSequenceStats(ids);
+    payload = {
+      title: val,
+      compilation_type: "Medley",
+      root_key: "C# Major",
+      taal: "",
+      est_duration_min: stats.mins || "",
+      bhaava_rasa: "",
+      status: "1-Concept",
+      bpm_arc: stats.bpmArc,
+      song_sequence: ids.join(" -> "),
+      transition_notes: ""
+    };
+  }
+
+  try {
+    const res = await postBridge("upsertCompilation", { payload });
+    if (!res || !res.ok || !res.item) {
+      const errMsg = (res && res.error) || "Save failed";
+      if (/Unknown POST action/i.test(errMsg)) {
+        throw new Error("Deploy Bridge v3.3.6 patch (upsertCompilation) first");
+      }
+      throw new Error(errMsg);
+    }
+    const saved = res.item;
+    const idx = STATE.compilations.findIndex(c => c.compilation_id === saved.compilation_id);
+    if (idx >= 0) STATE.compilations[idx] = saved;
+    else STATE.compilations.push(saved);
+
+    STATE.bulkSelectedIds.clear();
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    renderBulkValueControl(saved.compilation_id);
+    updatePickBarUi();
+    toast(`${act === "add_to_set" ? "Updated" : "Removed from"} "${saved.title}" (${parseSetSequence(saved.song_sequence).length} songs)`);
+  } catch (e) {
+    toast("Set update failed: " + e.message, true);
+    updatePickBarUi();
+  }
+}
+
 function renderSets() {
-  document.getElementById("setsGrid").innerHTML = STATE.compilations.length
-    ? STATE.compilations.map(c => {
-      const ids = String(c.song_sequence || "").split("->").map(x => x.trim()).filter(Boolean);
-      const idPills = ids.map(id => `<button type="button" class="btn btn-sm" onclick="openSongModal('${esc(id)}','read')">${esc(id)}</button>`).join(" ");
-      return `
-      <article class="card">
-        <div class="card-id">${esc(c.compilation_id)} • ${esc(c.compilation_type)}</div>
-        <div class="card-title">${esc(c.title)}</div>
+  const grid = document.getElementById("setsGrid");
+  if (!grid) return;
+  STATE.setPlayKey = null;
+
+  const qRaw = (document.getElementById("setSearch") || {}).value || "";
+  const q = normSearch(qRaw);
+  const typeFilt = (document.getElementById("setTypeFilter") || {}).value || "";
+
+  const list = STATE.compilations.filter(c => {
+    if (typeFilt && String(c.compilation_type || "").toLowerCase() !== typeFilt.toLowerCase()) return false;
+    if (!q) return true;
+    const ids = parseSetSequence(c.song_sequence);
+    const songTitles = ids.map(id => {
+      const s = STATE.songs.find(x => x.song_id === id);
+      return s ? `${s.song_id} ${s.title}` : id;
+    }).join(" ");
+    const hay = normSearch([c.compilation_id, c.title, c.compilation_type, c.root_key, c.taal, c.bhaava_rasa, c.status, c.bpm_arc, c.transition_notes, songTitles].join(" "));
+    return hay.includes(q);
+  });
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;padding:24px 14px;">
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${STATE.compilations.length ? "No sets or medleys match your filter" : "No sets or medleys created yet"}</div>
+      <div class="small-muted" style="margin-bottom:12px;">Create a Medley or Live-Set and pick songs straight from your catalog.</div>
+      <button type="button" class="btn btn-gold btn-sm" onclick="openSetModal('')">+ New Set / Medley</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(c => {
+    const cid = c.compilation_id || "";
+    const ids = parseSetSequence(c.song_sequence);
+    const stats = calcSequenceStats(ids);
+    const pct = stats.count ? Math.round((stats.ready / stats.count) * 100) : 0;
+    const durShow = c.est_duration_min ? `${c.est_duration_min}m` : (stats.count ? `~${stats.mins}m` : "—");
+    const isCollapsed = STATE.collapsedSets.has(cid);
+
+    let songsBlockHtml = "";
+    if (!isCollapsed) {
+      const rowsHtml = ids.length
+        ? ids.map((id, idx) => {
+            const s = STATE.songs.find(x => x.song_id === id);
+            if (!s) {
+              return `<div class="set-song-item"><div class="set-song-row">
+                <span class="set-song-num">${idx + 1}.</span>
+                <div class="set-song-main"><div class="set-song-title" style="color:var(--muted);">${esc(id)}</div><div class="set-song-meta">Not found in catalog</div></div>
+              </div></div>`;
+            }
+            const hasPlay = Boolean(safeHttpUrl(s.ref_link) || safeHttpUrl(s.karaoke_link));
+            const playCls = hasPlay ? "act-green" : "act-rose";
+            const playTitle = hasPlay ? "Play YouTube / Karaoke" : "Find YouTube / Karaoke";
+            const metaBits = [];
+            if (s.my_key) metaBits.push(esc(s.my_key));
+            if (s.bpm) metaBits.push(`${esc(s.bpm)} BPM`);
+            if (s.stage_status === "5-Stage Ready") metaBits.push('<span style="color:var(--green);font-weight:700;">✓ Ready</span>');
+            else if (s.stage_status) metaBits.push(esc(s.stage_status));
+            return `<div class="set-song-item">
+              <div class="set-song-row">
+                <span class="set-song-num">${idx + 1}.</span>
+                <div class="set-song-main" onclick="openSongModal('${esc(s.song_id)}','read')">
+                  <div class="set-song-title">${esc(s.title)}</div>
+                  <div class="set-song-meta">${metaBits.join(" • ") || esc(s.song_id)}</div>
+                </div>
+                <button type="button" class="set-play-mini ${playCls}" onclick="event.stopPropagation();toggleSetSongPlayPicker('${esc(cid)}','${esc(s.song_id)}',this)" title="${esc(playTitle)}" aria-label="${esc(playTitle)}">${SVG_PLAY}</button>
+              </div>
+              <div class="set-play-slot"></div>
+            </div>`;
+          }).join("")
+        : `<div class="small-muted" style="padding:13px 10px;text-align:center;">No songs sequenced yet — tap <strong>Pick Songs</strong> or <strong>Edit Set</strong>.</div>`;
+      songsBlockHtml = `<div class="set-songs-wrap">${rowsHtml}</div>`;
+    }
+
+    return `
+    <article class="set-card">
+      <div class="ev-card-head-tap" onclick="toggleSetCardExpand('${esc(cid)}')">
+        <div class="card-top-row">
+          <div class="card-id">${esc(cid)} • ${esc(c.compilation_type || "Medley")} • ${stats.count} song${stats.count === 1 ? "" : "s"} • ${esc(durShow)}</div>
+          <div class="card-top-badges">
+            <span class="ev-top-pill ${pct === 100 && stats.count ? "b-stage-ready" : "b-amber"}">${pct}% Ready</span>
+            <span class="ev-top-pill ev-songs-btn ${!isCollapsed ? "is-open" : ""}">${!isCollapsed ? "Hide ▴" : "Songs ▾"}</span>
+          </div>
+        </div>
+        <div class="card-title" style="padding:0;margin:0;">${esc(c.title)}</div>
         <div class="badges">
           <span class="badge b-key">${esc(c.root_key || "C#")}</span>
-          <span class="badge">${esc(c.taal || "—")} • ${esc(c.est_duration_min || "—")}m</span>
-          <span class="badge b-reel">${esc(c.bhaava_rasa || "—")}</span>
+          ${c.taal ? `<span class="badge">${esc(c.taal)}</span>` : ""}
+          ${c.bpm_arc ? `<span class="badge">BPM: ${esc(c.bpm_arc)}</span>` : ""}
+          ${c.bhaava_rasa ? `<span class="badge b-vibe">${esc(c.bhaava_rasa)}</span>` : ""}
           <span class="badge">${esc(c.status || "1-Concept")}</span>
         </div>
-        <div class="small-muted"><strong>BPM Arc:</strong> ${esc(c.bpm_arc || "—")}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0;">${idPills}</div>
-        <div class="small-muted"><strong>Transitions:</strong> ${esc(c.transition_notes || "—")}</div>
-      </article>`;
-    }).join("")
-    : `<div class="panel" style="grid-column:1/-1;text-align:center;">No compilations or medleys yet.</div>`;
+        <div class="ev-prog-track"><div class="ev-prog-fill" style="width:${pct}%;"></div></div>
+      </div>
+      ${c.transition_notes ? `<div class="set-trans-box"><strong style="color:var(--gold);">Transitions:</strong> ${esc(c.transition_notes)}</div>` : ""}
+      ${songsBlockHtml}
+      <div class="ev-actions-grid">
+        <button type="button" class="act-btn act-teal" onclick="startPickForSet('${esc(cid)}')">Pick Songs</button>
+        <button type="button" class="act-btn act-gold" onclick="openSetModal('${esc(cid)}')">Edit Set</button>
+        <button type="button" class="act-btn act-blue" onclick="exportSetDirect('${esc(cid)}')">Export Client</button>
+      </div>
+    </article>`;
+  }).join("");
 }
+
+function openSetModal(compId) {
+  const comp = compId ? STATE.compilations.find(c => c.compilation_id === compId) : null;
+  STATE.editingSetId = comp ? comp.compilation_id : "";
+  STATE.setEditorSeq = comp ? parseSetSequence(comp.song_sequence) : [];
+
+  document.getElementById("smCompId").textContent = comp ? `${comp.compilation_id} • EDIT SET / MEDLEY` : "NEW SET / MEDLEY";
+  document.getElementById("smHeading").textContent = comp ? comp.title : "Create Set / Medley";
+  document.getElementById("smTitle").value = comp ? (comp.title || "") : "";
+
+  const setOrAddOpt = (selId, val, fallback) => {
+    const el = document.getElementById(selId);
+    if (!el) return;
+    const v = val || fallback;
+    if (v && ![...el.options].some(o => o.value === v)) {
+      el.insertAdjacentHTML("beforeend", `<option value="${esc(v)}">${esc(v)}</option>`);
+    }
+    el.value = v;
+  };
+  const keySel = document.getElementById("smRootKey");
+  if (keySel) {
+    const keys = getLov("My Vocal Key");
+    keySel.innerHTML = keys.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+  }
+  setOrAddOpt("smType", comp ? comp.compilation_type : "", "Medley");
+  setOrAddOpt("smStatus", comp ? comp.status : "", "1-Concept");
+  setOrAddOpt("smRootKey", comp ? comp.root_key : "", "C# Major");
+
+  document.getElementById("smTaal").value = comp ? (comp.taal || "") : "";
+  document.getElementById("smBpmArc").value = comp ? (comp.bpm_arc || "") : "";
+  document.getElementById("smDur").value = comp ? (comp.est_duration_min || "") : "";
+  document.getElementById("smBhaava").value = comp ? (comp.bhaava_rasa || "") : "";
+  document.getElementById("smNotes").value = comp ? (comp.transition_notes || "") : "";
+  document.getElementById("smSongSearch").value = "";
+  document.getElementById("smQuickAddList").classList.add("hidden");
+  document.getElementById("smQuickAddList").innerHTML = "";
+  document.getElementById("btnDeleteSet").classList.toggle("hidden", !comp);
+
+  renderSetModalSequence();
+  openModalById("setModal", "setModalBody");
+}
+
+function renderSetModalSequence() {
+  const el = document.getElementById("smSeqList");
+  const cntEl = document.getElementById("smSeqCount");
+  if (cntEl) cntEl.textContent = String(STATE.setEditorSeq.length);
+  if (!el) return;
+  if (!STATE.setEditorSeq.length) {
+    el.innerHTML = `<div class="small-muted" style="padding:12px 10px;text-align:center;">No songs yet — search above to quick-add, or tap <strong>Save &amp; Pick Songs</strong>.</div>`;
+    return;
+  }
+  el.innerHTML = STATE.setEditorSeq.map((id, i) => {
+    const s = STATE.songs.find(x => x.song_id === id);
+    const title = s ? s.title : id;
+    const sub = s ? `${s.song_id} • ${s.my_key || "—"}${s.bpm ? ` • ${s.bpm} BPM` : ""}` : "Not in catalog";
+    return `<div class="set-seq-row">
+      <span class="set-song-num">${i + 1}.</span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(title)}</div>
+        <div class="small-muted" style="font-size:10.5px;">${esc(sub)}</div>
+      </div>
+      <div class="set-seq-btns">
+        <button type="button" class="set-seq-btn" ${i === 0 ? "disabled" : ""} onclick="moveSetSeqItem(${i},-1)" title="Move up">↑</button>
+        <button type="button" class="set-seq-btn" ${i === STATE.setEditorSeq.length - 1 ? "disabled" : ""} onclick="moveSetSeqItem(${i},1)" title="Move down">↓</button>
+        <button type="button" class="set-seq-btn del" onclick="removeSetSeqItem(${i})" title="Remove">×</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function moveSetSeqItem(idx, dir) {
+  const nextIdx = idx + dir;
+  if (nextIdx < 0 || nextIdx >= STATE.setEditorSeq.length) return;
+  const arr = STATE.setEditorSeq;
+  const tmp = arr[idx]; arr[idx] = arr[nextIdx]; arr[nextIdx] = tmp;
+  renderSetModalSequence();
+}
+
+function removeSetSeqItem(idx) {
+  STATE.setEditorSeq.splice(idx, 1);
+  renderSetModalSequence();
+}
+
+function renderSetModalQuickAdd() {
+  const q = normSearch((document.getElementById("smSongSearch") || {}).value || "");
+  const box = document.getElementById("smQuickAddList");
+  if (!box) return;
+  if (q.length < 2) {
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+  const existing = new Set(STATE.setEditorSeq);
+  const hits = STATE.songs.filter(s => !existing.has(s.song_id) && (matchesQuery(s, q) || matchesQueryPhonetic(s, q))).slice(0, 12);
+  box.classList.remove("hidden");
+  box.innerHTML = hits.length
+    ? hits.map(s => `<button type="button" class="set-quick-add-opt" onclick="addSongToSetModal('${esc(s.song_id)}')">
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>+</strong> ${esc(s.title)}</span>
+        <span class="small-muted" style="flex-shrink:0;">${esc(s.my_key || "")}${s.bpm ? ` • ${esc(s.bpm)}` : ""}</span>
+      </button>`).join("")
+    : `<div class="small-muted" style="padding:9px;text-align:center;">No matching unadded songs</div>`;
+}
+
+function addSongToSetModal(songId) {
+  if (!STATE.setEditorSeq.includes(songId)) STATE.setEditorSeq.push(songId);
+  const inp = document.getElementById("smSongSearch");
+  if (inp) inp.value = "";
+  const box = document.getElementById("smQuickAddList");
+  if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+  renderSetModalSequence();
+}
+
+function autoCalcSetMetrics() {
+  if (!STATE.setEditorSeq.length) { toast("Add songs to the sequence first", true); return; }
+  const stats = calcSequenceStats(STATE.setEditorSeq);
+  document.getElementById("smDur").value = String(stats.mins);
+  if (stats.bpmArc) document.getElementById("smBpmArc").value = stats.bpmArc;
+  toast(`Auto-calculated: ~${stats.mins} min${stats.bpmArc ? ` • BPM ${stats.bpmArc}` : ""}`);
+}
+
+async function saveSetModal(openPickerAfter) {
+  const title = document.getElementById("smTitle").value.trim();
+  if (!title) { toast("Enter a Set / Medley title first", true); document.getElementById("smTitle").focus(); return; }
+
+  const stats = calcSequenceStats(STATE.setEditorSeq);
+  const durInput = document.getElementById("smDur").value.trim();
+  const bpmInput = document.getElementById("smBpmArc").value.trim();
+  const payload = {
+    compilation_id: STATE.editingSetId || "",
+    title,
+    compilation_type: document.getElementById("smType").value || "Medley",
+    status: document.getElementById("smStatus").value || "1-Concept",
+    root_key: document.getElementById("smRootKey").value || "C# Major",
+    taal: document.getElementById("smTaal").value.trim(),
+    bpm_arc: bpmInput || stats.bpmArc,
+    est_duration_min: durInput || (STATE.setEditorSeq.length ? String(stats.mins) : ""),
+    bhaava_rasa: document.getElementById("smBhaava").value.trim(),
+    transition_notes: document.getElementById("smNotes").value.trim(),
+    song_sequence: STATE.setEditorSeq.join(" -> ")
+  };
+
+  const b1 = document.getElementById("btnSaveSet");
+  const b2 = document.getElementById("btnSaveAndPickSet");
+  if (b1) { b1.disabled = true; b1.textContent = "Saving…"; }
+  if (b2) b2.disabled = true;
+
+  try {
+    const res = await postBridge("upsertCompilation", { payload });
+    if (!res || !res.ok || !res.item) {
+      const errMsg = (res && res.error) || "Save failed";
+      if (/Unknown POST action/i.test(errMsg)) {
+        throw new Error("Deploy Bridge v3.3.6 patch (upsertCompilation) first");
+      }
+      throw new Error(errMsg);
+    }
+    const saved = res.item;
+    const idx = STATE.compilations.findIndex(c => c.compilation_id === saved.compilation_id);
+    if (idx >= 0) STATE.compilations[idx] = saved;
+    else STATE.compilations.push(saved);
+
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    closeModal("setModal");
+    if (openPickerAfter) {
+      startPickForSet(saved.compilation_id);
+    } else {
+      toast(`Saved ${saved.compilation_id} — ${saved.title}`);
+    }
+  } catch (e) {
+    toast("Set save failed: " + e.message, true);
+  } finally {
+    if (b1) { b1.disabled = false; b1.textContent = "Save Set"; }
+    if (b2) b2.disabled = false;
+  }
+}
+
+async function deleteActiveSet() {
+  const cid = STATE.editingSetId;
+  if (!cid) return;
+  const comp = STATE.compilations.find(c => c.compilation_id === cid);
+  if (!confirm(`Delete "${comp ? comp.title : cid}" from Compilations_Sets? (Your songs in Song_Intake stay untouched.)`)) return;
+  const btn = document.getElementById("btnDeleteSet");
+  if (btn) { btn.disabled = true; btn.textContent = "Deleting…"; }
+  try {
+    const res = await postBridge("deleteCompilation", { compilation_id: cid });
+    if (!res || !res.ok) {
+      const errMsg = (res && res.error) || "Delete failed";
+      if (/Unknown POST action/i.test(errMsg)) {
+        throw new Error("Deploy Bridge v3.3.6 patch (deleteCompilation) first");
+      }
+      throw new Error(errMsg);
+    }
+    STATE.compilations = STATE.compilations.filter(c => c.compilation_id !== cid);
+    STATE.collapsedSets.delete(cid);
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    closeModal("setModal");
+    toast(`Deleted ${cid} from Compilations_Sets`);
+  } catch (e) {
+    toast("Delete failed: " + e.message, true);
+    if (btn) { btn.disabled = false; btn.textContent = "Delete"; }
+  }
+}
+
 
 function renderSyncTab() {
   const conflicts = STATE.songs.filter(s => s.sync_status === "sync_conflict");
@@ -6957,6 +7666,7 @@ function stopDrone() {
 function switchTab(name) {
   closeCardQuickEdit();
   closeRowPlayPicker();
+  closeSetPlayPicker();
   STATE.activeTab = name;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
   const svBtn = document.getElementById("btnSyncVault");
@@ -6987,7 +7697,8 @@ document.addEventListener("keydown", e => {
   const openModal = document.querySelector(".modal-bg:not(.hidden)");
   if (openModal) { closeModal(openModal.id); return; }
   if (STATE.quickEditSongId) { closeCardQuickEdit(); return; }
-  if (STATE.playPickerSongId) { closeRowPlayPicker(); }
+  if (STATE.playPickerSongId) { closeRowPlayPicker(); return; }
+  if (STATE.setPlayKey) { closeSetPlayPicker(); }
 });
 
 if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
