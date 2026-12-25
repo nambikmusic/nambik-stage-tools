@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.8 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.9 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -726,6 +726,11 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .modal-tabs .btn, .modal-tabs a.btn:link, .modal-tabs a.btn:visited { height: 36px; padding: 0 6px; font-size: 12px; width: 100%; }
 .modal-tabs .btn-m-ico { width: 36px; padding: 0; }
+.modal-tabs .btn-m-ico.play-open { border-color: var(--gold); box-shadow: 0 0 0 1.5px rgba(245,185,66,0.45); }
+.m-play-drawer {
+  padding-bottom: 9px; margin-bottom: 6px; border-bottom: 1px solid rgba(52,71,105,0.65); flex-shrink: 0;
+}
+.m-play-drawer .play-picker-bar { border-top: none; margin-top: 0; padding-top: 0; }
 
 .modal-body {
   flex: 1 1 auto; min-height: 0; min-width: 0; overflow-y: auto;
@@ -1251,7 +1256,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.8</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.9</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1286,7 +1291,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.8</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.9</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1587,9 +1592,10 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       <button type="button" id="mtabRead" class="btn btn-sm btn-gold" onclick="setModalMode('read')">Card</button>
       <button type="button" id="mtabEdit" class="btn btn-sm" onclick="setModalMode('edit')">Edit</button>
       <button type="button" id="mtabLyrics" class="btn btn-sm" onclick="setModalMode('lyrics')">Lyrics</button>
-      <a id="mtabYt" class="btn btn-sm btn-m-ico btn-green" href="#" target="_blank" rel="noopener" title="Listen on YouTube" aria-label="Listen on YouTube"><svg class="ico ico-btn" viewBox="0 0 24 24"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/></svg></a>
+      <button type="button" id="mtabYt" class="btn btn-sm btn-m-ico btn-green" onclick="toggleModalPlayPicker()" title="Play YouTube or Karaoke" aria-label="Play YouTube or Karaoke"><svg class="ico ico-btn" viewBox="0 0 24 24"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/></svg></button>
       <button type="button" id="mtabQuick" class="btn btn-sm btn-m-ico btn-smart" onclick="toggleModalQuickEdit()" title="Quick Smart Edit &amp; Riyaaz Log" aria-label="Quick Smart Edit"><svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
     </div>
+    <div id="mPlayDrawer" class="m-play-drawer hidden"></div>
     <div class="modal-body" id="songModalBody">
       <div id="mQuickDrawer" class="hidden"></div>
       <div id="mReadPane"></div>
@@ -1959,6 +1965,7 @@ let STATE = {
   quickEditTags: { card: [], modal: [] },
   quickEditEvents: { card: [], modal: [] },
   modalQuickEditOpen: false,
+  modalPlayOpen: false,
   viewMode: (() => { try { const v = localStorage.getItem(STORAGE_VIEW_MODE); return v === "cards" ? "cards" : "list"; } catch (e) { return "list"; } })(),
   filtersCollapsed: (() => { try { return localStorage.getItem(STORAGE_FILTERS_COLLAPSED) === "1"; } catch (e) { return false; } })(),
   expandedListIds: new Set(),
@@ -2666,6 +2673,7 @@ function lockApp(wipeHash) {
   STATE.quickEditTags = { card: [], modal: [] };
   STATE.quickEditEvents = { card: [], modal: [] };
   STATE.modalQuickEditOpen = false;
+  STATE.modalPlayOpen = false;
   STATE.expandedListIds.clear();
   STATE.eventTabTagFilter = "";
   STATE.undoStack = [];
@@ -3567,21 +3575,9 @@ function toggleRowPlayPicker(songId, btnEl) {
   const slot = card ? card.querySelector(".play-slot") : null;
   if (!slot) return;
 
-  const safeRef = safeHttpUrl(s.ref_link);
-  const safeKaraoke = safeHttpUrl(s.karaoke_link);
-  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
-  const karSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " karaoke");
-
-  const ytLinkHtml = safeRef
-    ? `<a class="act-btn act-green" href="${esc(safeRef)}" target="_blank" rel="noopener">${SVG_PLAY}<span>YouTube ↗</span></a>`
-    : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">${SVG_PLAY}<span>Find YouTube</span></a>`;
-  const karLinkHtml = safeKaraoke
-    ? `<a class="act-btn act-gold" href="${esc(safeKaraoke)}" target="_blank" rel="noopener">${SVG_MIC}<span>Karaoke ↗</span></a>`
-    : `<a class="act-btn act-teal" href="${esc(karSearch)}" target="_blank" rel="noopener">${SVG_MIC}<span>Find Karaoke</span></a>`;
-
   STATE.playPickerSongId = songId;
   btnEl.classList.add("play-open");
-  slot.innerHTML = `<div class="play-picker-bar">${ytLinkHtml}${karLinkHtml}</div>`;
+  slot.innerHTML = buildPlayPickerBarHtml(s);
 }
 
 function renderRepertoire() {
@@ -4718,17 +4714,62 @@ function setModalStatusPill(text, cls) {
   el.textContent = text;
 }
 
+function buildPlayPickerBarHtml(s) {
+  const safeRef = safeHttpUrl(s.ref_link);
+  const safeKaraoke = safeHttpUrl(s.karaoke_link);
+  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
+  const karSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " karaoke");
+  const ytLinkHtml = safeRef
+    ? `<a class="act-btn act-green" href="${esc(safeRef)}" target="_blank" rel="noopener">${SVG_PLAY}<span>YouTube ↗</span></a>`
+    : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">${SVG_PLAY}<span>Find YouTube</span></a>`;
+  const karLinkHtml = safeKaraoke
+    ? `<a class="act-btn act-gold" href="${esc(safeKaraoke)}" target="_blank" rel="noopener">${SVG_MIC}<span>Karaoke ↗</span></a>`
+    : `<a class="act-btn act-teal" href="${esc(karSearch)}" target="_blank" rel="noopener">${SVG_MIC}<span>Find Karaoke</span></a>`;
+  return `<div class="play-picker-bar">${ytLinkHtml}${karLinkHtml}</div>`;
+}
+
+function closeModalPlayPicker() {
+  const el = document.getElementById("mPlayDrawer");
+  if (el) { el.classList.add("hidden"); el.innerHTML = ""; }
+  const btn = document.getElementById("mtabYt");
+  if (btn) btn.classList.remove("play-open");
+  STATE.modalPlayOpen = false;
+}
+
+function toggleModalPlayPicker() {
+  if (STATE.modalPlayOpen) {
+    closeModalPlayPicker();
+    return;
+  }
+  const s = STATE.songs.find(x => x.song_id === STATE.activeSongId);
+  const el = document.getElementById("mPlayDrawer");
+  const btn = document.getElementById("mtabYt");
+  if (!s || !el) return;
+  closeModalQuickEdit();
+  STATE.modalPlayOpen = true;
+  el.innerHTML = buildPlayPickerBarHtml(s);
+  el.classList.remove("hidden");
+  if (btn) btn.classList.add("play-open");
+}
+
 function updateModalTopActions(s) {
   if (!s) return;
   const ytBtn = document.getElementById("mtabYt");
   if (ytBtn) {
     const safeRef = safeHttpUrl(s.ref_link);
-    const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
-    ytBtn.href = safeRef || ytSearch;
-    ytBtn.className = "btn btn-sm btn-m-ico " + (safeRef ? "btn-green" : "btn-rose");
-    ytBtn.title = safeRef ? "Listen on YouTube" : "Find on YouTube";
-    ytBtn.setAttribute("aria-label", ytBtn.title);
+    const safeKaraoke = safeHttpUrl(s.karaoke_link);
+    const hasAnyPlay = Boolean(safeRef || safeKaraoke);
+    const playTitle = (safeRef && safeKaraoke)
+      ? "Play: YouTube & Karaoke saved"
+      : (safeRef ? "Play: YouTube saved (or Find Karaoke)" : (safeKaraoke ? "Play: Karaoke saved (or Find YT)" : "Find YouTube or Karaoke"));
+    ytBtn.className = "btn btn-sm btn-m-ico " + (hasAnyPlay ? "btn-green" : "btn-rose") + (STATE.modalPlayOpen ? " play-open" : "");
+    ytBtn.title = playTitle;
+    ytBtn.setAttribute("aria-label", playTitle);
     ytBtn.innerHTML = SVG_PLAY;
+    if (STATE.modalPlayOpen) {
+      const dr = document.getElementById("mPlayDrawer");
+      if (dr) dr.innerHTML = buildPlayPickerBarHtml(s);
+    }
   }
   const qBtn = document.getElementById("mtabQuick");
   if (qBtn) {
@@ -4748,6 +4789,7 @@ function closeModal(id) {
     STATE.lyricsReqSeq++;
     setModalStatusPill("", "");
     closeModalQuickEdit();
+    closeModalPlayPicker();
   }
   document.getElementById(id).classList.add("hidden");
   syncBodyModalLock();
@@ -4759,6 +4801,7 @@ function openSongModal(songId, mode) {
   closeCardQuickEdit();
   closeRowPlayPicker();
   closeModalQuickEdit();
+  closeModalPlayPicker();
   STATE.activeSongId = songId;
   STATE.activeLyricsRec = null;
   document.getElementById("mSongId").textContent = `${s.song_id} • ${s.language || ""}`;
@@ -5935,6 +5978,7 @@ function toggleModalQuickEdit() {
   const s = STATE.songs.find(x => x.song_id === STATE.activeSongId);
   const el = document.getElementById("mQuickDrawer");
   if (!s || !el) return;
+  closeModalPlayPicker();
   const editPane = document.getElementById("mEditPane");
   if (editPane && !editPane.classList.contains("hidden")) {
     setModalMode("read");

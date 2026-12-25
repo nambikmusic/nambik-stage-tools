@@ -10,7 +10,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik LyricLab v6.7.8 — Sight-Reading Lab &amp; Stage PDF</title>
+<title>Nambik LyricLab v6.7.9 — Sing Any Indian Song in ಕನ್ನಡ • हिन्दी • मराठी</title>
+<meta name="description" content="Free offline sight-reading &amp; phonetic transliteration studio for Indian singers and actors. Read Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali, Gujarati &amp; Odia songs naturally in ಕನ್ನಡ, हिन्दी, or मराठी — by Nambik Music (@NambikMusic).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nambik LyricLab — Sing Any Indian Song in ಕನ್ನಡ • हिन्दी • मराठी">
+<meta property="og:description" content="Native Singer &amp; Actor phonetic transliteration for Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali, Gujarati &amp; Odia lyrics. Instant 1-page printable lyric sheets by @NambikMusic.">
+<meta property="og:image" content="https://nambikmusic.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -81,15 +87,16 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
  .topbar { position: static; padding: 8px 10px; gap: 7px; }
  .topbar-row { flex-wrap: nowrap; gap: 6px; }
+ .topbar-row-nav { flex-wrap: wrap; gap: 6px; }
  .brand-title { gap: 6px; min-width: 0; overflow: hidden; flex: 1; }
  .brand-title h1 { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
  .brand-badge { font-size: 9.8px; padding: 0 7px; height: 20px; display: inline-flex; align-items: center; }
  .top-actions { flex-wrap: nowrap; flex-shrink: 0; gap: 5px; }
  .topbar .btn-sm, .topbar a.btn-sm:link, .topbar a.btn-sm:visited { height: 32px; font-size: 11px; padding: 0 9px; }
- .mode-tabs { height: 34px; padding: 2px; align-items: center; }
- .mode-tab { height: 28px; font-size: 11.2px; padding: 0 9px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
- .script-switch { height: 34px; padding: 2px; align-items: center; }
- .script-btn { height: 28px; font-size: 11.2px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+ .mode-tabs { height: 34px; padding: 2px; align-items: center; flex: 1 1 215px; justify-content: space-between; }
+ .mode-tab { height: 28px; font-size: 11.4px; padding: 0 8px; flex: 1; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+ .script-switch { height: 34px; padding: 2px; align-items: center; flex: 1 1 180px; justify-content: space-between; }
+ .script-btn { height: 28px; font-size: 11.6px; padding: 0 8px; flex: 1; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
 }
 @media (max-width: 540px) {
  .brand-badge { display: none; }
@@ -275,6 +282,16 @@ a { color: inherit; text-decoration: none; }
 .btn-active, a.btn-active:link, a.btn-active:visited {
  background: #0284C7; border-color: #38BDF8; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF;
 }
+.btn-lab-act {
+ background: var(--panel-soft); border-color: var(--border); color: var(--text); -webkit-text-fill-color: var(--text);
+ transition: background 0.16s, border-color 0.16s, color 0.16s, box-shadow 0.16s;
+}
+.btn-lab-act.is-flashed {
+ background: var(--accent-strong) !important; border-color: var(--accent) !important;
+ color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+ box-shadow: 0 0 0 2px rgba(56,189,248,0.28);
+}
+.demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
 .btn-drone-on {
  background: #15803D !important; border-color: #4ADE80 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
 }
@@ -775,18 +792,19 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
 /* ===== PRINT RULES (EXACT 1-PAGE A4 EXPORT) ===== */
 @page { size: A4 portrait; margin: 0; }
 @media print {
- html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; width: 210mm !important; height: 297mm !important; }
+ html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; width: 210mm !important; height: 292mm !important; overflow: hidden !important; }
  .topbar, .sidebar, .preview-toolbar, .preview-status-bar, .stage-lock-shell, .modal-bg, .toast { display: none !important; }
  .studio-grid { display: block !important; min-height: 0 !important; }
  .preview-stage { background: #FFFFFF !important; padding: 0 !important; margin: 0 !important; display: block !important; }
  .sheet-scale-outer, .sheet-scale-frame { transform: none !important; width: auto !important; height: auto !important; display: block !important; }
  .a4-sheet {
- width: 210mm !important; min-height: 297mm !important; box-shadow: none !important;
- margin: 0 !important; page-break-after: avoid;
+ width: 210mm !important; height: 292mm !important; min-height: 292mm !important; max-height: 292mm !important;
+ padding: 9mm 12mm 8mm 18mm !important; box-shadow: none !important;
+ margin: 0 !important; overflow: hidden !important; page-break-after: avoid !important; break-after: avoid !important;
  -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
  }
  body.print-lab-mode #tabStagePanel, body.print-lab-mode #tabLabPanel { display: none !important; }
- body.print-lab-mode #labPrintSheetWrap { display: block !important; width: 210mm !important; margin: 0 !important; padding: 0 !important; }
+ body.print-lab-mode #labPrintSheetWrap { display: block !important; width: 210mm !important; height: 292mm !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; }
 }
 </style>
 </head>
@@ -796,7 +814,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <div class="topbar-row">
  <div class="brand-title">
  <span class="brand-dot"></span>
- <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.8</span></h1>
+ <h1>Nambik LyricLab <span style="font-size:11px;color:#38BDF8;font-weight:700;">v6.7.9</span></h1>
  <span class="brand-badge" id="catalogCountBadge">Stateless</span>
  </div>
  <div class="top-actions">
@@ -809,13 +827,14 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  </div>
  </div>
 
- <div class="topbar-row">
+ <div class="topbar-row topbar-row-nav">
  <nav class="mode-tabs" role="tablist" aria-label="Workspace Tabs">
  <button type="button" class="mode-tab active" id="tabBtnLab" role="tab" aria-selected="true">Sight-Reading Lab</button>
  <button type="button" class="mode-tab" id="tabBtnStage" role="tab" aria-selected="false">Stage PDF Studio 🔒</button>
  </nav>
- <div class="script-switch" id="topScriptSwitch" title="Sight-reading target script for Tamil, Telugu &amp; other Indian songs">
+ <div class="script-switch" id="topScriptSwitch" title="Choose your reading script: Kannada, Hindi, or Marathi">
  <button type="button" class="script-btn active" data-tscript="kn">ಕನ್ನಡ</button>
+ <button type="button" class="script-btn" data-tscript="hi">हिन्दी</button>
  <button type="button" class="script-btn" data-tscript="mr">मराठी</button>
  </div>
  </div>
@@ -1232,21 +1251,23 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <button type="button" class="pill active" data-lablang="AUTO">Auto-Detect</button>
  <button type="button" class="pill" data-lablang="Tamil">Tamil</button>
  <button type="button" class="pill" data-lablang="Telugu">Telugu</button>
+ <button type="button" class="pill" data-lablang="Malayalam">Malayalam</button>
+ <button type="button" class="pill" data-lablang="Kannada">Kannada</button>
  <button type="button" class="pill" data-lablang="Other">Other Indian</button>
  </div>
  <div class="toolbar-row">
- <button type="button" class="btn btn-sm" id="labCleanBtn">Clean Stanzas</button>
- <button type="button" class="btn btn-sm btn-primary" id="labCopyOutBtn">Copy ಕನ್ನಡ</button>
- <button type="button" class="btn btn-sm btn-green" id="labCopyMdBtn" title="Copy clean Markdown with bold stanza headers for Obsidian or + New Song">Copy MD</button>
- <button type="button" class="btn btn-sm btn-rose" id="labClearBtn">Clear</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="labCleanBtn">Clean Stanzas</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="labCopyOutBtn">Copy ಕನ್ನಡ</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="labCopyMdBtn" title="Copy clean Markdown with bold stanza headers">Copy MD</button>
+ <button type="button" class="btn btn-sm btn-lab-act" id="labClearBtn">Clear</button>
  </div>
- <textarea id="labSourceInput" style="min-height:170px;" placeholder="Paste ANY Tamil, Telugu, Malayalam, or other Indian lyrics here for instant live sight-reading on the right!&#10;&#10;Flip between ಕನ್ನಡ and मराठी anytime at the top bar."></textarea>
- <div class="hint" id="labPillHint">Auto-detects every Indian script block line-by-line (Tamil, Telugu, Malayalam, Bengali, Gujarati, Punjabi, Odia).</div>
+ <textarea id="labSourceInput" style="min-height:170px;" placeholder="Paste ANY Indian song, poem, or film dialogue (Tamil, Telugu, Malayalam, Kannada, Hindi, Marathi, Punjabi, Bengali, Gujarati, Odia) for instant live sight-reading!&#10;&#10;Switch between ಕನ್ನಡ • हिन्दी • मराठी anytime at the top bar."></textarea>
+ <div class="hint" id="labPillHint">Auto-detects every Indian script line-by-line (Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali, Gujarati, Odia &amp; Devanagari).</div>
  </section>
 
- <!-- 2. NATIVE SINGER PRONUNCIATION TUNER -->
+ <!-- 2. NATIVE SINGER & ACTOR PRONUNCIATION TUNER -->
  <section class="card">
- <div class="card-title"><span>2. Native Singer Pronunciation Tuner</span></div>
+ <div class="card-title"><span>2. Native Singer &amp; Actor Tuner</span></div>
  <div class="toolbar-row" id="labModeRow">
  <button type="button" class="btn btn-sm btn-active" data-nmode="native">Native Singer Mode</button>
  <button type="button" class="btn btn-sm" data-nmode="strict">Strict Script</button>
@@ -1256,11 +1277,13 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <label><input type="checkbox" id="optSoftNdra" checked> <span id="lblSoftNdra"></span></label>
  <label><input type="checkbox" id="optSoftKa"> <span id="lblSoftKa"></span></label>
  <label><input type="checkbox" id="optLightM"> <span id="lblLightM"></span></label>
- <label id="lblWrapCleanMrEnd"><input type="checkbox" id="optCleanMrEnd" checked> <span><strong>Natural Marathi word endings</strong> (drop trailing <code>्</code> in <code>मराठी</code> mode: <code>कोलंगळ</code>, <code>सत्तम</code>)</span></label>
- <label><input type="checkbox" id="optMarkZha" checked> <span><strong>Highlight Tamil <code>ழ்</code> (zha)</strong> tongue-curl cues in reader</span></label>
+ <label id="lblWrapCleanMrEnd"><input type="checkbox" id="optCleanMrEnd" checked> <span id="lblCleanMrEnd"></span></label>
+ <label id="lblWrapKeepHiLa"><input type="checkbox" id="optKeepHiLa"> <span><strong>Keep retroflex <code>ळ</code> in <code>हिन्दी</code></strong> (OFF = smoother <code>ल</code> for Hindi readers: <code>तामिल</code>, <code>मले</code>)</span></label>
+ <label id="lblWrapLabCrossKn"><input type="checkbox" id="optLabCrossKn"> <span><strong>Also convert Hindi / Marathi → <code>ಕನ್ನಡ</code></strong></span></label>
+ <label><input type="checkbox" id="optMarkZha" checked> <span><strong>Highlight Tamil <code>ழ்</code> &amp; Malayalam <code>ഴ</code> (zha)</strong> tongue-curl cues</span></label>
  </div>
  <div class="hint" style="margin-top:7px;">
- Includes built-in poetic/Sanskrit Tamil fixes (<code>சாந்தி→शांती</code>, <code>காஞ்சனை→कांचने</code>, <code>சின்ன→चिन्ना</code>, <code>போகன்வில்லா→बोगनविला</code>) + cross-place voicing (<code>ன்ப→ನ್ಬ/न्ब</code>, <code>ண்க→ಣ್ಗ/ण्ग</code>, <code>ண்ப→ಣ್ಬ/ण्ब</code>) + legacy <code>ர</code> auto-repair. Powers both tabs!
+ Deep singer-grade phonetics: 85+ Tamil poetic/film words, Malayalam intervocalic voicing &amp; chillus, Gurmukhi Adhak gemination, Telugu/Kannada decomposed vowels &amp; legacy Tamil <code>ர</code> auto-repair.
  </div>
  </section>
 
@@ -1294,11 +1317,11 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  <input type="range" id="labFontSlider" min="15" max="28" step="1" value="20" title="Reader font size" style="width:72px;accent-color:#38BDF8;padding:0;">
  </div>
  <div class="toolbar-row" style="margin-bottom:0;">
- <button type="button" class="btn btn-sm hidden" id="labSendToStageBtn" title="Send converted lyrics to your active song in Stage PDF Studio">→ Send to Stage PDF</button>
+ <button type="button" class="btn btn-sm" id="labShareBtn" title="Share Nambik LyricLab with fellow singers &amp; actors">Share Tool</button>
  <button type="button" class="btn btn-sm btn-gold" id="labQuickPrintBtn">Print Quick Sheet</button>
  </div>
  </div>
- <div class="lab-subnote hidden" id="labSendNote"><strong>→ Send to Stage PDF</strong> copies these converted lyrics straight into your active song in Stage PDF Studio for A4 metadata &amp; Sargam mapping.</div>
+ <div class="lab-subnote"><strong>Clean 1-Page PDF (iPhone/iPad):</strong> tap <strong>Print Quick Sheet</strong> → turn <strong>Headers &amp; Footers OFF</strong> in Print Options (removes web URL) → pinch out preview → Save / Share.</div>
  </div>
 
  <div class="lab-reader-card" id="labReaderCard">
@@ -1447,6 +1470,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const STORAGE_TARGET_SCRIPT_KEY = "nambik_target_script_v5";
  const STORAGE_SINGER_OPTS_KEY = "nambik_singer_opts_v5";
  const STORAGE_DICT_KN_KEY = "nambik_pronunciation_dict_v4";
+ const STORAGE_DICT_HI_KEY = "nambik_pronunciation_dict_hi_v6";
  const STORAGE_DICT_MR_KEY = "nambik_pronunciation_dict_mr_v5";
  const STORAGE_LAB_TEXT_KEY = "nambik_lab_text_v4";
  const STORAGE_STAGE_FILTERS_COL = "nambik_stage_filters_collapsed";
@@ -1509,7 +1533,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  let targetScript = (() => {
  try {
  const v = localStorage.getItem(STORAGE_TARGET_SCRIPT_KEY);
- if (v === "mr" || v === "kn") return v;
+ if (v === "mr" || v === "hi" || v === "kn") return v;
  } catch (e) {}
  return "kn";
  })();
@@ -1595,7 +1619,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
  }
  function loadSingerOpts() {
- const def = { nativeMode: true, softAi: true, softNdra: true, softKa: false, lightM: false, cleanMrEnd: true, markZha: true };
+ const def = { nativeMode: true, softAi: true, softNdra: true, softKa: false, lightM: false, cleanMrEnd: true, keepHiLa: false, markZha: true };
  try {
  const s = JSON.parse(localStorage.getItem(STORAGE_SINGER_OPTS_KEY) || localStorage.getItem("nambik_singer_opts_v4") || "null");
  return s ? Object.assign({}, def, s) : def;
@@ -1607,8 +1631,24 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
 
  let dicts = {
  kn: loadDict(STORAGE_DICT_KN_KEY),
+ hi: loadDict(STORAGE_DICT_HI_KEY),
  mr: loadDict(STORAGE_DICT_MR_KEY)
  };
+ function getDictStorageKey(sc) {
+ if (sc === "hi") return STORAGE_DICT_HI_KEY;
+ if (sc === "mr") return STORAGE_DICT_MR_KEY;
+ return STORAGE_DICT_KN_KEY;
+ }
+ function getScriptLabelNative(sc) {
+ if (sc === "hi") return "हिन्दी";
+ if (sc === "mr") return "मराठी";
+ return "ಕನ್ನಡ";
+ }
+ function getScriptLangName(sc) {
+ if (sc === "hi") return "Hindi";
+ if (sc === "mr") return "Marathi";
+ return "Kannada";
+ }
  let singerOpts = loadSingerOpts();
 
  // ===== INDEXEDDB HELPERS (METADATA READ + SEPARATE 10K-SAFE LYRICS STORE) =====
@@ -1898,6 +1938,50 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  return out.join("").replace(/\u0BC6\u0BBE/g, "\u0BCA").replace(/\u0BC7\u0BBE/g, "\u0BCB");
  }
 
+ const TA_COMMON_EX_KN = {
+ "சாந்தி":"ಶಾಂತಿ","காஞ்சனை":"ಕಾಂಚನೆ","சின்ன":"ಚಿನ್ನ","சின்னஞ்சிறு":"ಚಿನ್ನಂಜಿರು","சங்கீதம்":"ಸಂಗೀತಮ್",
+ "சிவன்":"ಶಿವನ್","சிவா":"ಶಿವಾ","சக்தி":"ಶಕ್ತಿ","சுந்தர":"ಸುಂದರ","சுந்தரி":"ಸುಂದರಿ",
+ "சொர்க்கம்":"ಸ್ವರ್ಗಮ್","சந்தோஷம்":"ಸಂತೋಷಮ್","சந்திரன்":"ಚಂದ್ರನ್","சந்திர":"ಚಂದ್ರ","சரணம்":"ಶರಣಮ್",
+ "சத்தியம்":"ಸತ್ಯಮ್","சந்தனம்":"ಚಂದನಮ್","சந்தன":"ಸಂದನ","சமுத்திரம்":"ಸಮುದ್ರಮ್",
+ "சங்கம்":"ಸಂಗಮ್","சபதம்":"ಶಪಥಮ್","சிரிப்பு":"ಸಿರಿಪ್ಪು","செந்தமிழ்":"ಸೆಂದಮಿಳ್",
+ "போகன்வில்லா":"ಬೋಗನ್ವಿಲ್ಲಾ","ஜீவன்":"ಜೀವನ್","காரிகை":"ಕಾರಿಗೆ","தாரகை":"ತಾರಗೆ",
+ "தாமரை":"ತಾಮರೆ","மாமழை":"ಮಾಮಳೆ","வானிலை":"ವಾನಿಲೆ","பிழை":"ಪಿಳೆ",
+ "புன்னகையோ":"ಪುನ್ನಗೈಯೋ","புன்னகை":"ಪುನ್ನಗೆ","முன்பே":"ಮುನ್ಬೇ","அன்பே":"ಅನ್ಬೇ","வாழ்க":"ವಾಳ್ಗ",
+ "காதல்":"ಕಾದಲ್","காதலி":"ಕಾದಲಿ","காதலன்":"ಕಾದಲನ್","காதலே":"ಕಾದಲೇ",
+ "நெஞ்சம்":"ನೆಂಜಮ್","நெஞ்சே":"ನೆಂಜೆ","நெஞ்சில்":"ನೆಂಜಿಲ್","இதயம்":"ಇದಯಮ್",
+ "நிலா":"ನಿಲಾ","நிலவு":"ನಿಲವು","வெண்ணிலா":"ವೆಣ್ಣಿಲಾ","கண்ணே":"ಕಣ್ಣೆ","கண்கள்":"ಕಣ್ಗಳ್",
+ "கண்ணீர்":"ಕಣ್ಣೀರ್","மழை":"ಮಳೆ","மலர்":"ಮಲರ್","மலரே":"ಮಲರೇ","வணக்கம்":"ವಣಕ್ಕಮ್",
+ "நன்றி":"ನನ್ರಿ","தெய்வம்":"ದೈವಮ್","கவிதை":"ಕವಿದೆ","இசை":"ಇಸೆ","வாழ்க்கை":"ವಾಳ್ಕೆ",
+ "உயிர்":"ಉಯಿರ್","உயிரே":"ಉಯಿರೇ","கனவு":"ಕನವು","கனவே":"ಕನವೇ","பூவே":"ಪೂವೇ",
+ "வானம்":"ವಾನಮ್","தென்றல்":"ತೆನ್ರಲ್","மௌனம்":"ಮೌನಮ್","நண்பா":"ನಣ್ಬಾ","நண்பன்":"ನಣ್ಬನ್",
+ "அழகு":"ಅಳಗು","அழகே":"ಅಳಗೇ","மனம்":"ಮನಮ್","மனமே":"ಮನಮೇ","காலம்":"ಕಾಲಮ್",
+ "உலகம்":"ಉಲಗಮ್","இரவு":"ಇರವು","பகல்":"ಪಗಲ್","சொல்லு":"ಸೊಲ್ಲು","சொன்னேன்":"ಸೊನ್ನೇನ್",
+ "பொன்":"ಪೊನ್","தங்கம்":"ತಂಗಮ್","முத்தம்":"ಮುತ್ತಮ್","பாடல்":"ಪಾಡಲ್","ராகம்":"ರಾಗಮ್",
+ "தாளம்":"ತಾಳಮ್","கடவுள்":"ಕಡವುಳ್","இன்பம்":"ಇನ್ಬಮ್","என்றும்":"ಎನ್ರುಮ್","ஒன்று":"ಒನ್ರು"
+ };
+
+ const TA_COMMON_EX_DEVA = {
+ "சாந்தி":"शांती","காஞ்சனை":"कांचने","சின்ன":"चिन्ना","சின்னஞ்சிறு":"चिन्नंजिरु","சங்கீதம்":"संगीतम",
+ "சிவன்":"शिवन","சிவா":"शिवा","சக்தி":"शक्ती","சுந்தர":"सुंदर","சுந்தரி":"सुंदरी",
+ "சொர்க்கம்":"स्वर्गम","சந்தோஷம்":"संतोषम","சந்திரன்":"चंद्रन","சந்திர":"चंद्र","சரணம்":"शरणम",
+ "சத்தியம்":"सत्यम","சந்தனம்":"चंदनम","சந்தன":"संदन","சமுத்திரம்":"समुद्रम",
+ "சங்கம்":"संगम","சபதம்":"शपथम","சிரிப்பு":"सिरीप्पु","செந்தமிழ்":"सेंतमिळ",
+ "போகன்வில்லா":"बोगनविला","ஜீவன்":"जीवन","காரிகை":"कारिगे","தாரகை":"तारगे",
+ "தாமரை":"तामरे","மாமழை":"मामळे","வானிலை":"वानिले","பிழை":"पिळे",
+ "புன்னகையோ":"पुन्नगैयो","புன்னகை":"पुन्नगे","முன்பே":"मुन्बे","அன்பே":"अन्बे","வாழ்க":"वाळ्ग",
+ "காதல்":"कादल","காதலி":"कादली","காதலன்":"कादलन","காதலே":"कादले",
+ "நெஞ்சம்":"नेंजम","நெஞ்சே":"नेंजे","நெஞ்சில்":"नेंजिल","இதயம்":"इदयम",
+ "நிலா":"निला","நிலவு":"निलवु","வெண்ணிலா":"वेण्णिला","கண்ணே":"कण्णे","கண்கள்":"कण्गळ",
+ "கண்ணீர்":"कण्णीर","மழை":"मळे","மலர்":"मलर","மலரே":"मलरे","வணக்கம்":"वणक्कम",
+ "நன்றி":"नन्री","தெய்வம்":"दैवम","கவிதை":"कविदे","இசை":"इसै","வாழ்க்கை":"वाळ्क्के",
+ "உயிர்":"उयिर","உயிரே":"उयिरे","கனவு":"कनवु","கனவே":"कनवे","பூவே":"पूवे",
+ "வானம்":"वानम","தென்றல்":"तेन्रल","மௌனம்":"मौनम","நண்பா":"नण्बा","நண்பன்":"नण्बन",
+ "அழகு":"अळगु","அழகே":"अळगे","மனம்":"मनम","மனமே":"मनमे","காலம்":"कालम",
+ "உலகம்":"उलगम","இரவு":"इरवु","பகல்":"पगल","சொல்லு":"सोल्लु","சொன்னேன்":"सोन्नेन",
+ "பொன்":"पोन","தங்கம்":"तंगम","முத்தம்":"मुत्तम","பாடல்":"पाडल","ராகம்":"रागम",
+ "தாளம்":"ताळम","கடவுள்":"कडवुळ","இன்பம்":"इन्बम","என்றும்":"एन्रुम","ஒன்று":"ओन्रु"
+ };
+
  const TA_TABLES = {
  kn: {
  vowels: {"அ":"ಅ","ஆ":"ಆ","இ":"ಇ","ஈ":"ಈ","உ":"ಉ","ஊ":"ಊ","எ":"ಎ","ஏ":"ಏ","ஐ":"ಐ","ஒ":"ಒ","ஓ":"ಓ","ஔ":"ಔ","ஃ":"ಃ"},
@@ -1905,59 +1989,48 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  cons: {"க":"ಕ","ங":"ಙ","ச":"ಚ","ஜ":"ಜ","ஞ":"ಞ","ட":"ಟ","ண":"ಣ","த":"ತ","ந":"ನ","ன":"ನ","ப":"ಪ","ம":"ಮ","ய":"ಯ","ர":"ರ","ற":"ರ","ல":"ಲ","ள":"ಳ","ழ":"ಳ","வ":"ವ","ஶ":"ಶ","ஷ":"ಷ","ஸ":"ಸ","ஹ":"ಹ"},
  voiced: {"க":"ಗ","ச":"ಸ","ட":"ಡ","த":"ದ","ப":"ಬ"},
  postNasal: {"ங:க":"ಗ","ஞ:ச":"ಜ","ண:ட":"ಡ","ந:த":"ದ","ன:த":"ದ","ம:ப":"ಬ","ன:ப":"ಬ","ண:ப":"ಬ","ன:க":"ಗ","ண:க":"ಗ"},
+ aaytham: {"ப":"ಫ","ஜ":"ಝ","ஸ":"ಝ","க":"ಖ"},
  initSa: "ಸ", softKa: "ಹ", softAi: "ೆ", lightM: "ಂ", zhaChar: "ಳ",
  ndraSoft: "ನ್ರ", ndraHard: "ಂಡ್ರ", ttraNat: "ಟ್ರ", ttraStrict: "ಟ್ಟ್ರ",
- exceptions: {
- "சாந்தி":"ಶಾಂತಿ","காஞ்சனை":"ಕಾಂಚನೆ","சின்ன":"ಚಿನ್ನ","சங்கீதம்":"ಸಂಗೀತಮ್",
- "சிவன்":"ಶಿವನ್","சிவா":"ಶಿವಾ","சக்தி":"ಶಕ್ತಿ","சுந்தர":"ಸುಂದರ","சுந்தரி":"ಸುಂದರಿ",
- "சொர்க்கம்":"ಸ್ವರ್ಗಮ್","சந்தோஷம்":"ಸಂತೋಷಮ್","சந்திரன்":"ಚಂದ್ರನ್","சரணம்":"ಶರಣಮ್",
- "சத்தியம்":"ಸತ್ಯಮ್","சந்தனம்":"ಚಂದನಮ್","சந்தன":"ಸಂದನ","சமுத்திரம்":"ಸಮುದ್ರಮ್",
- "சங்கம்":"ಸಂಗಮ್","சபதம்":"ಶಪಥಮ್","சிரிப்பு":"ಸಿರಿಪ್ಪು","செந்தமிழ்":"ಸೆಂದಮಿಳ್",
- "போகன்வில்லா":"ಬೋಗನ್ವಿಲ್ಲಾ","ஜீவன்":"ಜೀವನ್","காரிகை":"ಕಾರಿಗೆ","தாரகை":"ತಾರಗೆ",
- "தாமரை":"ತಾಮರೆ","மாமழை":"ಮಾಮಳೆ","வானிலை":"ವಾನಿಲೆ","பிழை":"ಪಿಳೆ",
- "புன்னகையோ":"ಪುನ್ನಗೈಯೋ","முன்பே":"ಮುನ್ಬೇ","அன்பே":"ಅನ್ಬೇ","வாழ்க":"ವಾಳ್ಗ"
- }
+ exceptions: TA_COMMON_EX_KN
  },
- mr: {
+ deva: {
  vowels: {"அ":"अ","ஆ":"आ","இ":"इ","ஈ":"ई","உ":"उ","ஊ":"ऊ","எ":"ए","ஏ":"ए","ஐ":"ऐ","ஒ":"ओ","ஓ":"ओ","ஔ":"औ","ஃ":"ः"},
  matras: {"ா":"ा","ி":"ि","ீ":"ी","ு":"ु","ூ":"ू","ெ":"े","ே":"े","ை":"ै","ொ":"ो","ோ":"ो","ௌ":"ौ","்":"्"},
  cons: {"க":"क","ங":"ङ","ச":"च","ஜ":"ज","ஞ":"ञ","ட":"ट","ண":"ण","த":"त","ந":"न","ன":"न","ப":"प","ம":"म","ய":"य","ர":"र","ற":"र","ல":"ल","ள":"ळ","ழ":"ळ","வ":"व","ஶ":"श","ஷ":"ष","ஸ":"स","ஹ":"ह"},
  voiced: {"க":"ग","ச":"स","ட":"ड","த":"द","ப":"ब"},
  postNasal: {"ங:க":"ग","ஞ:ச":"ज","ண:ட":"ड","ந:த":"द","ன:த":"द","ம:ப":"ब","ன:ப":"ब","ண:ப":"ब","ன:க":"ग","ண:க":"ग"},
+ aaytham: {"ப":"फ़","ஜ":"ज़","ஸ":"ज़","க":"ख़"},
  initSa: "स", softKa: "ह", softAi: "े", lightM: "ं", zhaChar: "ळ",
  ndraSoft: "न्र", ndraHard: "ंड्र", ttraNat: "ट्र", ttraStrict: "ट्ट्र",
- exceptions: {
- "சாந்தி":"शांती","காஞ்சனை":"कांचने","சின்ன":"चिन्ना","சங்கீதம்":"संगीतम",
- "சிவன்":"शिवन","சிவா":"शिवा","சக்தி":"शक्ती","சுந்தர":"सुंदर","சுந்தரி":"सुंदरी",
- "சொர்க்கம்":"स्वर्गम","சந்தோஷம்":"संतोषम","சந்திரன்":"चंद्रन","சரணம்":"शरणम",
- "சத்தியம்":"सत्यम","சந்தனம்":"चंदनम","சந்தன":"संदन","சமுத்திரம்":"समुद्रम",
- "சங்கம்":"संगम","சபதம்":"शपथम","சிரிப்பு":"सिरीप्पु","செந்தமிழ்":"सेंतमिळ",
- "போகன்வில்லா":"बोगनविला","ஜீவன்":"जीवन","காரிகை":"कारिगे","தாரகை":"तारगे",
- "தாமரை":"तामरे","மாமழை":"मामळे","வானிலை":"वानिले","பிழை":"पिळे",
- "புன்னகையோ":"पुन्नगैयो","முன்பே":"मुन्बे","அன்பே":"अन्बे","வாழ்க":"वाळ्ग"
- }
+ exceptions: TA_COMMON_EX_DEVA
  }
  };
  const TA_LIQUIDS = new Set(["ய","ர","ல","ள","ழ"]);
 
  function tamilWordToTarget(word, tScript, opts, markZhaTokens) {
  const o = opts || singerOpts;
- const tbl = TA_TABLES[tScript] || TA_TABLES.kn;
+ const isKn = (tScript === "kn");
+ const isHi = (tScript === "hi");
+ const useHiLa = isHi && !o.keepHiLa;
+ const tbl = isKn ? TA_TABLES.kn : TA_TABLES.deva;
+ const zhaChar = useHiLa ? "ल" : tbl.zhaChar;
  const dict = dicts[tScript] || {};
  if (Object.prototype.hasOwnProperty.call(dict, word)) return dict[word];
  if (o.nativeMode && Object.prototype.hasOwnProperty.call(tbl.exceptions, word)) {
  let ex = tbl.exceptions[word];
+ if (useHiLa) ex = ex.replace(/ळ/g, "ल");
  if (!o.softAi && word.endsWith("ை")) {
- if (tScript === "kn" && ex.endsWith("ೆ")) ex = ex.slice(0, -1) + "ೈ";
- if (tScript === "mr" && ex.endsWith("े")) ex = ex.slice(0, -1) + "ै";
+ if (isKn && ex.endsWith("ೆ")) ex = ex.slice(0, -1) + "ೈ";
+ if (!isKn && ex.endsWith("े")) ex = ex.slice(0, -1) + "ै";
  }
  if (o.lightM) {
- if (tScript === "kn" && ex.endsWith("ಮ್")) ex = ex.slice(0, -2) + "ಂ";
- if (tScript === "mr" && (ex.endsWith("म्") || ex.endsWith("म"))) ex = ex.replace(/म्?$/, "ं");
+ if (isKn && ex.endsWith("ಮ್")) ex = ex.slice(0, -2) + "ಂ";
+ if (!isKn && (ex.endsWith("म्") || ex.endsWith("म"))) ex = ex.replace(/म्?$/, "ं");
  }
  if (markZhaTokens && o.markZha && word.includes("ழ")) {
- const zRe = tScript === "kn" ? /ಳ([ಾ-ೌ್]?)/g : /ळ([ा-ौ्]?)/g;
- ex = ex.replace(zRe, "{{Z}}" + tbl.zhaChar + "$1{{/Z}}");
+ const zRe = isKn ? /ಳ([ಾ-ೌ್]?)/g : (useHiLa ? /ल([ा-ौ्]?)/g : /ळ([ा-ौ्]?)/g);
+ ex = ex.replace(zRe, "{{Z}}" + zhaChar + "$1{{/Z}}");
  }
  return ex;
  }
@@ -1971,6 +2044,11 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const prev = chars[i - 1] || "";
  const prev2 = chars[i - 2] || "";
 
+ // Modern Tamil Aaytham loanwords (ஃப -> फ/ಫ, ஃஜ -> ज़/ಝ)
+ if (c === "ஃ" && Object.prototype.hasOwnProperty.call(tbl.aaytham, next)) {
+ out += tbl.aaytham[next];
+ i += 1; continue;
+ }
  if (c === "ன" && next === "்" && next2 === "ற") {
  out += (o.nativeMode && o.softNdra) ? tbl.ndraSoft : tbl.ndraHard;
  i += 2; continue;
@@ -1987,15 +2065,16 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  if (tbl.matras[next]) {
  let mOut = tbl.matras[next];
  if (o.nativeMode && o.softAi && next === "ை" && i === chars.length - 2 && chars.length > 2) mOut = tbl.softAi;
- out += "{{Z}}" + tbl.zhaChar + mOut + "{{/Z}}";
+ out += "{{Z}}" + zhaChar + mOut + "{{/Z}}";
  i += 1; continue;
  }
- out += "{{Z}}" + tbl.zhaChar + "{{/Z}}";
+ out += "{{Z}}" + zhaChar + "{{/Z}}";
  continue;
  }
- out += tbl.zhaChar;
+ out += zhaChar;
  continue;
  }
+ if (c === "ள" && useHiLa) { out += "ल"; continue; }
  if (tbl.vowels[c]) { out += tbl.vowels[c]; continue; }
  if (tbl.matras[c]) {
  if (o.nativeMode && o.softAi && c === "ை" && i === chars.length - 1 && chars.length > 2) {
@@ -2027,15 +2106,96 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  out += c;
  }
 
- if (tScript === "mr" && o.nativeMode && o.cleanMrEnd && out.endsWith("्") && out.length >= 3) {
+ if (!isKn && o.nativeMode && o.cleanMrEnd && out.endsWith("्") && out.length >= 3) {
  const penult = out[out.length - 2];
  if (["न","म","ल","ळ","र","य","ण"].includes(penult)) out = out.slice(0, -1);
  }
  return out;
  }
 
- const ML_CHILLU_KN = {"\u0D7A":"ಣ್","\u0D7B":"ನ್","\u0D7C":"ರ್","\u0D7D":"ಲ್","\u0D7E":"ಳ್","\u0D7F":"ಕ್","\u0D54":"ಮ್"};
- const ML_CHILLU_MR = {"\u0D7A":"ण्","\u0D7B":"न्","\u0D7C":"र्","\u0D7D":"ल्","\u0D7E":"ळ्","\u0D7F":"क्","\u0D54":"म्"};
+ // Malayalam Native Singer Processor (intervocalic voicing, nasal-stop voicing, zha cues & chillus)
+ const ML_VOICED_KN = {"ക":"ಗ","ത":"ದ","പ":"ಬ","ട":"ಡ"};
+ const ML_VOICED_DEVA = {"ക":"ग","ത":"द","പ":"ब","ട":"ड"};
+ const ML_POSTNASAL_KN = {"ങ:ക":"ಗ","ഞ:ച":"ಜ","ണ:ട":"ಡ","ന:ത":"ದ","മ:പ":"ಬ","ൻ:ത":"ದ","ൻ:പ":"ಬ","ൻ:ക":"ಗ"};
+ const ML_POSTNASAL_DEVA = {"ങ:ക":"ग","ഞ:ച":"ज","ണ:ട":"ड","ന:ത":"द","മ:പ":"ब","ൻ:ത":"द","ൻ:പ":"ब","ൻ:ക":"ग"};
+ const ML_CHILLU_KN = {"ൺ":"ಣ್","ൻ":"ನ್","ർ":"ರ್","ൽ":"ಲ್","ൾ":"ಳ್","ൿ":"ಕ್","ൔ":"ಮ್"};
+ const ML_CHILLU_MR = {"ൺ":"ण्","ൻ":"न्","ർ":"र्","ൽ":"ल्","ൾ":"ळ्","ൿ":"क्","ൔ":"म्"};
+ const ML_CHILLU_HI = {"ൺ":"ण","ൻ":"न","ർ":"र","ൽ":"ल","ൾ":"ल","ൿ":"क","ൔ":"म"};
+ const ML_MATRAS_SET = new Set(["ാ","ി","ീ","ു","ൂ","ൃ","െ","േ","ൈ","ൊ","ോ","ൌ","്","ൗ"]);
+
+ function malayalamWordToTarget(word, tScript, opts, markZhaTokens) {
+ const o = opts || singerOpts;
+ const isKn = (tScript === "kn");
+ const isHi = (tScript === "hi");
+ const useHiLa = isHi && !o.keepHiLa;
+ const dict = dicts[tScript] || {};
+ if (Object.prototype.hasOwnProperty.call(dict, word)) return dict[word];
+
+ const normWord = word
+ .replace(/ൻറ|ന്റ/g, isKn ? "ಂಟ" : "ंट")
+ .replace(/റ്റ/g, isKn ? "ಟ್ಟ" : "ट्ट")
+ .replace(/ൊ/g, "ൊ").replace(/ോ/g, "ോ").replace(/ൌ/g, "ൗ");
+
+ const chars = Array.from(normWord);
+ const voicedMap = isKn ? ML_VOICED_KN : ML_VOICED_DEVA;
+ const nasalMap = isKn ? ML_POSTNASAL_KN : ML_POSTNASAL_DEVA;
+ const chilluMap = isKn ? ML_CHILLU_KN : (useHiLa && o.cleanMrEnd ? ML_CHILLU_HI : ML_CHILLU_MR);
+ const zhaChar = isKn ? "ಳ" : (useHiLa ? "ल" : "ळ");
+ let out = "";
+
+ for (let i = 0; i < chars.length; i++) {
+ const c = chars[i];
+ const cp = c.codePointAt(0);
+ if (cp < 0x0D00 || cp > 0x0D7F) { out += c; continue; }
+ const prev = chars[i - 1] || "";
+ const prev2 = chars[i - 2] || "";
+ const next = chars[i + 1] || "";
+ const next2 = chars[i + 2] || "";
+
+ if (chilluMap[c]) {
+ let chOut = chilluMap[c];
+ if (useHiLa) chOut = chOut.replace(/ळ/g, "ल");
+ out += chOut;
+ continue;
+ }
+ if (c === "ഴ") {
+ if (markZhaTokens && o.markZha) {
+ if (ML_MATRAS_SET.has(next)) {
+ out += "{{Z}}" + zhaChar + mapCodepointToTarget(next.codePointAt(0), tScript, true, o) + "{{/Z}}";
+ i += 1; continue;
+ }
+ out += "{{Z}}" + zhaChar + "{{/Z}}";
+ continue;
+ }
+ out += zhaChar;
+ continue;
+ }
+ if (o.nativeMode) {
+ const isFirstGem = (next === "്" && next2 === c);
+ const isSecGem = (prev === "്" && prev2 === c);
+ if (prev === "്" && Object.prototype.hasOwnProperty.call(nasalMap, prev2 + ":" + c)) {
+ out += nasalMap[prev2 + ":" + c]; continue;
+ }
+ if (Object.prototype.hasOwnProperty.call(nasalMap, prev + ":" + c)) {
+ out += nasalMap[prev + ":" + c]; continue;
+ }
+ if (Object.prototype.hasOwnProperty.call(voicedMap, c) && !isFirstGem && !isSecGem && i > 0 && prev !== "്" && next !== "്") {
+ out += voicedMap[c]; continue;
+ }
+ }
+ out += mapCodepointToTarget(cp, tScript, true, o);
+ }
+
+ if (!isKn && o.nativeMode && o.cleanMrEnd && out.endsWith("्") && out.length >= 3) {
+ const penult = out[out.length - 2];
+ if (["न","म","ल","ळ","र","य","ण","द","स","त"].includes(penult)) out = out.slice(0, -1);
+ }
+ return out;
+ }
+
+ // Gurmukhi Adhak unaspirated gemination map (e.g. ਮੱਖਣ -> मक्खन, ਚਿੱਠੀ -> चिट्ठी)
+ const PA_DEASPIRATE_KN = {"ಖ":"ಕ","ಘ":"ಗ","ಛ":"ಚ","ಝ":"ಜ","ಠ":"ಟ","ಢ":"ಡ","ಥ":"ತ","ಧ":"ದ","ಫ":"ಪ","ಭ":"ಬ"};
+ const PA_DEASPIRATE_DEVA = {"ख":"क","घ":"ग","छ":"च","झ":"ज","ठ":"ट","ढ":"ड","थ":"त","ध":"द","फ":"प","भ":"ब"};
 
  const SPECIAL_TO_KN = {
  0x0901:"ಂ", 0x0981:"ಂ", 0x0A01:"ಂ", 0x0A81:"ಂ", 0x0B01:"ಂ", 0x0C01:"ಂ", 0x0D01:"ಂ",
@@ -2052,25 +2212,30 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  0x0D29:"ನ", 0x0D31:"ರ", 0x0D34:"ಳ", 0x0D3A:"ಟ", 0x0D3B:"್", 0x0D3C:"್", 0x0D4E:"ರ್", 0x0D57:"ೌ"
  };
 
- const SPECIAL_TO_MR = {
+ const SPECIAL_TO_DEVA = {
  0x0981:"ं", 0x0A01:"ं", 0x0A81:"ं", 0x0B01:"ं", 0x0C01:"ं", 0x0C81:"ं", 0x0D01:"ं",
  0x09BC:"", 0x0A3C:"", 0x0ABC:"", 0x0B3C:"",
- 0x09CE:"त्", 0x09D7:"ौ", 0x09DC:"ड", 0x09DD:"ढ", 0x09DF:"य", 0x09F0:"र", 0x09F1:"व",
- 0x0A02:"ं", 0x0A70:"ं", 0x0A51:"", 0x0A59:"ख", 0x0A5A:"ग", 0x0A5B:"ज", 0x0A5C:"ड", 0x0A5E:"फ",
+ 0x09CE:"त्", 0x09D7:"ौ", 0x09DC:"ड़", 0x09DD:"ढ़", 0x09DF:"य", 0x09F0:"र", 0x09F1:"व",
+ 0x0A02:"ं", 0x0A70:"ं", 0x0A51:"", 0x0A59:"ख़", 0x0A5A:"ग़", 0x0A5B:"ज़", 0x0A5C:"ड़", 0x0A5E:"फ़",
  0x0A72:"इ", 0x0A73:"उ", 0x0A74:"एक ओंकार", 0x0A75:"्य",
- 0x0A8D:"ए", 0x0A91:"ओ", 0x0AC5:"े", 0x0AC9:"ो", 0x0AD0:"ॐ", 0x0AF9:"ज",
- 0x0B56:"ै", 0x0B57:"ौ", 0x0B5C:"ड", 0x0B5D:"ढ", 0x0B5F:"य", 0x0B71:"व",
- 0x0C0E:"ए", 0x0C12:"ओ", 0x0C46:"े", 0x0C4A:"ो",
- 0x0C31:"र", 0x0C34:"ळ", 0x0C55:"", 0x0C56:"ै", 0x0C58:"च", 0x0C59:"ज", 0x0C5A:"र",
- 0x0C8E:"ए", 0x0C92:"ओ", 0x0CC6:"े", 0x0CCA:"ो",
- 0x0CB1:"र", 0x0CB3:"ळ", 0x0CD5:"", 0x0CD6:"ै", 0x0CDE:"ळ",
- 0x0D0E:"ए", 0x0D12:"ओ", 0x0D46:"े", 0x0D4A:"ो",
- 0x0D29:"न", 0x0D31:"र", 0x0D34:"ळ", 0x0D3A:"ट", 0x0D3B:"्", 0x0D3C:"्", 0x0D4E:"र्", 0x0D57:"ौ"
+ 0x0A8D:"ऍ", 0x0A91:"ऑ", 0x0AC5:"ॅ", 0x0AC9:"ॉ", 0x0AD0:"ॐ", 0x0AF9:"ज़",
+ 0x0B56:"ै", 0x0B57:"ौ", 0x0B5C:"ड़", 0x0B5D:"ढ़", 0x0B5F:"य", 0x0B71:"व",
+ 0x0C0E:"ए", 0x0C12:"ओ", 0x0C46:"े", 0x0C4A:"ो", 0x0C31:"र", 0x0C34:"ळ", 0x0C55:"", 0x0C56:"ै", 0x0C58:"च", 0x0C59:"ज", 0x0C5A:"र",
+ 0x0C8E:"ए", 0x0C92:"ओ", 0x0CC6:"े", 0x0CCA:"ो", 0x0CB1:"र", 0x0CB3:"ळ", 0x0CD5:"", 0x0CD6:"ै", 0x0CDE:"ळ",
+ 0x0D0E:"ए", 0x0D12:"ओ", 0x0D46:"े", 0x0D4A:"ो", 0x0D29:"न", 0x0D31:"र", 0x0D34:"ळ", 0x0D3A:"ट", 0x0D3B:"्", 0x0D3C:"्", 0x0D4E:"र्", 0x0D57:"ौ"
  };
 
- function mapCodepointToTarget(cp, tScript, includeCross) {
+ function mapCodepointToTarget(cp, tScript, includeCross, opts) {
  const isKn = (tScript === "kn");
- const spec = isKn ? SPECIAL_TO_KN : SPECIAL_TO_MR;
+ const isHi = (tScript === "hi");
+ const useHiLa = isHi && !(opts && opts.keepHiLa);
+
+ // Hindi mode: convert Marathi/South retroflex ळ/ಳ/ళ/ള/ળ to smoother ल unless user opted into ळ
+ if (useHiLa && (cp === 0x0933 || cp === 0x0AB3 || cp === 0x0B33 || cp === 0x0C33 || cp === 0x0C34 || cp === 0x0CB3 || cp === 0x0CDE || cp === 0x0D33 || cp === 0x0D34)) {
+ return "ल";
+ }
+
+ const spec = isKn ? SPECIAL_TO_KN : SPECIAL_TO_DEVA;
  if (Object.prototype.hasOwnProperty.call(spec, cp)) {
  if (isKn && !includeCross && cp >= 0x0900 && cp <= 0x097F) return String.fromCodePoint(cp);
  if (!isKn && !includeCross && cp >= 0x0C80 && cp <= 0x0CFF) return String.fromCodePoint(cp);
@@ -2119,42 +2284,60 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const o = opts || singerOpts;
  const sc = tScript || targetScript;
  const isKn = (sc === "kn");
+ // In Hindi & Marathi modes, ALWAYS convert Kannada & all non-Devanagari Indian scripts automatically!
+ const effectiveCross = isKn ? Boolean(includeCross) : true;
  const dict = dicts[sc] || {};
- let pre = repairLegacyTamil(String(rawText || "").replace(/[\u200B-\u200D\uFEFF]+(?=[\u0BBE-\u0BCD\u0C3E-\u0C4D\u0CBE-\u0CCD\u093E-\u094D])/g, ""));
+ let pre = repairLegacyTamil(String(rawText || "").replace(/[​-‍﻿]+(?=[ா-்ా-్ಾ-್ा-्ാ-്])/g, ""));
 
- const nonTaKeys = Object.keys(dict).filter(k => k && !/[\u0B80-\u0BFF]/.test(k));
- nonTaKeys.sort((a, b) => b.length - a.length).forEach(k => {
+ const nonTaMlKeys = Object.keys(dict).filter(k => k && !/[஀-௿ഀ-ൿ]/.test(k));
+ nonTaMlKeys.sort((a, b) => b.length - a.length).forEach(k => {
  pre = pre.split(k).join(dict[k]);
  });
 
+ // Normalize decomposed vowel signs (Telugu, Kannada, Bengali, Odia, Gurmukhi vowel carriers & nuktas)
  pre = pre
- .replace(/\u0C46\u0C56/g, "\u0C48").replace(/\u0C46\u0C55/g, "\u0C47").replace(/\u0C4A\u0C55/g, "\u0C4B")
- .replace(/\u0CC6\u0CD6/g, "\u0CC8").replace(/\u0CC6\u0CD5/g, "\u0CC7").replace(/\u0CCA\u0CD5/g, "\u0CCB")
- .replace(/ൻറ|ന്റ/g, isKn ? "ಂಟ" : "ंट")
- .replace(/റ്റ/g, isKn ? "ಟ್ಟ" : "ट्ट")
+ .replace(/ై/g, "ై").replace(/ెౕ/g, "ే").replace(/ొౕ/g, "ో")
+ .replace(/ೈ/g, "ೈ").replace(/ೇ/g, "ೇ").replace(/ೋ/g, "ೋ")
  .replace(/ো/g, "ো").replace(/ৌ/g, "ৌ")
  .replace(/ୋ/g, "ୋ").replace(/ୌ/g, "ୌ")
- .replace(/ൊ/g, "ൊ").replace(/ോ/g, "ോ").replace(/ൌ/g, "ൗ");
+ // Gurmukhi vowel carriers (ੲ, ੳ, ਅ + matra) -> exact independent vowels
+ .replace(/ੲਿ/g, "ਇ").replace(/ੲੀ/g, "ਈ").replace(/ੲੇ/g, "ਏ")
+ .replace(/ੳੁ/g, "ਉ").replace(/ੳੂ/g, "ਊ")
+ .replace(/ਅਾ/g, "ਆ").replace(/ਅੈ/g, "ਐ").replace(/ਅੌ/g, "ਔ")
+ // Gurmukhi decomposed nuktas (ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਸ਼ ਲ਼)
+ .replace(/ਖ਼/g, "ਖ਼").replace(/ਗ਼/g, "ਗ਼").replace(/ਜ਼/g, "ਜ਼")
+ .replace(/ਫ਼/g, "ਫ਼").replace(/ਸ਼/g, "ਸ਼").replace(/ਲ਼/g, "ਲ਼");
 
- const chilluMap = isKn ? ML_CHILLU_KN : ML_CHILLU_MR;
- const chars = Array.from(pre);
+ // Process Malayalam words first with full Native Singer voicing & chillu support
+ let stepMl = pre.replace(/[ഀ-ൿ]+/g, (w) => malayalamWordToTarget(w, sc, o, markZhaTokens));
+
+ // Map remaining non-Tamil scripts (Telugu, Kannada, Bengali, Gujarati, Punjabi, Odia, Devanagari)
+ const deaspMap = isKn ? PA_DEASPIRATE_KN : PA_DEASPIRATE_DEVA;
+ const chars = Array.from(stepMl);
  let step1 = "";
  for (let i = 0; i < chars.length; i++) {
  const ch = chars[i];
- if (chilluMap[ch]) { step1 += chilluMap[ch]; continue; }
  const cp = ch.codePointAt(0);
+ // Gurmukhi Adhak (ੱ): geminate following consonant (de-aspirating if aspirated!)
  if (cp === 0x0A71 && i + 1 < chars.length) {
- const nxtMapped = mapCodepointToTarget(chars[i + 1].codePointAt(0), sc, includeCross);
- if (nxtMapped && nxtMapped.length === 1) step1 += nxtMapped + (isKn ? "್" : "्");
+ const nxtMapped = mapCodepointToTarget(chars[i + 1].codePointAt(0), sc, effectiveCross, o);
+ if (nxtMapped && nxtMapped.length >= 1) {
+ const baseCh = deaspMap[nxtMapped[0]] || nxtMapped[0];
+ step1 += baseCh + (isKn ? "್" : "्");
+ }
  continue;
  }
  if (cp === 0x0964) { step1 += "।"; continue; }
  if (cp === 0x0965) { step1 += "॥"; continue; }
- step1 += mapCodepointToTarget(cp, sc, includeCross);
+ // Leave Tamil letters untouched for the Tamil phonetic pass
+ if (cp >= 0x0B80 && cp <= 0x0BFF) { step1 += ch; continue; }
+ step1 += mapCodepointToTarget(cp, sc, effectiveCross, o);
  }
 
- let res = step1.replace(/[\u0B80-\u0BFF]+/g, (w) => tamilWordToTarget(w, sc, o, markZhaTokens));
+ // Process Tamil words with full 85+ Singer Lexicon, Aaytham, cross-place voicing & zha cues
+ let res = step1.replace(/[஀-௿]+/g, (w) => tamilWordToTarget(w, sc, o, markZhaTokens));
 
+ // Natural anusvara before homorganic stops
  if (isKn) {
  res = res
  .replace(/ಙ್ಕ/g, "ಂಕ").replace(/ಙ್ಗ/g, "ಂಗ")
@@ -2169,6 +2352,10 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  .replace(/ण्ट/g, "ंट").replace(/ण्ड/g, "ंड")
  .replace(/न्त/g, "ंत").replace(/न्द/g, "ंद")
  .replace(/म्प/g, "ंप").replace(/म्ब/g, "ंब");
+ if (o.nativeMode && o.cleanMrEnd) {
+ // Drop awkward word-final halant on sonorant endings from Kannada/Telugu/Sanskrit into Hindi/Marathi
+ res = res.replace(/([नमलळरयण])्(?=$|[\s,.;:!?।॥)\]}])/g, "$1");
+ }
  }
  return res;
  }
@@ -2302,16 +2489,17 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  }
  if (lang === "English") return isFirst ? { en: "Chorus / Verse 1", nat: "" } : { en: `Verse ${index + 1}`, nat: "" };
  if (lang === "Hindi" || lang === "Marathi") return isFirst ? { en: "Mukhda", nat: "मुखड़ा" } : { en: `Antara ${index}`, nat: `अंतरा ${index}` };
+ const isDevaTgt = (targetScript === "mr" || targetScript === "hi");
  if (SOUTH_PALLAVI_LANGS.has(lang)) {
- if (targetScript === "mr" && lang !== "Kannada") {
+ if (isDevaTgt && lang !== "Kannada") {
  return isFirst ? { en: "Pallavi", nat: "पल्लवी" } : { en: `Charana ${index}`, nat: `चरण ${index}` };
  }
  return isFirst ? { en: "Pallavi", nat: "ಪಲ್ಲವಿ" } : { en: `Charana ${index}`, nat: `ಚರಣ ${index}` };
  }
  if (EAST_STHAYI_LANGS.has(lang)) {
- return isFirst ? { en: "Sthayi", nat: targetScript === "mr" ? "स्थायी" : "ಸ್ಥಾಯಿ" } : { en: `Antara ${index}`, nat: targetScript === "mr" ? `अंतरा ${index}` : `ಅಂತರ ${index}` };
+ return isFirst ? { en: "Sthayi", nat: isDevaTgt ? "स्थायी" : "ಸ್ಥಾಯಿ" } : { en: `Antara ${index}`, nat: isDevaTgt ? `अंतरा ${index}` : `ಅಂತರ ${index}` };
  }
- return isFirst ? { en: "Mukhda", nat: targetScript === "mr" ? "मुखड़ा" : "ಮುಖಡಾ" } : { en: `Antara ${index}`, nat: targetScript === "mr" ? `अंतरा ${index}` : `ಅಂತರ ${index}` };
+ return isFirst ? { en: "Mukhda", nat: isDevaTgt ? "मुखड़ा" : "ಮುಖಡಾ" } : { en: `Antara ${index}`, nat: isDevaTgt ? `अंतरा ${index}` : `ಅಂತರ ${index}` };
  }
 
  function parseLyrics(raw, lang, stripCredits) {
@@ -2351,13 +2539,17 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  // ===== TARGET SCRIPT SYNC =====
  function syncTargetScriptUI() {
  const isKn = (targetScript === "kn");
- const labelNative = isKn ? "ಕನ್ನಡ" : "मराठी";
+ const isHi = (targetScript === "hi");
+ const labelNative = getScriptLabelNative(targetScript);
+ const langEng = getScriptLangName(targetScript);
  document.querySelectorAll("[data-tscript]").forEach(btn => {
  btn.classList.toggle("active", btn.dataset.tscript === targetScript);
  });
  document.getElementById("translitBtn").textContent = `Transliterate → ${labelNative}`;
- document.getElementById("translitTitleLbl").textContent = isKn ? "Kannada title (Tamil/Telugu)" : "Marathi title (Tamil/Telugu)";
- document.getElementById("convertCrossLbl").textContent = isKn ? "Also convert Hindi/Marathi → ಕನ್ನಡ" : "Also convert Kannada → मराठी";
+ document.getElementById("translitTitleLbl").textContent = `${langEng} title (Tamil/Telugu/etc.)`;
+ document.getElementById("convertCrossLbl").textContent = isKn
+ ? "Also convert Hindi/Marathi → ಕನ್ನಡ"
+ : `Convert all Indian scripts (incl. Kannada) → ${labelNative}`;
  document.getElementById("labCopyOutBtn").textContent = `Copy ${labelNative}`;
  document.getElementById("labViewPureBtn").textContent = `Pure ${labelNative}`;
  document.getElementById("dictLangLbl").textContent = labelNative;
@@ -2374,7 +2566,12 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  document.getElementById("lblLightM").innerHTML = isKn
  ? '<strong>Lighter word-final <code>ம் → ಂ</code></strong> (<code>ಪೆಯ್ದಿಡುಂ</code>)'
  : '<strong>Lighter word-final <code>ம் → ं</code></strong> (<code>पेय्दिडुं</code>)';
+ document.getElementById("lblCleanMrEnd").innerHTML = isHi
+ ? '<strong>Natural Hindi word endings</strong> (drop trailing <code>्</code>: <code>कादल</code>, <code>संगीतम</code>, <code>कण्गल</code>)'
+ : '<strong>Natural Marathi word endings</strong> (drop trailing <code>्</code>: <code>कोलंगळ</code>, <code>सत्तम</code>)';
  document.getElementById("lblWrapCleanMrEnd").classList.toggle("dimmed", isKn);
+ document.getElementById("lblWrapKeepHiLa").classList.toggle("hidden", !isHi);
+ document.getElementById("lblWrapLabCrossKn").classList.toggle("hidden", !isKn);
  syncSingerOptsUI();
  renderCustomDictUI();
  renderSheet();
@@ -2382,11 +2579,16 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  }
 
  function setTargetScript(nextScript) {
- if (nextScript !== "kn" && nextScript !== "mr") return;
+ if (nextScript !== "kn" && nextScript !== "hi" && nextScript !== "mr") return;
  targetScript = nextScript;
  try { localStorage.setItem(STORAGE_TARGET_SCRIPT_KEY, targetScript); } catch (e) {}
  syncTargetScriptUI();
- showToast(targetScript === "kn" ? "Target script: ಕನ್ನಡ (Kannada)" : "Target script: मराठी (Devanagari)");
+ const msgMap = {
+ kn: "Target script: ಕನ್ನಡ (Kannada)",
+ hi: "Target script: हिन्दी (Hindi Devanagari)",
+ mr: "Target script: मराठी (Marathi Devanagari)"
+ };
+ showToast(msgMap[targetScript]);
  }
 
  document.getElementById("topScriptSwitch").addEventListener("click", (e) => {
@@ -2938,11 +3140,13 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  document.getElementById("optSoftKa").checked = singerOpts.softKa;
  document.getElementById("optLightM").checked = singerOpts.lightM;
  document.getElementById("optCleanMrEnd").checked = singerOpts.cleanMrEnd;
+ document.getElementById("optKeepHiLa").checked = Boolean(singerOpts.keepHiLa);
+ document.getElementById("optLabCrossKn").checked = document.getElementById("convertCrossChk").checked;
  document.getElementById("optMarkZha").checked = singerOpts.markZha;
  document.querySelectorAll("#labModeRow button").forEach(b => {
  b.classList.toggle("btn-active", (b.dataset.nmode === "native") === singerOpts.nativeMode);
  });
- const sLbl = targetScript === "kn" ? "ಕನ್ನಡ" : "मराठी";
+ const sLbl = getScriptLabelNative(targetScript);
  document.getElementById("labReaderModeBadge").textContent = (singerOpts.nativeMode ? "Native Singer Mode" : "Strict Script") + " • " + sLbl;
  }
 
@@ -2969,18 +3173,35 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  function updateLabPillHint() {
  const el = document.getElementById("labPillHint");
  if (!el) return;
- const tgt = targetScript === "kn" ? "ಕನ್ನಡ" : "मराठी";
- if (labSourceHint === "Tamil") el.textContent = `Tamil → ${tgt}: Native voicing, poetic fixes, legacy ர repair & ழ் cues active.`;
+ const tgt = getScriptLabelNative(targetScript);
+ if (labSourceHint === "Tamil") el.textContent = `Tamil → ${tgt}: 85+ poetic/film words, cross-place voicing, Aaytham, legacy ர repair & ழ் cues active.`;
  else if (labSourceHint === "Telugu") el.textContent = `Telugu → ${tgt}: Decomposed vowel signs & short/long e/o normalized automatically.`;
- else if (labSourceHint === "Other") el.textContent = `Other Indian → ${tgt}: Malayalam chillu, Bengali, Gujarati, Punjabi & Odia supported.`;
- else el.textContent = `Auto-detects every Indian script block line-by-line (Tamil, Telugu, Malayalam, Bengali, Gujarati, Punjabi, Odia).`;
+ else if (labSourceHint === "Malayalam") el.textContent = `Malayalam → ${tgt}: Intervocalic voicing, chillus (ൻ ർ ൽ ൾ ൺ), ന്റ/റ്റ & ഴ cues active.`;
+ else if (labSourceHint === "Kannada") el.textContent = `Kannada → ${tgt}: Preserves crisp phrasing & adapts ಳ smoothly for ${tgt} readers.`;
+ else if (labSourceHint === "Other") el.textContent = `Other Indian → ${tgt}: Punjabi Adhak gemination, Bengali, Gujarati, Odia & Devanagari supported.`;
+ else el.textContent = `Auto-detects every Indian script line-by-line (Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali, Gujarati, Odia & Devanagari).`;
  }
+
+ const LAB_DEMO_SAMPLES = {
+ tamil: {
+ title: "Munbe Vaa (Demo)",
+ text: "முன்பே வா என் அன்பே வா\nஊனே வா உயிரே வா\nநான் நானா கேட்டேன் என்னை நானே\nநான் நீயா நெஞ்சம் சொன்னதே"
+ },
+ kannada: {
+ title: "Naguva Nayana (Demo)",
+ text: "ನಗುವ ನಯನ ಮಧುರ ಮೌನ\nಮಿಡಿವ ಹೃದಯ ಇರೇ ಮಾತೇಕೆ\nಹೊಸ ಭಾಷೆಯಿದು ರಸ ಕಾವ್ಯವಿದು\nಇದ ಹಾಡಲು ಕವಿ ಬೇಕೇ"
+ },
+ malayalam: {
+ title: "Harimuraleeravam (Demo)",
+ text: "ഹരിമുരളീരവം ഹരിതവൃന്ദാവനം\nപ്രണയസരസ്സിലെ മധുരസംഗീതം\nമഴവില്ലിൻ അഴകേ മനസ്സിൻ നിറമേ"
+ }
+ };
 
  function renderLabReader() {
  const raw = document.getElementById("labSourceInput").value;
  const titleVal = document.getElementById("labTitleInput").value.trim();
  const fontPx = parseInt(document.getElementById("labFontSlider").value, 10) || 20;
- const sLbl = targetScript === "kn" ? "ಕನ್ನಡ" : "मराठी";
+ const sLbl = getScriptLabelNative(targetScript);
  document.getElementById("labReaderTitle").textContent = titleVal ? `${titleVal} — ${sLbl} Sight-Reading` : `${sLbl} Sight-Reading Lab — Live Preview`;
  updateLabPillHint();
 
@@ -2995,7 +3216,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
 
  const body = document.getElementById("labReaderBody");
  if (!raw.trim()) {
- body.innerHTML = `<div class="hint" style="font-size:13px;padding:24px 10px;text-align:center;">Paste any <strong>Tamil</strong> or <strong>Telugu</strong> song on the left.<br>Read in <strong>${sLbl}</strong> while listening to the track — and tap <strong>Auto-Scroll</strong> for hands-free singing!</div>`;
+ body.innerHTML = `<div class="hint" style="font-size:13px;padding:24px 10px;text-align:center;">Paste any <strong>Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali, Gujarati, or Odia</strong> song on the left.<br>Sing naturally in <strong>${sLbl}</strong> with Interlinear Sync &amp; hands-free <strong>Auto-Scroll</strong>!<div class="demo-row"><button type="button" class="btn btn-sm" data-demo="tamil">Try Tamil Demo</button><button type="button" class="btn btn-sm" data-demo="kannada">Try Kannada Demo</button><button type="button" class="btn btn-sm" data-demo="malayalam">Try Malayalam Demo</button></div></div>`;
  return;
  }
  const includeCross = document.getElementById("convertCrossChk").checked;
@@ -3027,28 +3248,15 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
 
  // ===== TAB SWITCHING & PRIVACY SURFACE CONTROL =====
  function refreshTopPrivacyControls() {
+ // Show Lock button right beside Power on BOTH tabs whenever owner studio is unlocked
+ document.getElementById("stageLockBtn").classList.toggle("hidden", !stageUnlocked);
  const onUnlockedStage = (activeWorkspaceTab === "stage" && stageUnlocked);
- document.getElementById("stageLockBtn").classList.toggle("hidden", !onUnlockedStage);
  const badge = document.getElementById("catalogCountBadge");
  if (badge) {
- if (onUnlockedStage && SONGS.length) {
- badge.classList.remove("hidden");
- } else {
- badge.classList.add("hidden");
- }
+ badge.classList.toggle("hidden", !(onUnlockedStage && SONGS.length));
  }
  const stageBtn = document.getElementById("tabBtnStage");
  if (stageBtn) stageBtn.textContent = stageUnlocked ? "Stage PDF Studio" : "Stage PDF Studio 🔒";
-
- const sendBtn = document.getElementById("labSendToStageBtn");
- const sendNote = document.getElementById("labSendNote");
- if (sendBtn) {
- sendBtn.classList.toggle("hidden", !stageUnlocked);
- sendBtn.textContent = (stageUnlocked && currentSong)
- ? `→ Send to ${currentSong.song_id}`
- : "→ Send to Stage PDF";
- }
- if (sendNote) sendNote.classList.toggle("hidden", !stageUnlocked);
  }
 
  function switchWorkspaceTab(tabName) {
@@ -3569,7 +3777,16 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  document.getElementById("stripCreditsChk").addEventListener("change", renderSheet);
  document.getElementById("translitTitleChk").addEventListener("change", () => { schedulePersistDraft(); renderSheet(); });
  document.getElementById("showSargamChk").addEventListener("change", renderSheet);
- document.getElementById("convertCrossChk").addEventListener("change", () => { renderSheet(); renderLabReader(); });
+ document.getElementById("convertCrossChk").addEventListener("change", (e) => {
+ const labChk = document.getElementById("optLabCrossKn");
+ if (labChk) labChk.checked = e.target.checked;
+ renderSheet(); renderLabReader();
+ });
+ document.getElementById("optLabCrossKn").addEventListener("change", (e) => {
+ const stChk = document.getElementById("convertCrossChk");
+ if (stChk) stChk.checked = e.target.checked;
+ renderSheet(); renderLabReader();
+ });
 
  document.getElementById("translitBtn").addEventListener("click", () => {
  const ta = document.getElementById("lyricsInput");
@@ -3580,7 +3797,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  if (converted === raw) {
  showToast(targetScript === "kn"
  ? "Already in Kannada/Devanagari/English (tick cross-script box to convert Hindi/Marathi)"
- : "Already in Devanagari/English (tick cross-script box to convert Kannada)");
+ : `Already in ${getScriptLabelNative(targetScript)} / English`);
  return;
  }
  undoBuffer = raw;
@@ -3588,7 +3805,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  document.getElementById("undoTranslitBtn").style.display = "inline-flex";
  schedulePersistDraft();
  renderSheet();
- showToast(targetScript === "kn" ? "Converted to ಕನ್ನಡ offline!" : "Converted to मराठी offline!");
+ showToast(`Converted to ${getScriptLabelNative(targetScript)} offline!`);
  });
 
  document.getElementById("undoTranslitBtn").addEventListener("click", () => {
@@ -3848,7 +4065,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  });
  [
  ["optSoftAi","softAi"],["optSoftNdra","softNdra"],["optSoftKa","softKa"],
- ["optLightM","lightM"],["optCleanMrEnd","cleanMrEnd"],["optMarkZha","markZha"]
+ ["optLightM","lightM"],["optCleanMrEnd","cleanMrEnd"],["optKeepHiLa","keepHiLa"],["optMarkZha","markZha"]
  ].forEach(([elId, key]) => {
  document.getElementById(elId).addEventListener("change", (e) => {
  singerOpts[key] = e.target.checked; saveSingerOpts(); renderSheet(); renderLabReader();
@@ -3862,7 +4079,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  const tgt = tgtEl.value.trim();
  if (!src || !tgt) { showToast("Enter both the source word and your reading"); return; }
  dicts[targetScript][src] = tgt;
- saveDict(targetScript === "kn" ? STORAGE_DICT_KN_KEY : STORAGE_DICT_MR_KEY, dicts[targetScript]);
+ saveDict(getDictStorageKey(targetScript), dicts[targetScript]);
  srcEl.value = ""; tgtEl.value = "";
  renderCustomDictUI(); renderLabReader(); renderSheet();
  showToast(`Taught: ${src} → ${tgt}`);
@@ -3872,7 +4089,7 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  if (!btn) return;
  const k = btn.dataset.delk;
  delete dicts[targetScript][k];
- saveDict(targetScript === "kn" ? STORAGE_DICT_KN_KEY : STORAGE_DICT_MR_KEY, dicts[targetScript]);
+ saveDict(getDictStorageKey(targetScript), dicts[targetScript]);
  renderCustomDictUI(); renderLabReader(); renderSheet();
  showToast(`Removed override for ${k}`);
  });
@@ -3914,89 +4131,157 @@ details.meta-drawer summary::-webkit-details-marker { display: none; }
  if (card.scrollTop + card.clientHeight >= card.scrollHeight - 2) stopLabAutoScroll();
  }, 45);
  });
- document.getElementById("labCleanBtn").addEventListener("click", () => {
+ function flashActionBtn(btnEl, flashLabel, restoreLabelFn) {
+ if (!btnEl) return;
+ clearTimeout(btnEl._flashT);
+ const origTxt = btnEl._origTxt || btnEl.textContent;
+ btnEl._origTxt = origTxt;
+ btnEl.classList.add("is-flashed");
+ if (flashLabel) btnEl.textContent = flashLabel;
+ btnEl._flashT = setTimeout(() => {
+ btnEl.classList.remove("is-flashed");
+ btnEl.textContent = restoreLabelFn ? restoreLabelFn() : origTxt;
+ delete btnEl._origTxt;
+ }, 1250);
+ }
+
+ document.getElementById("labReaderBody").addEventListener("click", (e) => {
+ const btn = e.target.closest("button[data-demo]");
+ if (!btn) return;
+ const demo = LAB_DEMO_SAMPLES[btn.dataset.demo];
+ if (!demo) return;
+ document.getElementById("labTitleInput").value = demo.title;
+ document.getElementById("labSourceInput").value = demo.text;
+ try { localStorage.setItem(STORAGE_LAB_TEXT_KEY, demo.text); } catch (err) {}
+ renderLabReader();
+ showToast(`Loaded ${demo.title} — try switching ಕನ್ನಡ • हिन्दी • मराठी!`);
+ });
+
+ document.getElementById("labCleanBtn").addEventListener("click", (e) => {
  const ta = document.getElementById("labSourceInput");
  if (!ta.value.trim()) { showToast("Paste lyrics first"); return; }
  ta.value = cleanAndStructureLyrics(repairLegacyTamil(ta.value));
- try { localStorage.setItem(STORAGE_LAB_TEXT_KEY, ta.value); } catch (e) {}
+ try { localStorage.setItem(STORAGE_LAB_TEXT_KEY, ta.value); } catch (err) {}
  renderLabReader();
+ flashActionBtn(e.currentTarget, "✓ Cleaned", () => "Clean Stanzas");
  showToast("Cleaned stanzas & repaired legacy Tamil glyphs!");
  });
- document.getElementById("labCopyOutBtn").addEventListener("click", () => {
+ document.getElementById("labCopyOutBtn").addEventListener("click", (e) => {
  const raw = document.getElementById("labSourceInput").value;
  if (!raw.trim()) { showToast("Paste lyrics first"); return; }
  const plain = transliterateText(raw, targetScript, document.getElementById("convertCrossChk").checked, singerOpts, false);
- copyTextHelper(plain, targetScript === "kn" ? "Copied Native Singer ಕನ್ನಡ lyrics!" : "Copied Native Singer मराठी lyrics!");
+ copyTextHelper(plain, `Copied Native Singer ${getScriptLabelNative(targetScript)} lyrics!`);
+ flashActionBtn(e.currentTarget, "✓ Copied", () => `Copy ${getScriptLabelNative(targetScript)}`);
  });
- document.getElementById("labCopyMdBtn").addEventListener("click", () => {
+ document.getElementById("labCopyMdBtn").addEventListener("click", (e) => {
  const raw = document.getElementById("labSourceInput").value;
  if (!raw.trim()) { showToast("Paste lyrics first"); return; }
  const cleaned = cleanAndStructureLyrics(repairLegacyTamil(raw));
  const converted = transliterateText(cleaned, targetScript, document.getElementById("convertCrossChk").checked, singerOpts, false);
- const stanzas = parseLyrics(converted, targetScript === "kn" ? "Kannada" : "Marathi", true);
+ const stanzas = parseLyrics(converted, getScriptLangName(targetScript), true);
  if (!stanzas.length) { showToast("Paste lyrics first"); return; }
  const md = stanzas.map(st => {
  const header = st.nat ? `**${st.en} • ${st.nat}**` : `**${st.en}**`;
  return `${header}\n${st.lines.join(" \n")}`;
  }).join("\n\n");
- copyTextHelper(md, "Copied clean Markdown (ready for Obsidian or + New Song)!");
+ copyTextHelper(md, "Copied clean Markdown lyrics!");
+ flashActionBtn(e.currentTarget, "✓ Copied MD", () => "Copy MD");
  });
- document.getElementById("labClearBtn").addEventListener("click", () => {
+ document.getElementById("labClearBtn").addEventListener("click", (e) => {
  document.getElementById("labSourceInput").value = "";
- try { localStorage.setItem(STORAGE_LAB_TEXT_KEY, ""); } catch (e) {}
+ document.getElementById("labTitleInput").value = "";
+ try { localStorage.setItem(STORAGE_LAB_TEXT_KEY, ""); } catch (err) {}
  stopLabAutoScroll(); renderLabReader();
+ flashActionBtn(e.currentTarget, "✓ Cleared", () => "Clear");
  });
- document.getElementById("labSendToStageBtn").addEventListener("click", () => {
- const raw = document.getElementById("labSourceInput").value;
- if (!raw.trim()) { showToast("Paste lyrics in the Lab first", true); return; }
- const labTitle = document.getElementById("labTitleInput").value.trim();
- if (!currentSong && labTitle) standaloneTitle = labTitle;
- const plain = transliterateText(cleanAndStructureLyrics(raw), targetScript, document.getElementById("convertCrossChk").checked, singerOpts, false);
- document.getElementById("lyricsInput").value = plain;
- if (currentSong) schedulePersistDraft();
- switchWorkspaceTab("stage");
- renderSheet();
- requestAnimationFrame(() => {
- const pv = document.getElementById("previewStage");
- if (pv) pv.scrollIntoView({ behavior: "smooth", block: "start" });
+ document.getElementById("labShareBtn").addEventListener("click", async (e) => {
+ const shareUrl = "https://nambikmusic.github.io/stage.html";
+ const shareData = {
+ title: "Nambik LyricLab — Sing Any Indian Song",
+ text: "Free offline sight-reading tool for singers & actors: read Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali & more in ಕನ್ನಡ • हिन्दी • मराठी! By @NambikMusic",
+ url: shareUrl
+ };
+ if (navigator.share) {
+ try {
+ await navigator.share(shareData);
+ flashActionBtn(e.currentTarget, "✓ Shared", () => "Share Tool");
+ return;
+ } catch (err) {
+ if (err && err.name === "AbortError") return;
+ }
+ }
+ copyTextHelper(`${shareData.text}\n${shareUrl}`, "Copied Nambik LyricLab share link!");
+ flashActionBtn(e.currentTarget, "✓ Link Copied", () => "Share Tool");
  });
- const dest = currentSong ? currentSong.song_id : (standaloneTitle || "Custom Sheet");
- showToast(`Sent ${targetScript === "kn" ? "ಕನ್ನಡ" : "मराठी"} lyrics to ${dest} (Stage PDF Studio)`);
- });
- document.getElementById("labQuickPrintBtn").addEventListener("click", () => {
- const raw = document.getElementById("labSourceInput").value;
- if (!raw.trim()) { showToast("Paste lyrics first"); return; }
- const titleVal = document.getElementById("labTitleInput").value.trim() || "Generic Sight-Reading Sheet";
- const includeCross = document.getElementById("convertCrossChk").checked;
- const plain = transliterateText(cleanAndStructureLyrics(raw), targetScript, includeCross, singerOpts, false);
- const stanzas = parseLyrics(plain, targetScript === "kn" ? "Kannada" : "Marathi", true);
- const totalLines = stanzas.reduce((sum, st) => sum + st.lines.length, 0);
- const useTwo = stanzas.length >= 4 || totalLines > 16;
- const fPt = useTwo ? (totalLines > 28 ? 9.6 : 10.6) : (totalLines > 14 ? 12.2 : 13.4);
- const lh = useTwo ? 1.50 : 1.7;
- document.getElementById("lp_title").textContent = transliterateText(titleVal, targetScript, includeCross, singerOpts, false);
- document.getElementById("lp_sub").textContent = `(${singerOpts.nativeMode ? "Native Singer Mode" : "Strict Script"} • ${targetScript === "kn" ? "ಕನ್ನಡ" : "मराठी"} • Sa = C#)`;
- let html = "";
+
+ function renderLabQuickPrintBody(stanzas, useTwo, fPt, lh, compactGap) {
  const pallavis = stanzas.filter(st => st.isPallavi);
  const charanas = stanzas.filter(st => !st.isPallavi);
+ const mb = compactGap ? "4.5pt" : "8pt";
+ const padP = compactGap ? "4pt 8pt" : "5.5pt 10pt";
+ const padC = compactGap ? "1pt 6pt 4.5pt 2pt" : "2pt 8pt 7.5pt 2pt";
+ let html = "";
  pallavis.forEach(p => {
- html += `<div class="stanza-pallavi"><div class="section-tag"><span class="sec-en">${escapeHtml(p.en)}</span></div><p class="lyrics-text" style="font-size:${(fPt+0.6).toFixed(1)}pt;line-height:${lh};">${formatLyricHtml(p.lines)}</p></div>`;
+ html += `<div class="stanza-pallavi" style="margin-bottom:${mb};padding:${padP};"><div class="section-tag"><span class="sec-en">${escapeHtml(p.en)}</span></div><p class="lyrics-text" style="font-size:${(fPt + (useTwo ? 0.4 : 0.2)).toFixed(1)}pt;line-height:${lh.toFixed(2)};">${formatLyricHtml(p.lines)}</p></div>`;
  });
  if (useTwo && charanas.length) {
  let rowsHtml = "";
  for (let i = 0; i < charanas.length; i += 2) {
  const cL = charanas[i], cR = charanas[i + 1];
- const tdL = `<td class="charana-cell"><div class="section-tag"><span class="sec-en">${escapeHtml(cL.en)}</span></div><p class="lyrics-text" style="font-size:${fPt.toFixed(1)}pt;line-height:${lh};">${formatLyricHtml(cL.lines)}</p></td>`;
- const tdR = cR ? `<td class="charana-cell charana-right"><div class="section-tag"><span class="sec-en">${escapeHtml(cR.en)}</span></div><p class="lyrics-text" style="font-size:${fPt.toFixed(1)}pt;line-height:${lh};">${formatLyricHtml(cR.lines)}</p></td>` : '<td class="charana-cell charana-right"></td>';
+ const tdL = `<td class="charana-cell" style="padding:${padC};"><div class="section-tag"><span class="sec-en">${escapeHtml(cL.en)}</span></div><p class="lyrics-text" style="font-size:${fPt.toFixed(1)}pt;line-height:${lh.toFixed(2)};">${formatLyricHtml(cL.lines)}</p></td>`;
+ const tdR = cR ? `<td class="charana-cell charana-right" style="padding:${padC};padding-left:9pt;"><div class="section-tag"><span class="sec-en">${escapeHtml(cR.en)}</span></div><p class="lyrics-text" style="font-size:${fPt.toFixed(1)}pt;line-height:${lh.toFixed(2)};">${formatLyricHtml(cR.lines)}</p></td>` : '<td class="charana-cell charana-right"></td>';
  rowsHtml += `<tr>${tdL}${tdR}</tr>`;
  }
  html += `<table class="charana-grid">${rowsHtml}</table>`;
  } else {
  charanas.forEach(c => {
- html += `<div class="stanza-charana"><div class="section-tag"><span class="sec-en">${escapeHtml(c.en)}</span></div><p class="lyrics-text" style="font-size:${fPt.toFixed(1)}pt;line-height:${lh};">${formatLyricHtml(c.lines)}</p></div>`;
+ html += `<div class="stanza-charana" style="margin-bottom:${mb};"><div class="section-tag"><span class="sec-en">${escapeHtml(c.en)}</span></div><p class="lyrics-text" style="font-size:${fPt.toFixed(1)}pt;line-height:${lh.toFixed(2)};">${formatLyricHtml(c.lines)}</p></div>`;
  });
  }
- document.getElementById("lp_body").innerHTML = html;
+ return html;
+ }
+
+ document.getElementById("labQuickPrintBtn").addEventListener("click", () => {
+ const raw = document.getElementById("labSourceInput").value;
+ if (!raw.trim()) { showToast("Paste lyrics first"); return; }
+ const titleVal = document.getElementById("labTitleInput").value.trim() || "Sight-Reading Lyric Sheet";
+ const includeCross = document.getElementById("convertCrossChk").checked;
+ const plain = transliterateText(cleanAndStructureLyrics(raw), targetScript, includeCross, singerOpts, false);
+ const stanzas = parseLyrics(plain, getScriptLangName(targetScript), true);
+ const totalLines = stanzas.reduce((sum, st) => sum + st.lines.length, 0);
+
+ document.getElementById("lp_title").textContent = transliterateText(titleVal, targetScript, includeCross, singerOpts, false);
+ document.getElementById("lp_sub").textContent = `(${singerOpts.nativeMode ? "Native Singer Mode" : "Strict Script"} • ${getScriptLabelNative(targetScript)})`;
+
+ // Measure off-screen & auto-fit guaranteed onto 1 A4 page so QR footer NEVER spills onto Page 2!
+ const wrap = document.getElementById("labPrintSheetWrap");
+ const sheet = document.getElementById("labPrintSheet");
+ const bodyEl = document.getElementById("lp_body");
+ wrap.style.cssText = "display:block;position:fixed;left:-9999px;top:0;width:210mm;visibility:hidden;pointer-events:none;";
+ sheet.style.cssText = "height:auto;min-height:0;max-height:none;padding:9mm 12mm 8mm 18mm;";
+
+ let useTwo = stanzas.length >= 4 || totalLines > 16;
+ let fPt = useTwo ? 11.0 : 13.0;
+ let lh = useTwo ? 1.52 : 1.68;
+ let compactGap = false;
+ const MAX_A4_PX = 1096; // ~290mm at 96dpi -> locks lyrics + QR footer cleanly on Page 1
+
+ for (let attempt = 0; attempt < 26; attempt++) {
+ bodyEl.innerHTML = renderLabQuickPrintBody(stanzas, useTwo, fPt, lh, compactGap);
+ if (sheet.scrollHeight <= MAX_A4_PX) break;
+ if (!useTwo && stanzas.filter(s => !s.isPallavi).length >= 2) {
+ useTwo = true;
+ fPt = Math.min(fPt, 10.8);
+ lh = Math.min(lh, 1.50);
+ continue;
+ }
+ if (fPt > 7.4) fPt = Math.max(7.4, fPt - 0.35);
+ if (lh > 1.24) lh = Math.max(1.24, lh - 0.03);
+ if (attempt >= 6) compactGap = true;
+ }
+ wrap.removeAttribute("style");
+ sheet.removeAttribute("style");
+
  prevPrintTitle = document.title;
  document.title = `Nambik Sight-Read - ${titleVal.replace(/[\\/:*?"<>|]/g, "")}`;
  document.body.classList.add("print-lab-mode");
