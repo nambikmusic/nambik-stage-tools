@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.6 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.7 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -38,7 +38,8 @@
   --rose: #fda4af;
   --rose-dim: rgba(251,113,133,0.16);
   --radius: 13px;
-  --sel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b6c6dc' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --sel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23dce6f5' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --sel-chevron-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%23f5b942' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Kannada", "Kannada Sangam MN", "Noto Sans Tamil", "Tamil Sangam MN", "Noto Sans Telugu", "Telugu Sangam MN", sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -115,12 +116,18 @@ input[type="file"] {
 select {
   background-image: var(--sel-chevron);
   background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 13px 13px;
-  padding-right: 30px;
+  background-position: right 9px center;
+  background-size: 15px 15px;
+  padding-right: 32px;
   cursor: pointer;
 }
-.sel-compact { width: auto; height: 34px !important; padding: 0 28px 0 10px !important; font-size: 12px; }
+.sel-compact { width: auto; height: 34px !important; padding: 0 30px 0 10px !important; font-size: 12px; }
+#fPageSize {
+  background-image: var(--sel-chevron-gold);
+  background-size: 17px 17px;
+  background-position: right 8px center;
+  padding-right: 32px !important;
+}
 @media (max-width: 720px) {
   input:not([type="checkbox"]):not([type="file"]), select, textarea { font-size: 16px; }
   .sel-compact { font-size: 14.5px; }
@@ -189,7 +196,7 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .dot.warn { background: var(--amber); box-shadow: none; }
 .dot.err { background: var(--rose); box-shadow: none; }
 
-/* Balanced Topbar: Row 1 = Brand + Privacy Icons (Lock & Wipe); Row 2 = Roomy 4-Button Action Bar */
+/* Balanced Topbar: Row 1 = Brand + Privacy Icons (Lock & Power); Row 2 = 5-Button Action Bar with Sync Vault */
 .top-head-row {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
 }
@@ -197,21 +204,34 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   display: flex; align-items: center; gap: 6px; flex-shrink: 0;
 }
 .top-actions {
-  display: flex; align-items: center; gap: 7px; min-width: 0;
+  display: flex; align-items: center; gap: 6px; min-width: 0;
 }
-.top-actions .btn { height: 38px; font-size: 12.2px; }
+.top-actions .btn { height: 38px; font-size: 12px; padding: 0 10px; }
 .top-actions .btn-icon, .top-privacy .btn-icon { width: 38px; height: 38px; padding: 0; }
+.sync-vault-badge {
+  font-size: 10px; font-weight: 800; height: 17px; min-width: 17px; padding: 0 5px;
+  border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--amber); color: #0b0e14; line-height: 1;
+}
+.sync-vault-badge.conflict { background: var(--rose); color: #0b0e14; }
+.btn-gold .sync-vault-badge { background: rgba(11,14,20,0.22); color: #0b0e14; }
+.drone-word { display: inline; }
 @media (max-width: 760px) {
-  .topbar-inner { flex-direction: column; align-items: stretch; gap: 9px; padding: 10px 12px; }
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; padding: 9px 11px; }
   .top-head-row { width: 100%; }
   .top-actions {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px 38px;
-    gap: 7px;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) 36px 36px;
+    gap: 5px;
     width: 100%;
   }
-  .top-actions .btn { width: 100%; padding: 0 10px; }
-  .top-actions .btn-icon { width: 38px; padding: 0; }
+  .top-actions .btn { width: 100%; height: 36px; padding: 0 7px; font-size: 11.4px; gap: 4px; }
+  .top-actions .btn-icon { width: 36px; height: 36px; padding: 0; }
+  #droneBtn { padding: 0 9px; }
+}
+@media (max-width: 440px) {
+  .drone-word { display: none; }
+  .top-actions .btn { font-size: 11px; padding: 0 6px; }
 }
 @media (min-width: 761px) {
   .topbar-inner { flex-wrap: nowrap; }
@@ -244,15 +264,25 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 .ql-teal .ico { color: var(--teal); }
 .ql-purple .ico { color: var(--purple); }
 
-/* Compact 1-Line Sync Strip */
+/* Golden-Bordered Truth & Sync Strip (with merged Obsidian Pull Alert) */
 .sync-strip {
   display: flex; flex-direction: column; gap: 6px;
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
-  padding: 7px 10px; margin-bottom: 9px; font-size: 11px; min-width: 0; max-width: 100%;
+  background: var(--bg-elev); border: 1px solid rgba(245,185,66,0.52); border-radius: 12px;
+  padding: 8px 10px; margin-bottom: 9px; font-size: 11px; min-width: 0; max-width: 100%;
+}
+.sync-strip.has-conflict { border-color: rgba(251,113,133,0.65); }
+.sync-main-row {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0;
 }
 @media (min-width: 780px) {
-  .sync-strip { flex-direction: row; align-items: center; justify-content: space-between; padding: 7px 11px; }
+  .sync-main-row { flex-direction: row; align-items: center; justify-content: space-between; }
 }
+.sync-inline-alert {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px;
+  padding-top: 7px; margin-top: 1px; border-top: 1px solid rgba(245,185,66,0.28);
+  font-size: 11.4px;
+}
+.sync-inline-alert.conflict { border-top-color: rgba(251,113,133,0.38); }
 .sync-pills {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
   width: 100%; min-width: 0; align-items: center;
@@ -317,11 +347,12 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .tag-filter-strip::-webkit-scrollbar { display: none; }
 .pill-tag {
-  flex-shrink: 0; height: 29px; padding: 0 10px; border-radius: 999px; font-size: 11.4px; font-weight: 700;
-  line-height: 1; background: rgba(245,185,66,0.11); border: 1px solid rgba(245,185,66,0.42); color: var(--gold);
+  flex-shrink: 0; height: 31px; padding: 0 11px; border-radius: 999px; font-size: 11.8px; font-weight: 700;
+  line-height: 1; background: var(--bg-card); border: 1px solid #394f75; color: #dce6f5;
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
 }
-.pill-tag.active { background: var(--gold); border-color: var(--gold); color: #0b0e14; }
+.pill-tag:hover { border-color: var(--gold); color: #ffffff; }
+.pill-tag.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
 .pill-tag-more {
   flex-shrink: 0; height: 29px; padding: 0 9px; border-radius: 999px; font-size: 10.8px; font-weight: 700;
   line-height: 1; background: var(--bg-elev); border: 1px dashed var(--border); color: var(--muted);
@@ -370,15 +401,33 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
 }
 .search-clr:hover { color: var(--text); background: rgba(255,255,255,0.06); }
 #btnResetFilters { height: 40px; padding: 0 12px; flex-shrink: 0; }
-#btnToggleFilters { height: 40px; padding: 0 11px; flex-shrink: 0; gap: 5px; }
+#btnToggleFilters { height: 40px; padding: 0 10px 0 11px; flex-shrink: 0; gap: 4px; }
 #btnToggleFilters.has-active { border-color: var(--gold); color: var(--gold); -webkit-text-fill-color: var(--gold); background: var(--gold-dim); }
+.flt-chev {
+  width: 17px; height: 17px; flex-shrink: 0; color: var(--gold);
+  stroke: currentColor; fill: none; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 0.16s ease;
+}
+.flt-chev.is-collapsed { transform: rotate(-90deg); }
 .filters select { height: 40px; padding: 0 28px 0 11px; }
 
 .results-meta {
   font-size: 12px; color: var(--muted); margin-bottom: 9px;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
 }
-.results-meta-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.results-meta-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.top-pager {
+  display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+}
+.top-pager .btn-pg {
+  width: 30px; height: 34px; padding: 0; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+  font-size: 16px; font-weight: 800; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.top-pager .btn-pg:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.top-pager .btn-pg:disabled { opacity: 0.4; cursor: not-allowed; }
+.top-pager .page-num { min-width: 30px; height: 34px; padding: 0 7px; font-size: 12px; cursor: default; }
 .view-switch {
   display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border);
   border-radius: 8px; padding: 2px; gap: 2px; height: 34px; align-items: center;
@@ -543,6 +592,19 @@ label.fld-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transf
   height: 34px; padding: 0 8px; font-size: 11px;
 }
 .list-row-btns .act-ico { width: 34px; padding: 0; }
+.list-row-btns .act-btn.play-open { border-color: var(--gold); box-shadow: 0 0 0 1.5px rgba(245,185,66,0.45); }
+.play-picker-bar {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  padding-top: 6px; margin-top: 2px; border-top: 1px solid rgba(52,71,105,0.65);
+}
+.play-picker-bar .act-btn, .play-picker-bar a.act-btn:link, .play-picker-bar a.act-btn:visited {
+  height: 36px; font-size: 11.8px; gap: 5px; padding: 0 8px;
+}
+.ev-search-row {
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 8px;
+}
+.ev-search-row .search-input-box { flex: 1.25 1 180px; }
+.ev-search-row select { flex: 1 1 155px; height: 40px; }
 .list-pick-chk {
   width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; cursor: pointer;
   border: 1.5px dashed rgba(94,234,212,0.55); background: rgba(45,212,191,0.08); color: var(--teal);
@@ -786,7 +848,8 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 .lyr-refrain { color: var(--muted); font-weight: 600; }
 .lyr-empty {
   background: var(--bg); border: 1px dashed var(--border); border-radius: 12px;
-  padding: 20px 14px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.55;
+  padding: 24px 16px; min-height: 190px; display: flex; align-items: center; justify-content: center;
+  text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.55;
 }
 .lyr-meta { font-size: 11px; color: var(--muted); line-height: 1.3; }
 .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; align-items: center; }
@@ -906,26 +969,26 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
   border-color: rgba(251,191,36,0.45) !important;
 }
 
-/* Pick-for-Event Staged Mode Bar (Zero Sheet Writes Until Apply) */
+/* Bulk Organize Mode Bar (Golden Frame • Atomic Sheet Write + Undo) */
 .pick-bar {
-  background: linear-gradient(145deg, rgba(45,212,191,0.12), rgba(18,24,38,0.96));
-  border: 1px solid rgba(94,234,212,0.5); border-radius: 13px;
-  padding: 10px 11px; margin-bottom: 10px;
-  display: flex; flex-direction: column; gap: 8px;
+  background: linear-gradient(145deg, rgba(245,185,66,0.10), rgba(18,24,38,0.98));
+  border: 1.5px solid rgba(245,185,66,0.62); border-radius: 13px;
+  padding: 12px 13px; margin-bottom: 11px;
+  display: flex; flex-direction: column; gap: 10px;
 }
 .pick-bar-top {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px;
 }
 .pick-bar-sel-row {
-  display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
 }
-.pick-bar-sel-row .btn { height: 29px; padding: 0 9px; font-size: 11px; }
+.pick-bar-sel-row .btn { height: 31px; padding: 0 11px; font-size: 11.4px; }
 .pick-bar-target {
-  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%;
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center; width: 100%;
 }
-.pick-bar-target select { height: 36px !important; flex: 1 1 145px; font-size: 12.5px; }
-.pick-bar-target input { height: 36px !important; flex: 1 1 135px; font-size: 12.5px; }
-.bulk-val-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 2 1 200px; min-width: 0; }
+.pick-bar-target select { height: 38px !important; flex: 1.35 1 175px; font-size: 12.5px; }
+.pick-bar-target input { height: 38px !important; flex: 1 1 145px; font-size: 12.5px; }
+.bulk-val-wrap { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; flex: 2 1 220px; min-width: 0; }
 .bulk-val-wrap .btn { height: 36px; padding: 0 10px; flex-shrink: 0; }
 @media (max-width: 720px) {
   .pick-bar-target select, .pick-bar-target input { font-size: 16px; }
@@ -1125,7 +1188,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.6</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.7</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1160,7 +1223,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.6</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.7</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1168,19 +1231,24 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
           <button type="button" class="btn btn-icon btn-lock" onclick="lockAppKeepCache()" title="Lock (Keep Offline Cache)" aria-label="Lock and keep offline cache">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </button>
-          <button type="button" class="btn btn-icon btn-rose" onclick="confirmWipeAndLock()" title="Wipe Local Cache &amp; Lock" aria-label="Wipe local cache and lock device">
-            <svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <button type="button" class="btn btn-icon btn-rose" onclick="confirmWipeAndLock()" title="Wipe Local Cache &amp; Power Off Session" aria-label="Wipe local cache and lock device">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
           </button>
         </div>
       </div>
       <div class="top-actions">
         <button type="button" id="droneBtn" class="btn btn-drone" onclick="toggleDrone()" aria-label="Toggle C# Tanpura Drone">
           <svg class="ico" id="droneIco" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          <span id="droneLbl">C# Drone</span>
+          <span id="droneLbl">C#<span class="drone-word"> Drone</span></span>
         </button>
         <button type="button" class="btn btn-gold" onclick="openCaptureModal('single')" aria-label="Add New Song">
           <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>New Song</span>
+        </button>
+        <button type="button" class="btn" id="btnSyncVault" onclick="switchTab('sync')" title="Open Sync Vault" aria-label="Sync Vault">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.36 6.36"/><polyline points="3 21 3 15 9 15"/><path d="M3 12a9 9 0 0 1 15.36-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Sync Vault</span>
+          <span id="syncTabBadge" class="sync-vault-badge hidden">0</span>
         </button>
         <button type="button" class="btn btn-icon" id="btnRefresh" onclick="pullLiveFromCloud(true)" title="Refresh live sheet" aria-label="Refresh live sheet">
           <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
@@ -1195,14 +1263,16 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
   <main class="wrap">
     <div class="qlinks" id="quickLinksBar"></div>
 
-    <div class="sync-strip">
-      <div class="sync-head-row">
-        <span class="small-muted" id="syncTruthHint">Truth: Sheet ↔ Obsidian • Lyrics → Lyrics_Store</span>
-        <button type="button" id="btnUndoLast" class="btn btn-sm undo-pill-btn hidden" onclick="undoLastEdit()"></button>
+    <div class="sync-strip" id="syncStripBox">
+      <div class="sync-main-row">
+        <div class="sync-head-row">
+          <span class="small-muted" id="syncTruthHint">Truth: Sheet ↔ Obsidian • Lyrics → Lyrics_Store</span>
+          <button type="button" id="btnUndoLast" class="btn btn-sm undo-pill-btn hidden" onclick="undoLastEdit()"></button>
+        </div>
+        <div class="sync-pills" id="syncPills"></div>
       </div>
-      <div class="sync-pills" id="syncPills"></div>
+      <div id="syncActionBanner" class="sync-inline-alert hidden"></div>
     </div>
-    <div id="syncActionBanner" class="sync-alert hidden"></div>
 
     <div class="kpi-grid" id="kpiGrid"></div>
     <div class="lang-strip" id="langStrip"></div>
@@ -1215,7 +1285,11 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       </button>
       <button type="button" class="tab" data-tab="events" onclick="switchTab('events')">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        Event Planner <span class="tab-badge" id="eventsTabCount">0</span>
+        Event Manager <span class="tab-badge" id="eventsTabCount">0</span>
+      </button>
+      <button type="button" class="tab" data-tab="sets" onclick="switchTab('sets')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Sets &amp; Medleys <span class="tab-badge" id="setsTabCount">0</span>
       </button>
       <button type="button" class="tab" data-tab="reels" onclick="switchTab('reels')">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="8" y1="4" x2="6" y2="9"/><line x1="16" y1="4" x2="14" y2="9"/></svg>
@@ -1223,15 +1297,7 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
       </button>
       <button type="button" class="tab" data-tab="planner" onclick="switchTab('planner')">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Routine &amp; Planner
-      </button>
-      <button type="button" class="tab" data-tab="sets" onclick="switchTab('sets')">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        Sets &amp; Medleys <span class="tab-badge" id="setsTabCount">0</span>
-      </button>
-      <button type="button" class="tab" data-tab="sync" onclick="switchTab('sync')">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.36 6.36"/><polyline points="3 21 3 15 9 15"/><path d="M3 12a9 9 0 0 1 15.36-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-        Sync &amp; Vault <span class="tab-badge" id="syncTabBadge">0</span>
+        Routine Planner
       </button>
     </div>
 
@@ -1276,22 +1342,24 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
           <span id="resCount">Showing 0 songs</span>
           <button type="button" id="btnPinFilteredEvent" class="btn btn-sm pin-inline-btn hidden" onclick="togglePinFromFilter()"></button>
-          <button type="button" id="btnPickMode" class="btn btn-sm pin-inline-btn btn-blue" onclick="togglePickMode()">Select / Bulk</button>
+          <button type="button" id="btnPickMode" class="btn btn-sm pin-inline-btn btn-blue" onclick="togglePickMode()">Bulk Organize</button>
         </div>
         <div class="results-meta-right">
           <div class="view-switch" role="group" aria-label="View Mode">
-            <button type="button" id="btnViewCards" class="view-btn active" onclick="setViewMode('cards')">Cards</button>
-            <button type="button" id="btnViewList" class="view-btn" onclick="setViewMode('list')">List</button>
+            <button type="button" id="btnViewCards" class="view-btn" onclick="setViewMode('cards')">Cards</button>
+            <button type="button" id="btnViewList" class="view-btn active" onclick="setViewMode('list')">List</button>
           </div>
-          <select id="fPageSize" class="sel-compact" onchange="changePageSize(this.value)">
-            <option value="50" selected>50 / page</option>
+          <select id="fPageSize" class="sel-compact" onchange="changePageSize(this.value)" aria-label="Songs per page">
+            <option value="25" selected>25 / page</option>
+            <option value="50">50 / page</option>
             <option value="100">100 / page</option>
           </select>
+          <div id="repTopPager" class="top-pager hidden" aria-label="Quick page navigation"></div>
         </div>
       </div>
       <div id="pickEventBar" class="pick-bar hidden">
         <div class="pick-bar-top">
-          <strong style="font-size:12.5px;color:var(--teal);">Bulk Smart Actions (Atomic Sheet Write + Undo)</strong>
+          <strong style="font-size:12.8px;color:var(--gold);">Bulk Organize &amp; Event Tagging (Atomic Sheet Write + Undo)</strong>
           <span id="pickStagedSummary" class="small-muted" style="font-weight:800;color:var(--gold);">0 selected</span>
         </div>
         <div class="pick-bar-sel-row">
@@ -1329,14 +1397,20 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
     <section id="tab-events" class="hidden">
       <div class="panel">
         <div class="panel-hdr-row">
-          <h3>Event Planner &amp; Gig Readiness</h3>
+          <h3>Event Manager &amp; Gig Readiness</h3>
           <div class="panel-ctrl-row">
             <button type="button" class="btn btn-sm btn-gold" onclick="openCaptureModal('bulk')">+ Bulk Add to Event</button>
           </div>
         </div>
-        <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Powered directly by your songs' <code>events</code> tags (single-pass &amp; lazy-rendered — zero extra sheet tabs or lag even at 10,000 songs). Pin an upcoming gig, pick songs across your catalog, drill unlearned client requests, and export client-safe lists.</p>
-        <div class="search-input-box" style="margin-bottom:8px;">
-          <input id="evSearch" type="search" placeholder="Filter events or type a new event name..." autocomplete="off" oninput="renderEventsTab()">
+        <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Powered directly by your songs' <code>events</code> tags (single-pass &amp; lazy-rendered — zero extra sheet tabs or lag even at 10,000 songs). Pin an upcoming gig, organize songs across your catalog, drill unlearned client requests, and export client-safe lists.</p>
+        <div class="ev-search-row">
+          <div class="search-input-box">
+            <input id="evSearch" type="search" placeholder="Filter events or type a new event name..." autocomplete="off" oninput="onEventSearchInput()" onsearch="onEventSearchInput()">
+            <button id="evClearBtn" type="button" class="search-clr hidden" onclick="clearEventSearch()" title="Clear" aria-label="Clear event search">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <select id="evJumpSelect" onchange="onEventJumpSelect(this.value)" aria-label="All listed events"><option value="">All Events (0)</option></select>
         </div>
         <div id="evCustomTagStrip" class="tag-filter-strip hidden" style="margin-bottom:0;padding-bottom:0;"></div>
       </div>
@@ -1724,6 +1798,7 @@ const STORAGE_LYR_FONT = "nambik_repertoire_lyr_px";
 const STORAGE_LAB_TEXT_KEY = "nambik_lab_text_v4";
 const STORAGE_VIEW_MODE = "nambik_view_mode";
 const STORAGE_FILTERS_COLLAPSED = "nambik_filters_collapsed";
+const STORAGE_PAGE_SIZE = "nambik_page_size";
 const IDB_NAME = "nambik_v3_idb";
 const IDB_STORE = "snapshots";
 const IDB_KEY = "master_v3_2";
@@ -1742,6 +1817,7 @@ const SVG_FOLDER_PLUS = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M
 const SVG_SMART_EDIT = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
 const SVG_FULL_EDIT = '<svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
 const SVG_PLAY = '<svg class="ico ico-btn" viewBox="0 0 24 24"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/></svg>';
+const SVG_MIC = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
 const SVG_DRONE_OFF = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
 const SVG_DRONE_ON = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
 
@@ -1805,7 +1881,7 @@ let STATE = {
   langFilter: "All",
   customTagFilter: "",
   syncFilter: "",
-  pageSize: 50,
+  pageSize: (() => { try { const n = parseInt(localStorage.getItem(STORAGE_PAGE_SIZE) || "25", 10); return [25, 50, 100].includes(n) ? n : 25; } catch (e) { return 25; } })(),
   repPage: 1,
   reelsPage: 1,
   pendingPage: 1,
@@ -1816,10 +1892,11 @@ let STATE = {
   lyricsHashMap: {},
   lyricsIdsLoaded: false,
   quickEditSongId: null,
+  playPickerSongId: null,
   quickEditTags: { card: [], modal: [] },
   quickEditEvents: { card: [], modal: [] },
   modalQuickEditOpen: false,
-  viewMode: (() => { try { return localStorage.getItem(STORAGE_VIEW_MODE) === "list" ? "list" : "cards"; } catch (e) { return "cards"; } })(),
+  viewMode: (() => { try { const v = localStorage.getItem(STORAGE_VIEW_MODE); return v === "cards" ? "cards" : "list"; } catch (e) { return "list"; } })(),
   filtersCollapsed: (() => { try { return localStorage.getItem(STORAGE_FILTERS_COLLAPSED) === "1"; } catch (e) { return false; } })(),
   expandedListIds: new Set(),
   eventTabTagFilter: "",
@@ -2521,6 +2598,7 @@ function lockApp(wipeHash) {
   STATE.lyricsHashMap = {};
   STATE.lyricsIdsLoaded = false;
   STATE.quickEditSongId = null;
+  STATE.playPickerSongId = null;
   STATE.quickEditTags = { card: [], modal: [] };
   STATE.quickEditEvents = { card: [], modal: [] };
   STATE.modalQuickEditOpen = false;
@@ -2687,7 +2765,13 @@ function isPracticeOverdue(song, daysThreshold) {
 function renderSyncPills() {
   const sc = STATE.syncCounts;
   const pendingTotal = sc.pending_sync + sc.new_card;
-  document.getElementById("syncTabBadge").textContent = (pendingTotal + sc.sync_conflict).toLocaleString();
+  const totalSyncAttn = pendingTotal + sc.sync_conflict;
+  const badgeEl = document.getElementById("syncTabBadge");
+  if (badgeEl) {
+    badgeEl.textContent = totalSyncAttn.toLocaleString();
+    badgeEl.classList.toggle("hidden", totalSyncAttn === 0);
+    badgeEl.classList.toggle("conflict", sc.sync_conflict > 0);
+  }
   document.getElementById("setsTabCount").textContent = STATE.compilations.length.toLocaleString();
 
   const pills = [
@@ -2703,10 +2787,12 @@ function renderSyncPills() {
 
 function renderSyncActionBanner() {
   const el = document.getElementById("syncActionBanner");
+  const box = document.getElementById("syncStripBox");
   if (!el) return;
   const sc = STATE.syncCounts || {};
   const pend = (sc.pending_sync || 0) + (sc.new_card || 0);
   const conf = sc.sync_conflict || 0;
+  if (box) box.classList.toggle("has-conflict", conf > 0);
   if (pend === 0 && conf === 0) {
     el.classList.add("hidden");
     el.innerHTML = "";
@@ -2714,13 +2800,13 @@ function renderSyncActionBanner() {
   }
   const cfg = getConfig();
   const obsVaultHref = "obsidian://open?vault=" + encodeURIComponent(cfg.vaultName);
-  el.className = "sync-alert" + (conf > 0 ? " conflict" : "");
+  el.className = "sync-inline-alert" + (conf > 0 ? " conflict" : "");
 
   if (conf > 0) {
     el.innerHTML = `
       <div class="sync-alert-msg">
         <svg class="ico" style="color:var(--rose);" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <div><strong style="color:var(--rose);">${conf} sync conflict${conf === 1 ? "" : "s"}</strong>${pend ? ` and <strong>${pend} pending pull${pend === 1 ? "" : "s"}</strong>` : ""} — resolve conflicts before running Obsidian Pull Sync.</div>
+        <div><strong style="color:var(--rose);">${conf} sync conflict${conf === 1 ? "" : "s"}</strong>${pend ? ` and <strong>${pend} pending pull${pend === 1 ? "" : "s"}</strong>` : ""} — resolve before Obsidian Pull Sync.</div>
       </div>
       <div class="sync-alert-actions">
         <button type="button" class="btn btn-sm btn-rose" onclick="switchTab('sync')">Resolve Conflicts</button>
@@ -2732,11 +2818,11 @@ function renderSyncActionBanner() {
     el.innerHTML = `
       <div class="sync-alert-msg">
         <svg class="ico" style="color:var(--amber);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-        <div><strong style="color:var(--amber);">Obsidian Pull Sync Needed:</strong> ${pend} song${pend === 1 ? "" : "s"} (${bits.join(", ")}) waiting in Sheet — open Obsidian and run <strong>QuickAdd: Nambik Pull Sync</strong>.</div>
+        <div><strong style="color:var(--amber);">Obsidian Pull Sync Needed:</strong> ${pend} song${pend === 1 ? "" : "s"} (${bits.join(", ")}) waiting — run <strong>Nambik Pull Sync</strong> in Obsidian.</div>
       </div>
       <div class="sync-alert-actions">
         <a class="btn btn-sm btn-purple" href="${esc(obsVaultHref)}">Open Obsidian</a>
-        <button type="button" class="btn btn-sm" onclick="switchTab('sync')">View Queue</button>
+        <button type="button" class="btn btn-sm" onclick="switchTab('sync')">Sync Vault</button>
       </div>`;
   }
 }
@@ -3105,9 +3191,8 @@ function updateFiltersCollapseUi() {
   btn.setAttribute("aria-expanded", String(!col));
   const actCnt = countActiveDropdownFilters();
   btn.classList.toggle("has-active", col && actCnt > 0);
-  btn.textContent = col
-    ? (actCnt > 0 ? `Filters (${actCnt}) ▸` : "Filters ▸")
-    : "Filters ▾";
+  const lbl = col && actCnt > 0 ? `Filters (${actCnt})` : "Filters";
+  btn.innerHTML = `<span>${lbl}</span><svg class="flt-chev${col ? " is-collapsed" : ""}" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>`;
 }
 
 function toggleFiltersBody(forceCollapsed) {
@@ -3136,6 +3221,7 @@ function setViewMode(mode) {
 
 function toggleCompactRowExpand(songId) {
   closeCardQuickEdit();
+  closeRowPlayPicker();
   if (STATE.expandedListIds.has(songId)) STATE.expandedListIds.delete(songId);
   else STATE.expandedListIds.add(songId);
   renderRepertoire();
@@ -3156,9 +3242,19 @@ function togglePinFromFilter() {
   if (fEv && fEv !== "__ANY__") setActiveEventPin(fEv);
 }
 function changePageSize(val) {
-  STATE.pageSize = Math.max(20, parseInt(val, 10) || 50);
+  const n = parseInt(val, 10);
+  STATE.pageSize = [25, 50, 100].includes(n) ? n : 25;
+  try { localStorage.setItem(STORAGE_PAGE_SIZE, String(STATE.pageSize)); } catch (e) {}
   STATE.repPage = 1; STATE.reelsPage = 1; STATE.pendingPage = 1;
   renderRepertoire(); renderReelsTab(); renderSyncTab();
+}
+
+function buildTopPagerHtml(curPage, totalItems, pageSize) {
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  if (totalPages <= 1) return "";
+  return `<button type="button" class="btn-pg" ${curPage <= 1 ? "disabled" : ""} onclick="goRepPage(${curPage - 1}, true)" title="Previous page" aria-label="Previous page">‹</button>` +
+    `<span class="page-num active" title="Page ${curPage} of ${totalPages}">${curPage}</span>` +
+    `<button type="button" class="btn-pg" ${curPage >= totalPages ? "disabled" : ""} onclick="goRepPage(${curPage + 1}, true)" title="Next page" aria-label="Next page">›</button>`;
 }
 
 function buildPagerHtml(curPage, totalItems, pageSize, goFnName) {
@@ -3178,7 +3274,7 @@ function buildPagerHtml(curPage, totalItems, pageSize, goFnName) {
   return btns;
 }
 
-function goRepPage(p) { closeCardQuickEdit(); STATE.repPage = p; renderRepertoire(); document.getElementById("tab-repertoire").scrollIntoView({ behavior: "smooth", block: "start" }); }
+function goRepPage(p, keepScroll) { closeCardQuickEdit(); closeRowPlayPicker(); STATE.repPage = p; renderRepertoire(); if (!keepScroll) document.getElementById("tab-repertoire").scrollIntoView({ behavior: "smooth", block: "start" }); }
 function goReelsPage(p) { closeCardQuickEdit(); STATE.reelsPage = p; renderReelsTab(); document.getElementById("tab-reels").scrollIntoView({ behavior: "smooth", block: "start" }); }
 function goPendingPage(p) { closeCardQuickEdit(); STATE.pendingPage = p; renderSyncTab(); }
 
@@ -3315,9 +3411,13 @@ function buildCompactSongRowHtml(s) {
     ? `<button type="button" class="act-btn act-blue" onclick="openSongModal('${esc(s.song_id)}','lyrics')" aria-label="Open Lyrics">Lyrics</button>`
     : `<button type="button" class="act-btn act-teal" onclick="openSongModal('${esc(s.song_id)}','lyrics')" aria-label="Add Lyrics">+ Lyr</button>`;
 
-  const ytBtn = safeRef
-    ? `<a class="act-btn act-ico act-green" href="${esc(safeRef)}" target="_blank" rel="noopener" title="Listen on YouTube" aria-label="Listen on YouTube">${SVG_PLAY}</a>`
-    : `<a class="act-btn act-ico act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener" title="Find on YouTube" aria-label="Find on YouTube">${SVG_PLAY}</a>`;
+  const safeKaraoke = safeHttpUrl(s.karaoke_link);
+  const hasAnyPlay = Boolean(safeRef || safeKaraoke);
+  const playTitle = (safeRef && safeKaraoke)
+    ? "Play: YouTube & Karaoke saved"
+    : (safeRef ? "Play: YouTube saved (or Find Karaoke)" : (safeKaraoke ? "Play: Karaoke saved (or Find YT)" : "Find YouTube or Karaoke"));
+  const playCls = hasAnyPlay ? "act-green" : "act-rose";
+  const ytBtn = `<button type="button" class="act-btn act-ico ${playCls}" onclick="toggleRowPlayPicker('${esc(s.song_id)}', this)" title="${esc(playTitle)}" aria-label="${esc(playTitle)}">${SVG_PLAY}</button>`;
 
   const todayStr = getLocalTodayIso();
   const lpVal = String(s.last_practiced || "").trim();
@@ -3379,9 +3479,44 @@ function buildCompactSongRowHtml(s) {
         ${ytBtn}
       </div>
     </div>
+    <div class="play-slot" onclick="event.stopPropagation()"></div>
     ${extraHtml}
     <div class="qe-slot" onclick="event.stopPropagation()"></div>
   </article>`;
+}
+
+function closeRowPlayPicker() {
+  document.querySelectorAll(".play-slot").forEach(el => { if (el.innerHTML) el.innerHTML = ""; });
+  document.querySelectorAll(".list-row-btns .act-btn.play-open").forEach(b => b.classList.remove("play-open"));
+  STATE.playPickerSongId = null;
+}
+
+function toggleRowPlayPicker(songId, btnEl) {
+  const wasSame = STATE.playPickerSongId === songId;
+  closeRowPlayPicker();
+  closeCardQuickEdit();
+  if (wasSame) return;
+  const s = STATE.songs.find(x => x.song_id === songId);
+  if (!s || !btnEl) return;
+  const card = btnEl.closest(".card");
+  const slot = card ? card.querySelector(".play-slot") : null;
+  if (!slot) return;
+
+  const safeRef = safeHttpUrl(s.ref_link);
+  const safeKaraoke = safeHttpUrl(s.karaoke_link);
+  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " " + (s.main_singers || ""));
+  const karSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.title || "") + " karaoke");
+
+  const ytLinkHtml = safeRef
+    ? `<a class="act-btn act-green" href="${esc(safeRef)}" target="_blank" rel="noopener">${SVG_PLAY}<span>YouTube ↗</span></a>`
+    : `<a class="act-btn act-rose" href="${esc(ytSearch)}" target="_blank" rel="noopener">${SVG_PLAY}<span>Find YouTube</span></a>`;
+  const karLinkHtml = safeKaraoke
+    ? `<a class="act-btn act-gold" href="${esc(safeKaraoke)}" target="_blank" rel="noopener">${SVG_MIC}<span>Karaoke ↗</span></a>`
+    : `<a class="act-btn act-teal" href="${esc(karSearch)}" target="_blank" rel="noopener">${SVG_MIC}<span>Find Karaoke</span></a>`;
+
+  STATE.playPickerSongId = songId;
+  btnEl.classList.add("play-open");
+  slot.innerHTML = `<div class="play-picker-bar">${ytLinkHtml}${karLinkHtml}</div>`;
 }
 
 function renderRepertoire() {
@@ -3462,11 +3597,20 @@ function renderRepertoire() {
 
   updateFiltersCollapseUi();
   updateViewModeUi();
+  const psEl = document.getElementById("fPageSize");
+  if (psEl && String(psEl.value) !== String(STATE.pageSize)) psEl.value = String(STATE.pageSize);
+  const topPagerEl = document.getElementById("repTopPager");
+  if (topPagerEl) {
+    const tpHtml = buildTopPagerHtml(STATE.repPage, list.length, STATE.pageSize);
+    topPagerEl.innerHTML = tpHtml;
+    topPagerEl.classList.toggle("hidden", !tpHtml);
+  }
   if (STATE.quickEditSongId && STATE.activeTab === "repertoire") {
     STATE.quickEditSongId = null;
     STATE.quickEditTags.card = [];
     STATE.quickEditEvents.card = [];
   }
+  STATE.playPickerSongId = null;
   const grid = document.getElementById("cardsGrid");
   if (slice.length) {
     const rowFn = STATE.viewMode === "list" ? buildCompactSongRowHtml : buildSongCardHtml;
@@ -3553,17 +3697,61 @@ function buildEventStatsMap(customTagFilter) {
   return map;
 }
 
+function onEventSearchInput() {
+  const inp = document.getElementById("evSearch");
+  const val = inp ? inp.value : "";
+  const clr = document.getElementById("evClearBtn");
+  if (clr) clr.classList.toggle("hidden", !val);
+  const jump = document.getElementById("evJumpSelect");
+  if (jump) {
+    const matchOpt = [...jump.options].find(o => o.value && o.value.toLowerCase() === val.trim().toLowerCase());
+    jump.value = matchOpt ? matchOpt.value : "";
+  }
+  renderEventsTab();
+}
+
+function clearEventSearch() {
+  const inp = document.getElementById("evSearch");
+  if (inp) inp.value = "";
+  const clr = document.getElementById("evClearBtn");
+  if (clr) clr.classList.add("hidden");
+  const jump = document.getElementById("evJumpSelect");
+  if (jump) jump.value = "";
+  renderEventsTab();
+}
+
+function onEventJumpSelect(val) {
+  const inp = document.getElementById("evSearch");
+  if (inp) inp.value = val || "";
+  const clr = document.getElementById("evClearBtn");
+  if (clr) clr.classList.toggle("hidden", !val);
+  renderEventsTab();
+}
+
 function renderEventsTab() {
   const grid = document.getElementById("eventsGrid");
   if (!grid) return;
   renderEventTabCustomTagStrip();
-  const rawQ = ((document.getElementById("evSearch") || {}).value || "").trim();
+  const inpEl = document.getElementById("evSearch");
+  const rawQ = (inpEl ? inpEl.value : "").trim();
+  const clrEl = document.getElementById("evClearBtn");
+  if (clrEl) clrEl.classList.toggle("hidden", !(inpEl && inpEl.value));
   const q = normSearch(rawQ);
   const evTag = STATE.eventTabTagFilter;
   const cfg = getConfig();
   const activeEv = (cfg.activeEvent || "").toLowerCase();
 
-  let list = Array.from(buildEventStatsMap(evTag).values());
+  const allStats = Array.from(buildEventStatsMap(evTag).values());
+  const jumpEl = document.getElementById("evJumpSelect");
+  if (jumpEl) {
+    const sortedOpts = allStats.slice().sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    jumpEl.innerHTML = `<option value="">All Events (${sortedOpts.length})</option>` +
+      sortedOpts.map(r => `<option value="${esc(r.name)}">${esc(r.name)} (${r.count})</option>`).join("");
+    const hit = sortedOpts.find(r => r.name.toLowerCase() === rawQ.toLowerCase());
+    jumpEl.value = hit ? hit.name : "";
+  }
+
+  let list = allStats;
   if (q) list = list.filter(rec => normSearch(rec.name).includes(q));
 
   // Always sort Pinned Active Event to top, then by song count descending
@@ -3580,7 +3768,7 @@ function renderEventsTab() {
     const bulkLbl = rawQ ? `+ Bulk Add to "${rawQ}"` : "+ Bulk Add Client List";
     grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;padding:24px 14px;">
       <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${rawQ ? `No existing event matches "${esc(rawQ)}"${evTag ? ` with tag #${esc(evTag)}` : ""}` : (evTag ? `No events have songs tagged #${esc(evTag)}` : "No event gig lists created yet")}</div>
-      <div class="small-muted" style="margin-bottom:12px;">${rawQ ? "Create it immediately by picking songs from your catalog or pasting a client song list." : "Use <strong>Select / Bulk</strong> in Repertoire to tag songs, or paste a client's requested list in Bulk Mode."}</div>
+      <div class="small-muted" style="margin-bottom:12px;">${rawQ ? "Create it immediately by picking songs from your catalog or pasting a client song list." : "Use <strong>Bulk Organize</strong> in Repertoire to tag songs, or paste a client's requested list in Bulk Mode."}</div>
       <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
         ${evTag ? `<button type="button" class="btn btn-sm" onclick="setEventTabTagFilter('')">Clear #${esc(evTag)}</button>` : ""}
         <button type="button" class="btn btn-blue btn-sm" onclick="startPickForEvent(decodeURIComponent('${encRawQ}'))">${esc(pickLbl)}</button>
@@ -3869,7 +4057,7 @@ function updatePickBarUi() {
   if (bar) bar.classList.toggle("hidden", !STATE.pickMode);
   if (modeBtn) {
     modeBtn.className = "btn btn-sm pin-inline-btn " + (STATE.pickMode ? "btn-gold" : "btn-blue");
-    modeBtn.textContent = STATE.pickMode ? "Bulk Active…" : "Select / Bulk";
+    modeBtn.textContent = STATE.pickMode ? "Organizing…" : "Bulk Organize";
   }
   if (!STATE.pickMode) return;
   const cnt = STATE.bulkSelectedIds.size;
@@ -4456,6 +4644,7 @@ function openSongModal(songId, mode) {
   const s = STATE.songs.find(x => x.song_id === songId);
   if (!s) { toast("Song " + songId + " not found", true); return; }
   closeCardQuickEdit();
+  closeRowPlayPicker();
   closeModalQuickEdit();
   STATE.activeSongId = songId;
   STATE.activeLyricsRec = null;
@@ -5012,7 +5201,7 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg, isLoading) {
         </div>
         <a class="btn btn-sm btn-blue" href="${esc(stageHref)}">Smart Lab ↗</a>
       </div>
-      <div class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
+      <div id="lyrMetaLine" class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
       <div id="lyrCanvas" class="lyr-canvas" style="font-size:${STATE.lyricsFontPx}px;">${formatLyricsForDisplay(rec.lyrics_text)}</div>
     `;
     return;
@@ -5022,13 +5211,13 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg, isLoading) {
     setModalStatusPill("", "");
     document.getElementById("mLyricsPane").innerHTML = `
       <div class="lyr-bar">
-        <button type="button" id="btnLyrRefresh" class="btn btn-sm is-spinning" disabled>${SVG_REFRESH}<span>Checking</span></button>
+        <button type="button" id="btnLyrRefresh" class="btn btn-sm is-spinning" disabled>${SVG_REFRESH}<span>Refresh</span></button>
         <button type="button" class="btn btn-sm btn-green" disabled>Copy</button>
         <button type="button" class="btn btn-sm btn-gold" disabled>Print A4</button>
         <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
         ${driveBtnHtml}
       </div>
-      <div class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
+      <div id="lyrMetaLine" class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
       <div class="lyr-empty">Checking Lyrics_Store for ${esc(song.song_id)}…</div>
     `;
     return;
@@ -5046,7 +5235,7 @@ function renderLyricsPaneState(song, rec, statusNote, errMsg, isLoading) {
       <a class="btn btn-sm btn-purple" href="${esc(obsHref)}">Obsidian</a>
       ${driveBtnHtml}
     </div>
-    <div class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
+    <div id="lyrMetaLine" class="lyr-meta" style="margin-bottom:8px;">${metaTxt}</div>
     <div class="lyr-clean-box">
       <div class="lyr-clean-tools">
         <button type="button" class="btn btn-sm btn-gold" onclick="cleanSeedLyrics()">Clean MD</button>
@@ -5090,22 +5279,36 @@ async function loadLyricsTab(songId, forceRefresh) {
   }
 
   // 3. Need network (either hash changed in Sheet/Obsidian, first download, or manual Refresh)
-  if (hasCachedText) {
+  const existingSeedEl = document.getElementById("seedLyricsInput");
+  const keepSeedInPlace = Boolean(forceRefresh && !hasCachedText && existingSeedEl);
+  const keepCachedInPlace = Boolean(forceRefresh && hasCachedText && document.getElementById("lyrCanvas"));
+
+  if (keepSeedInPlace || keepCachedInPlace) {
+    const metaEl = document.getElementById("lyrMetaLine");
+    if (metaEl) metaEl.textContent = "Checking Lyrics_Store…";
+  } else if (hasCachedText) {
     renderLyricsPaneState(song, cached, hashMismatch ? "Newer lyrics detected — updating…" : "Checking Lyrics_Store…", "", false);
   } else {
     renderLyricsPaneState(song, null, "Loading lyrics from Lyrics_Store…", "", true);
   }
   const refBtn = document.getElementById("btnLyrRefresh");
-  if (refBtn) refBtn.classList.add("is-spinning");
+  if (refBtn) { refBtn.classList.add("is-spinning"); refBtn.disabled = true; }
 
   try {
-    const knownHash = (!forceRefresh && !hashMismatch && cached && cached.content_hash) ? cached.content_hash : "";
+    const knownHash = (cached && cached.content_hash && !hashMismatch) ? cached.content_hash : "";
     const res = await postBridge("getLyrics", { song_id: songId, known_hash: knownHash });
     if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
 
     if (!res || !res.ok) {
-      const msg = (res && res.error) || "Lyrics fetch failed";
-      if (hasCachedText) {
+      if (keepSeedInPlace) {
+        const metaEl = document.getElementById("lyrMetaLine");
+        if (metaEl) metaEl.textContent = "Could not check Lyrics_Store right now — tap ↻ to retry.";
+        if (refBtn) { refBtn.classList.remove("is-spinning"); refBtn.disabled = false; }
+      } else if (keepCachedInPlace) {
+        const metaEl = document.getElementById("lyrMetaLine");
+        if (metaEl) metaEl.textContent = `Saved offline (${formatLyricsDate(cached.updated_at)}) • Could not check cloud`;
+        if (refBtn) { refBtn.classList.remove("is-spinning"); refBtn.disabled = false; }
+      } else if (hasCachedText) {
         renderLyricsPaneState(song, cached, `Saved offline (${formatLyricsDate(cached.updated_at)}) • Could not check cloud`, "", false);
       } else {
         renderLyricsPaneState(song, null, "Lyrics unavailable right now — tap ↻ to retry.", "", false);
@@ -5125,7 +5328,14 @@ async function loadLyricsTab(songId, forceRefresh) {
         renderActiveTabView();
       }
       STATE.activeLyricsRec = null;
-      renderLyricsPaneState(song, null, "Not mirrored in Lyrics_Store yet.", "", false);
+      if (keepSeedInPlace) {
+        const metaEl = document.getElementById("lyrMetaLine");
+        if (metaEl) metaEl.textContent = "Checked Lyrics_Store — not mirrored yet.";
+        if (refBtn) { refBtn.classList.remove("is-spinning"); refBtn.disabled = false; }
+        if (forceRefresh) toast("No lyrics in Lyrics_Store yet");
+      } else {
+        renderLyricsPaneState(song, null, "Not mirrored in Lyrics_Store yet.", "", false);
+      }
       return;
     }
 
@@ -5146,7 +5356,14 @@ async function loadLyricsTab(songId, forceRefresh) {
     }
 
     if (res.unchanged && cached) {
-      renderLyricsPaneState(song, cached, `Up to date (${formatLyricsDate(res.updated_at || cached.updated_at)}) • Saved offline`, "", false);
+      const okMsg = `Up to date (${formatLyricsDate(res.updated_at || cached.updated_at)}) • Saved offline`;
+      if (keepCachedInPlace) {
+        const metaEl = document.getElementById("lyrMetaLine");
+        if (metaEl) metaEl.textContent = okMsg;
+        if (refBtn) { refBtn.classList.remove("is-spinning"); refBtn.disabled = false; }
+      } else {
+        renderLyricsPaneState(song, cached, okMsg, "", false);
+      }
       if (forceRefresh) toast("Lyrics already up to date");
       return;
     }
@@ -5165,7 +5382,17 @@ async function loadLyricsTab(songId, forceRefresh) {
   } catch (e) {
     if (reqId !== STATE.lyricsReqSeq || STATE.activeSongId !== songId) return;
     // Calm offline handling — zero red error states during performance
-    if (hasCachedText) {
+    if (keepSeedInPlace) {
+      const metaEl = document.getElementById("lyrMetaLine");
+      if (metaEl) metaEl.textContent = "Offline — connect once & tap ↻ Refresh.";
+      if (refBtn) { refBtn.classList.remove("is-spinning"); refBtn.disabled = false; }
+      if (forceRefresh) toast("Offline — could not check cloud");
+    } else if (keepCachedInPlace) {
+      const metaEl = document.getElementById("lyrMetaLine");
+      if (metaEl) metaEl.textContent = `Offline — showing saved lyrics (${formatLyricsDate(cached.updated_at)})`;
+      if (refBtn) { refBtn.classList.remove("is-spinning"); refBtn.disabled = false; }
+      if (forceRefresh) toast("Offline — using saved lyrics");
+    } else if (hasCachedText) {
       renderLyricsPaneState(song, cached, `Offline — showing saved lyrics (${formatLyricsDate(cached.updated_at)})`, "", false);
       if (forceRefresh) toast("Offline — using saved lyrics");
     } else {
@@ -5564,6 +5791,7 @@ function closeCardQuickEdit() {
 function toggleCardQuickEdit(songId, btnEl) {
   const wasSame = STATE.quickEditSongId === songId;
   closeCardQuickEdit();
+  closeRowPlayPicker();
   if (wasSame) return;
   const s = STATE.songs.find(x => x.song_id === songId);
   if (!s || !btnEl) return;
@@ -6551,7 +6779,7 @@ function toggleDrone() {
   const btn = document.getElementById("droneBtn");
   btn.classList.add("playing");
   document.getElementById("droneIco").innerHTML = SVG_DRONE_ON;
-  document.getElementById("droneLbl").textContent = "C# ON";
+  document.getElementById("droneLbl").innerHTML = 'C#<span class="drone-word"> ON</span>';
 }
 function stopDrone() {
   if (!droneCtx) return;
@@ -6563,14 +6791,17 @@ function stopDrone() {
   if (btn) {
     btn.classList.remove("playing");
     document.getElementById("droneIco").innerHTML = SVG_DRONE_OFF;
-    document.getElementById("droneLbl").textContent = "C# Drone";
+    document.getElementById("droneLbl").innerHTML = 'C#<span class="drone-word"> Drone</span>';
   }
 }
 
 function switchTab(name) {
   closeCardQuickEdit();
+  closeRowPlayPicker();
   STATE.activeTab = name;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  const svBtn = document.getElementById("btnSyncVault");
+  if (svBtn) svBtn.classList.toggle("btn-gold", name === "sync");
   ["repertoire", "events", "reels", "planner", "sets", "sync"].forEach(sec => {
     document.getElementById("tab-" + sec).classList.toggle("hidden", sec !== name);
   });
@@ -6592,6 +6823,13 @@ function toast(msg, isErr) {
 }
 
 document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") attemptUnlock(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const openModal = document.querySelector(".modal-bg:not(.hidden)");
+  if (openModal) { closeModal(openModal.id); return; }
+  if (STATE.quickEditSongId) { closeCardQuickEdit(); return; }
+  if (STATE.playPickerSongId) { closeRowPlayPicker(); }
+});
 
 if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
