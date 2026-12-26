@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Nambik Repertoire v3.5.13 — Vocal Command Center</title>
+<title>Nambik Repertoire v3.5.14 — Vocal Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
@@ -1108,6 +1108,124 @@ details.edit-drawer summary::-webkit-details-marker { display: none; }
 .set-song-row.reordering .set-song-main { cursor: default; }
 .set-song-row.reordering .set-song-main:hover .set-song-title { color: #f8fafc; text-decoration: none; }
 
+/* v3.5.14 Unified Collections, Event Brief, Runtime Meter, Favorites, Smart Pick & Settings Tags Manager */
+.fav-star-btn {
+  width: 29px; height: 29px; padding: 0; border-radius: 7px; flex-shrink: 0;
+  border: 1px solid #41577d; background: var(--bg-elev); color: var(--muted);
+  font-size: 14px; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s;
+}
+.fav-star-btn:hover { border-color: var(--gold); color: var(--gold); }
+.fav-star-btn:active { transform: scale(0.93); }
+.fav-star-btn.is-fav {
+  background: var(--gold-dim); color: var(--gold); border-color: var(--gold);
+}
+.ev-pin-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  flex-wrap: wrap; margin-top: 1px;
+}
+.ev-pin-meta {
+  display: flex; align-items: center; gap: 4.5px; flex-wrap: wrap; min-width: 0; flex: 1;
+}
+.ev-pin-pill {
+  height: 26px; padding: 0 9px; border-radius: 7px; font-family: var(--font);
+  font-size: 10.8px; font-weight: 800; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+  border: 1px solid rgba(94,234,212,0.45); background: var(--teal-dim); color: var(--teal);
+  transition: filter 0.14s, transform 0.1s;
+}
+.ev-pin-pill:hover { filter: brightness(1.14); }
+.ev-pin-pill:active { transform: scale(0.96); }
+.ev-pin-pill.is-pinned {
+  background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.55);
+}
+.ev-runtime-ok { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.4); }
+.ev-runtime-warn { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,0.45); }
+.ev-soundcheck-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  padding: 6px 9px; background: rgba(15,23,42,0.75);
+  border-bottom: 1px solid rgba(52,71,105,0.65); font-size: 11px;
+}
+.ev-sc-chips { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ev-sc-chip {
+  height: 24px; padding: 0 8px; border-radius: 6px; font-family: var(--font);
+  font-size: 10.5px; font-weight: 800; line-height: 1; cursor: pointer;
+  border: 1px solid #394f75; background: var(--bg-card); color: var(--text);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.ev-sc-chip.ok { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.4); }
+.ev-sc-chip.warn { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,0.45); }
+.ev-load-warn {
+  background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.42); color: var(--amber);
+  border-radius: 8px; padding: 6px 9px; font-size: 11.2px; font-weight: 700; line-height: 1.38;
+}
+.ev-medley-item {
+  background: linear-gradient(90deg, rgba(192,132,252,0.10), rgba(56,189,248,0.06));
+}
+.ev-medley-badge {
+  display: inline-block; font-size: 9.8px; font-weight: 800; padding: 1px 6px; border-radius: 4px;
+  background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(216,180,254,0.42);
+  margin-right: 5px; vertical-align: middle;
+}
+.ev-mig-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(245,185,66,0.08));
+  border: 1px solid rgba(125,211,252,0.45); border-radius: 11px;
+  padding: 9px 11px; margin-top: 9px; font-size: 11.6px; color: var(--text);
+}
+.event-card.is-reordering {
+  border-color: rgba(245,185,66,0.72);
+  box-shadow: 0 0 0 1px rgba(245,185,66,0.28);
+}
+.list-pick-chk.locked-in {
+  border-style: solid; border-color: rgba(52,211,153,0.38);
+  background: rgba(52,211,153,0.12); color: var(--green);
+  opacity: 0.72; cursor: default;
+}
+.list-pick-chk.locked-out {
+  border-style: solid; border-color: rgba(52,71,105,0.45);
+  background: rgba(15,23,42,0.4); color: var(--muted);
+  opacity: 0.4; cursor: default;
+}
+.card-pick-btn.locked-in {
+  border-style: solid; border-color: rgba(52,211,153,0.36);
+  background: rgba(52,211,153,0.10); color: var(--green);
+  opacity: 0.75; cursor: default;
+}
+.card-pick-btn.locked-out {
+  border-style: solid; border-color: rgba(52,71,105,0.45);
+  background: rgba(15,23,42,0.4); color: var(--muted);
+  opacity: 0.48; cursor: default;
+}
+.settings-tabs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 11px; padding-bottom: 10px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.settings-tabs .btn { width: 100%; height: 36px; font-size: 12px; }
+.mgr-section {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+  padding: 10px 11px; margin-bottom: 10px;
+}
+.mgr-section h4 {
+  margin: 0 0 6px; font-size: 12.2px; font-weight: 800; color: var(--gold);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.mgr-list {
+  max-height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(52,71,105,0.55); border-radius: 9px; margin-top: 7px;
+  background: var(--bg-elev);
+}
+.mgr-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  padding: 7px 9px; border-bottom: 1px solid rgba(38,51,77,0.55); font-size: 12px;
+}
+.mgr-row:last-child { border-bottom: none; }
+.mgr-row-name { font-weight: 700; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.mgr-row-acts { display: flex; gap: 4px; flex-shrink: 0; }
+.mgr-row-acts .btn { height: 26px; padding: 0 8px; font-size: 10.8px; border-radius: 6px; }
+
+
 
 .b-set {
   background: var(--blue-dim); color: var(--blue); border-color: rgba(125,211,252,0.44);
@@ -1396,7 +1514,7 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
     <div class="brand-row">
       <div class="logo">N</div>
       <div>
-        <h1>Nambik Repertoire <span class="ver-tag">v3.5.13</span></h1>
+        <h1>Nambik Repertoire <span class="ver-tag">v3.5.14</span></h1>
         <div class="sub">Sa = C# (1 Katte) • 10K-Scale Stateless Command Center</div>
       </div>
     </div>
@@ -1431,7 +1549,7 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
         <div class="top-brand">
           <div class="logo">N</div>
           <div style="min-width:0;">
-            <h1>Nambik Repertoire <span class="ver-tag">v3.5.13</span></h1>
+            <h1>Nambik Repertoire <span class="ver-tag">v3.5.14</span></h1>
             <div class="sub"><span id="syncDot" class="dot warn"></span><span id="syncStatusText">Connecting...</span></div>
           </div>
         </div>
@@ -1597,6 +1715,7 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
         <div class="pick-bar-actions">
           <span id="pickActionHint" class="small-muted">Select songs below (or filter + Select Filtered), choose action, then tap <strong>Apply</strong>.</span>
           <div class="pick-bar-btns">
+            <button type="button" class="btn btn-sm btn-blue hidden" id="btnBackToEvents" onclick="returnToEventsFromPick()">← Back to Events</button>
             <button type="button" class="btn btn-sm btn-blue hidden" id="btnBackToSets" onclick="returnToSetsFromPick()">← Back to Sets</button>
             <button type="button" class="btn btn-sm" onclick="cancelPickMode()">Done</button>
             <button type="button" class="btn btn-sm btn-gold" id="btnApplyPick" onclick="applyBulkAction()" disabled>Apply (0)</button>
@@ -1612,10 +1731,11 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
         <div class="panel-hdr-row">
           <h3>Event Manager &amp; Gig Readiness</h3>
           <div class="panel-ctrl-row">
-            <button type="button" class="btn btn-sm btn-gold" onclick="openCaptureModal('bulk')">+ Bulk Add to Event</button>
+            <button type="button" class="btn btn-sm btn-blue" onclick="openEventModal('')">+ New Event</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="openCaptureModal('bulk')">+ Bulk Add</button>
           </div>
         </div>
-        <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Pin an upcoming gig, track readiness, organize songs, and export client-ready setlists.</p>
+        <p class="small-muted" style="margin-top:0;margin-bottom:10px;">Pin an upcoming gig, star favorites, embed medleys, reorder your live concert flow, and export client-ready setlists.</p>
         <div class="ev-search-row">
           <div class="search-input-box">
             <input id="evSearch" type="search" placeholder="Filter events or type a new event name..." autocomplete="off" oninput="onEventSearchInput()" onsearch="onEventSearchInput()">
@@ -1624,8 +1744,10 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
             </button>
           </div>
           <select id="evJumpSelect" onchange="onEventJumpSelect(this.value)" aria-label="All listed events"><option value="">All Events (0)</option></select>
+          <button type="button" id="btnToggleArchivedEvents" class="btn btn-sm hidden" onclick="toggleShowArchivedEvents()">Archived (0)</button>
         </div>
         <div id="evCustomTagStrip" class="tag-filter-strip hidden" style="margin-bottom:0;padding-bottom:0;"></div>
+        <div id="evMigrateBanner" class="ev-mig-banner hidden"></div>
       </div>
       <div id="eventsGrid" class="cards-grid"></div>
     </section>
@@ -1871,6 +1993,10 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
             <label class="fld-lbl">Event / Gig Tag(s) for This Batch *</label>
             <div id="bEventsEditor"></div>
           </div>
+          <div style="grid-column:1/-1;">
+            <label class="fld-lbl">Custom Tags (Optional — Applied to New &amp; Matched Songs)</label>
+            <div id="bCustomTagsEditor"></div>
+          </div>
           <div><label class="fld-lbl">Default Language</label><select id="bLang"></select></div>
           <div><label class="fld-lbl">Default Origin</label><select id="bOrigin"></select></div>
           <div><label class="fld-lbl">Stage Status</label><select id="bStage"></select></div>
@@ -2012,50 +2138,168 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
   </div>
 </div>
 
+
+<div id="eventModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('eventModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <div style="min-width:0;flex:1;">
+        <div id="emEventId" class="card-id">NEW EVENT</div>
+        <h2 id="emHeading">Create Event / Gig</h2>
+      </div>
+      <button type="button" class="modal-close" onclick="closeModal('eventModal')" aria-label="Close">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="eventModalBody">
+      <div class="grid-2">
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Event / Gig Title *</label>
+          <input id="emTitle" placeholder="e.g., Pune Corporate Gala — Jan 2027" oninput="onEventModalTitleInput()">
+          <div id="emRenameHint" class="small-muted hidden" style="margin-top:4px;color:var(--amber);"></div>
+        </div>
+        <div>
+          <label class="fld-lbl">Status</label>
+          <select id="emStatus">
+            <option value="Active">Active</option>
+            <option value="Completed">Completed</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-lbl">Event Date</label>
+          <input id="emDate" type="date">
+        </div>
+        <div>
+          <label class="fld-lbl">Target Set Duration (min)</label>
+          <input id="emTargetMin" type="number" inputmode="numeric" placeholder="e.g., 90">
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <label class="setting-toggle" style="width:100%;padding:8px 10px;height:40px;align-items:center;">
+            <input id="emFavorite" type="checkbox" style="margin:0;">
+            <span style="font-size:12.5px;font-weight:700;">★ Star as Favorite</span>
+          </label>
+        </div>
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Venue / Soundcheck / Banter Notes</label>
+          <textarea id="emNotes" rows="3" placeholder="e.g., Outdoor lawn PA, 6:30 PM soundcheck, bring EV ZLX + SM58, C# tanpura drone..."></textarea>
+        </div>
+        <div style="grid-column:1/-1;">
+          <label class="fld-lbl">Embed Medleys / Sets Inside This Event (<span id="emSeqCount">0</span> items)</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="emEmbedMedleySel" style="flex:1;"></select>
+            <button type="button" class="btn btn-sm btn-purple" style="height:40px;flex-shrink:0;" onclick="embedMedleyIntoEventModal()">+ Embed Medley</button>
+          </div>
+          <div id="emSeqList" class="set-seq-editor"></div>
+        </div>
+      </div>
+      <div class="modal-footer-actions">
+        <button type="button" id="btnCloneEvent" class="btn btn-purple hidden" onclick="cloneActiveEvent()">Clone Event</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-blue" id="btnSaveAndPickEvent" onclick="saveEventModal(true)">Save &amp; Pick Songs</button>
+          <button type="button" class="btn btn-gold" id="btnSaveEvent" onclick="saveEventModal(false)">Save Event</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="settingsModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="modal">
     <div class="modal-head">
-      <h2>Bridge, Vault &amp; Cache Settings</h2>
+      <h2>Settings, Performer Defaults &amp; Tags</h2>
       <button type="button" class="modal-close" onclick="closeModal('settingsModal')" aria-label="Close">
         <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
+    <div class="settings-tabs">
+      <button type="button" id="stabBridge" class="btn btn-sm btn-gold" onclick="setSettingsTab('bridge')">Bridge &amp; Defaults</button>
+      <button type="button" id="stabTags" class="btn btn-sm" onclick="setSettingsTab('tags')">Tags &amp; Lists</button>
+    </div>
     <div class="modal-body" id="settingsModalBody">
-      <p class="small-muted" style="margin-top:0;">Settings are stored in browser <code>localStorage</code> and shared with Smart Lab (<code>stage.html</code>). Metadata lives in <code>nambik_v3_idb</code> and lazy lyrics cache lives in <code>nambik_cloud_lyrics_idb</code>.</p>
-      <div style="display:flex;flex-direction:column;gap:11px;">
-        <div>
-          <label class="fld-lbl">Apps Script Bridge URL (/exec)</label>
-          <input id="sApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
-        </div>
-        <div>
-          <label class="fld-lbl">Obsidian Vault Name (fixed, unversioned folder in iCloud Drive)</label>
-          <input id="sVaultName" type="text" placeholder="Nambik_Vocal_Vault">
-        </div>
-        <div>
-          <label class="fld-lbl">Smart Lab File / URL (stage.html)</label>
-          <input id="sStageUrl" type="text" placeholder="stage.html">
-          <div class="preset-chips">
-            <button type="button" class="btn btn-sm" onclick="document.getElementById('sStageUrl').value='stage.html'">stage.html (Root)</button>
-            <button type="button" class="btn btn-sm btn-green" onclick="testStageUrl()">Test Link</button>
-          </div>
-        </div>
-        <div>
-          <label class="fld-lbl">Active Upcoming Event (Spotlights Event KPI Tiles)</label>
-          <select id="sActiveEvent"><option value="">All Event-Tagged Songs (Default)</option></select>
-        </div>
-        <label class="setting-toggle">
-          <input id="sRememberPin" type="checkbox">
+      <div id="sPaneBridge">
+        <p class="small-muted" style="margin-top:0;">Settings are stored in browser <code>localStorage</code> and shared with Smart Lab (<code>stage.html</code>). Metadata lives in <code>nambik_v3_idb</code> and lazy lyrics cache lives in <code>nambik_cloud_lyrics_idb</code>.</p>
+        <div style="display:flex;flex-direction:column;gap:11px;">
           <div>
-            <div style="font-size:12.5px;font-weight:700;color:var(--text);">Keep unlocked on this device</div>
-            <div class="small-muted" style="margin-top:2px;">Turn ON only on your personal iPhone/Mac (also lets Nambik LyricLab sync automatically). Keep OFF on shared or guest phones.</div>
+            <label class="fld-lbl">Apps Script Bridge URL (/exec)</label>
+            <input id="sApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
           </div>
-        </label>
+          <div>
+            <label class="fld-lbl">Obsidian Vault Name (fixed, unversioned folder in iCloud Drive)</label>
+            <input id="sVaultName" type="text" placeholder="Nambik_Vocal_Vault">
+          </div>
+          <div>
+            <label class="fld-lbl">Smart Lab File / URL (stage.html)</label>
+            <input id="sStageUrl" type="text" placeholder="stage.html">
+            <div class="preset-chips">
+              <button type="button" class="btn btn-sm" onclick="document.getElementById('sStageUrl').value='stage.html'">stage.html (Root)</button>
+              <button type="button" class="btn btn-sm btn-green" onclick="testStageUrl()">Test Link</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="fld-lbl">Default Root Vocal Key</label>
+              <select id="sDefaultKey"></select>
+            </div>
+            <div>
+              <label class="fld-lbl">Default Gig Target (min)</label>
+              <input id="sDefaultTargetMin" type="number" inputmode="numeric" placeholder="e.g., 90">
+            </div>
+          </div>
+          <div>
+            <label class="fld-lbl">Active Upcoming Event (Spotlights Event KPI Tiles)</label>
+            <select id="sActiveEvent"><option value="">All Event-Tagged Songs (Default)</option></select>
+          </div>
+          <label class="setting-toggle">
+            <input id="sRememberPin" type="checkbox">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--text);">Keep unlocked on this device</div>
+              <div class="small-muted" style="margin-top:2px;">Turn ON only on your personal iPhone/Mac (also lets Nambik LyricLab sync automatically). Keep OFF on shared or guest phones.</div>
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-rose" onclick="clearIdbCache()">Clear Local Caches</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn" onclick="closeModal('settingsModal')">Cancel</button>
+            <button type="button" class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
+          </div>
+        </div>
       </div>
-      <div class="modal-footer-actions">
-        <button type="button" class="btn btn-rose" onclick="clearIdbCache()">Clear Local Caches</button>
-        <div class="modal-footer-right">
-          <button type="button" class="btn" onclick="closeModal('settingsModal')">Cancel</button>
-          <button type="button" class="btn btn-gold" onclick="saveSettings()">Save &amp; Sync</button>
+
+      <div id="sPaneTags" class="hidden">
+        <p class="small-muted" style="margin-top:0;">Rename, merge, or delete multi-select tags globally across your catalog, or customize safe reference dropdowns. Requires Bridge <code>v3.3.7</code>.</p>
+        <div class="mgr-section">
+          <h4><span>Dynamic Multi-Select Tags</span><span class="small-muted" style="font-weight:600;">Atomic Rename / Merge / Delete</span></h4>
+          <select id="mgrTagDomain" onchange="renderTagsManagerList()">
+            <option value="events">Events / Gigs</option>
+            <option value="vibe_energy">Vibe / Energy</option>
+            <option value="custom_tags">Custom Tags / Memories</option>
+            <option value="genres">Genres</option>
+          </select>
+          <div id="mgrTagList" class="mgr-list"></div>
+        </div>
+
+        <div class="mgr-section">
+          <h4><span>Safe Reference Lists (LOV_Reference)</span><span class="small-muted" style="font-weight:600;">Add / Cascade Rename / Remove</span></h4>
+          <select id="mgrLovDomain" onchange="renderLovManagerList()">
+            <option value="My Vocal Key">My Vocal Key</option>
+            <option value="Vocal Format">Vocal Format</option>
+            <option value="Backing Track">Backing Track</option>
+            <option value="Track Status">Track Status</option>
+            <option value="Promo Status">Promo Status</option>
+          </select>
+          <div style="display:flex;gap:6px;margin-top:7px;">
+            <input id="mgrLovNewVal" type="text" placeholder="Add new option..." style="height:36px;">
+            <button type="button" class="btn btn-sm btn-gold" style="height:36px;flex-shrink:0;" onclick="addSafeLovOption()">+ Add</button>
+          </div>
+          <div id="mgrLovList" class="mgr-list"></div>
+        </div>
+
+        <div class="mgr-section" style="border-style:dashed;opacity:0.86;">
+          <h4 style="color:var(--muted);"><span>Locked System-Logic Lists (Protected)</span><span>🔒</span></h4>
+          <div class="small-muted" style="line-height:1.48;">
+            <strong>Language Name</strong>, <strong>Song Origin</strong>, <strong>Stage Status</strong>, <strong>Reel Status</strong>, <strong>Set Slot</strong>, <strong>Vocal Load</strong>, and <strong>Repertoire Tier</strong> power ID minting, KPI readiness math, Concert Flow sorting, and vocal stamina alerts. Full customizable Meta-ID labels unlock in Step 2 (<code>v3.6.0</code>).
+          </div>
         </div>
       </div>
     </div>
@@ -2111,6 +2355,7 @@ body.pick-mode-on .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px))
 <div id="pickFloatBar" class="pick-float-bar hidden">
   <div id="pickFloatStatus" class="pick-float-info">0 selected</div>
   <div class="pick-float-btns">
+    <button type="button" class="btn btn-sm btn-blue hidden" id="btnFloatBackEvents" onclick="returnToEventsFromPick()">← Events</button>
     <button type="button" class="btn btn-sm btn-blue hidden" id="btnFloatBackSets" onclick="returnToSetsFromPick()">← Sets</button>
     <button type="button" class="btn btn-sm" onclick="cancelPickMode()">Done</button>
     <button type="button" class="btn btn-sm btn-gold" id="btnFloatApplyPick" onclick="applyBulkAction()" disabled>Apply (0)</button>
@@ -2127,6 +2372,7 @@ const STORAGE_LAB_TEXT_KEY = "nambik_lab_text_v4";
 const STORAGE_VIEW_MODE = "nambik_view_mode";
 const STORAGE_FILTERS_COLLAPSED = "nambik_filters_collapsed";
 const STORAGE_PAGE_SIZE = "nambik_page_size";
+const STORAGE_LOCAL_FAVS = "nambik_local_favs_v1";
 const IDB_NAME = "nambik_v3_idb";
 const IDB_STORE = "snapshots";
 const IDB_KEY = "master_v3_2";
@@ -2236,9 +2482,17 @@ let STATE = {
   undoStack: [], // session-only undo stack for reversing recent edits/picks
   exportSourceList: [],
   exportSelectedIds: new Set(),
-  tagEditors: { e: [], c: [], b: [], ve: [], vc: [], te: [], tc: [] },
+  tagEditors: { e: [], c: [], b: [], bc: [], ve: [], vc: [], te: [], tc: [] },
+  eventsMeta: [],
+  showArchivedEvents: false,
   expandedEvents: new Set(),
   eventCardFilters: {},
+  eventPlayKey: null,
+  reorderingEventKey: "",
+  inlineEventReorderSeq: [],
+  editingEventId: "",
+  editingEventOrigTitle: "",
+  eventEditorSeq: [],
   expandedSets: new Set(),
   setPlayKey: null,
   reorderingSetId: "",
@@ -2247,7 +2501,9 @@ let STATE = {
   setEditorSeq: [],
   songSetsMap: new Map(),
   lastBulkSavedNote: "",
-  lastSavedSetId: "", 
+  lastSavedSetId: "",
+  lastSavedEventName: "",
+  settingsTab: "bridge", 
   bulkItems: [],
   activeLyricsRec: null,
   lyricsReqSeq: 0,
@@ -2310,7 +2566,9 @@ function getConfig() {
     keepUnlocked,
     vaultName,
     stageUrl,
-    activeEvent: (c.activeEvent || "").trim()
+    activeEvent: (c.activeEvent || "").trim(),
+    defaultKey: (c.defaultKey || "C# Major").trim(),
+    defaultTargetMin: (c.defaultTargetMin || "90").trim()
   };
 }
 
@@ -2516,6 +2774,7 @@ async function saveSnapshotToIdb() {
     });
     await idbSet(IDB_KEY, {
       songs: cleanSongs,
+      events_meta: STATE.eventsMeta,
       compilations: STATE.compilations,
       reels: STATE.reels,
       schedule: STATE.schedule,
@@ -2558,11 +2817,23 @@ function buildObsidianSongUri(song) {
   return `obsidian://open?vault=${encodeURIComponent(cfg.vaultName)}&file=${encodeURIComponent(relPath)}`;
 }
 
-function buildObsidianEventBaseUri(evName) {
+function buildObsidianEventBaseUri(evName, eventId) {
   const cfg = getConfig();
+  if (eventId && /^EVT-\d+$/i.test(eventId)) {
+    const fname = `${eventId} - ${sanitizeFilename(evName, eventId)}`;
+    return `obsidian://open?vault=${encodeURIComponent(cfg.vaultName)}&file=${encodeURIComponent("03_Events/" + fname + ".md")}`;
+  }
   const fname = sanitizeFilename(evName, "Event");
   const relPath = `01_Bases/Events/${fname}.base`;
   return `obsidian://open?vault=${encodeURIComponent(cfg.vaultName)}&file=${encodeURIComponent(relPath)}`;
+}
+
+function buildObsidianMedleyUri(comp) {
+  const cfg = getConfig();
+  const cid = String((comp && comp.compilation_id) || "CMP-001").trim();
+  const title = String((comp && comp.title) || cid).trim();
+  const fname = `${cid} - ${sanitizeFilename(title, cid)}`;
+  return `obsidian://open?vault=${encodeURIComponent(cfg.vaultName)}&file=${encodeURIComponent("03_Sets_And_Medleys/" + fname + ".md")}`;
 }
 
 function normSearch(str) {
@@ -2660,6 +2931,62 @@ async function postBridge(action, extra, overridePin) {
   });
   return await resp.json();
 }
+
+// ===== FUTURE-PROOF STORAGE ADAPTER SEAM (Google Sheets Today -> Postgres / D1 Tomorrow) =====
+const DATA_STORE = {
+  getAll: (overridePin) => postBridge("getAll", { format: "compact" }, overridePin),
+  getLyricsIds: (overridePin) => postBridge("getLyricsIds", {}, overridePin),
+  getLyrics: (song_id, known_hash) => postBridge("getLyrics", { song_id, known_hash }),
+  saveLyrics: (song_id, lyrics_text, allow_clear) => postBridge("saveLyrics", { song_id, lyrics_text, allow_clear: Boolean(allow_clear) }),
+  addSong: (payload) => postBridge("addSong", { payload }),
+  updateSong: (song_id, updates, restore_sync_status) => {
+    const body = { song_id, updates };
+    if (restore_sync_status) body.restore_sync_status = restore_sync_status;
+    return postBridge("updateSong", body);
+  },
+  bulkUpdateSongs: (items) => postBridge("bulkUpdateSongs", { items }),
+  upsertCompilation: (payload) => postBridge("upsertCompilation", { payload }),
+  deleteCompilation: (compilation_id) => postBridge("deleteCompilation", { compilation_id }),
+  toggleCompilationFavorite: (compilation_id, is_favorite) => postBridge("toggleCompilationFavorite", { compilation_id, is_favorite }).catch(() => null),
+  toggleCompFav: (compilation_id, is_favorite) => postBridge("toggleCompFav", { compilation_id, is_favorite }),
+  upsertEventMeta: (payload) => postBridge("upsertEventMeta", { payload }),
+  deleteEventMeta: (event_id) => postBridge("deleteEventMeta", { event_id }),
+  renameEvent: (old_name, new_name, event_id) => postBridge("renameEvent", { old_name, new_name, event_id }),
+  cloneEvent: (source_event_id, new_title, source_title) => postBridge("cloneEvent", { source_event_id, new_title, source_title }),
+  manageTag: (field, old_val, new_val) => postBridge("manageTag", { field, old_val, new_val }),
+  manageLov: (lov_name, op, old_val, new_val) => postBridge("manageLov", { lov_name, op, old_val, new_val })
+};
+
+function getLocalFavMap() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_LOCAL_FAVS) || "{}"); } catch (e) { return {}; }
+}
+function setLocalFav(key, val) {
+  try {
+    const m = getLocalFavMap();
+    if (val) m[key] = true; else delete m[key];
+    localStorage.setItem(STORAGE_LOCAL_FAVS, JSON.stringify(m));
+  } catch (e) {}
+}
+function isTruthFlag(v) {
+  if (v === true) return true;
+  const s = String(v || "").trim().toUpperCase();
+  return s === "TRUE" || s === "1" || s === "YES";
+}
+function isEventFavorite(metaObj, evName) {
+  if (metaObj && metaObj.is_favorite !== undefined && String(metaObj.is_favorite).trim() !== "") {
+    return isTruthFlag(metaObj.is_favorite);
+  }
+  const m = getLocalFavMap();
+  return Boolean(m["evt::" + String(evName || "").toLowerCase()]);
+}
+function isMedleyFavorite(comp) {
+  if (comp && comp.is_favorite !== undefined && String(comp.is_favorite).trim() !== "") {
+    return isTruthFlag(comp.is_favorite);
+  }
+  const m = getLocalFavMap();
+  return Boolean(comp && m["cmp::" + String(comp.compilation_id || "").toUpperCase()]);
+}
+
 
 async function refreshPublicSummary() {
   const cfg = getConfig();
@@ -2865,6 +3192,7 @@ function hydrateApp(data) {
   } else {
     STATE.songs = (data.songs || []).map(indexSong);
   }
+  STATE.eventsMeta = Array.isArray(data.events_meta) ? data.events_meta : [];
   STATE.compilations = data.compilations || [];
   STATE.reels = data.reels || [];
   STATE.schedule = data.schedule || [];
@@ -2973,8 +3301,16 @@ function lockApp(wipeHash) {
   STATE.bulkSelectedIds.clear();
   STATE.bulkActionType = "add_event";
   STATE.bulkTargetPreset = "";
+  STATE.eventsMeta = [];
+  STATE.showArchivedEvents = false;
   STATE.expandedEvents.clear();
   STATE.eventCardFilters = {};
+  STATE.eventPlayKey = null;
+  STATE.reorderingEventKey = "";
+  STATE.inlineEventReorderSeq = [];
+  STATE.editingEventId = "";
+  STATE.editingEventOrigTitle = "";
+  STATE.eventEditorSeq = [];
   STATE.expandedSets.clear();
   STATE.setPlayKey = null;
   STATE.reorderingSetId = "";
@@ -2984,6 +3320,7 @@ function lockApp(wipeHash) {
   STATE.songSetsMap = new Map();
   STATE.lastBulkSavedNote = "";
   STATE.lastSavedSetId = "";
+  STATE.lastSavedEventName = "";
   document.body.classList.remove("pick-mode-on");
   const pfb = document.getElementById("pickFloatBar");
   if (pfb) pfb.classList.add("hidden");
@@ -3076,13 +3413,24 @@ function parseEventTags(str) {
 
 function getAllEventTags() {
   const counts = {};
+  const canon = {};
+  for (let i = 0; i < (STATE.eventsMeta || []).length; i++) {
+    const m = STATE.eventsMeta[i];
+    const t = String(m.title || "").trim();
+    if (!t) continue;
+    const k = t.toLowerCase();
+    canon[k] = t;
+    if (counts[k] === undefined) counts[k] = 0;
+  }
   for (let i = 0; i < STATE.songs.length; i++) {
     const tags = parseEventTags(STATE.songs[i].events);
     for (let j = 0; j < tags.length; j++) {
-      counts[tags[j]] = (counts[tags[j]] || 0) + 1;
+      const k = tags[j].toLowerCase();
+      if (!canon[k]) canon[k] = tags[j];
+      counts[k] = (counts[k] || 0) + 1;
     }
   }
-  return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  return Object.keys(canon).map(k => [canon[k], counts[k] || 0]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
 function getAllVibeTags() {
@@ -3444,6 +3792,7 @@ const TAG_EDITOR_META = {
   e:  { mountId: "eEventsEditor",     kind: "event",  emptyTxt: "No events tagged yet — type below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
   c:  { mountId: "cEventsEditor",     kind: "event",  emptyTxt: "No events tagged yet — type below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
   b:  { mountId: "bEventsEditor",     kind: "event",  emptyTxt: "Add at least one event tag below or tap an existing event", placeholder: "Type new event name (e.g., Corporate-Jan20)" },
+  bc: { mountId: "bCustomTagsEditor", kind: "custom", emptyTxt: "Optional tags / client code / date stamped onto every song", placeholder: "e.g., Client-Req, 2026-12-26" },
   ve: { mountId: "eVibesEditor",      kind: "vibe",   emptyTxt: "No vibe/energy tags yet — type below or tap a vibe",        placeholder: "Type vibe/energy (e.g., Romantic, 4-Upbeat-Singalong)" },
   vc: { mountId: "cVibesEditor",      kind: "vibe",   emptyTxt: "No vibe/energy tags yet — type below or tap a vibe",        placeholder: "Type vibe/energy (e.g., Romantic, 4-Upbeat-Singalong)" },
   te: { mountId: "eCustomTagsEditor", kind: "custom", emptyTxt: "Capture memories, dates, or quick flags (searchable anytime)", placeholder: "e.g., Mom-Fav, NT1-Take-1, 2026-12-24" },
@@ -3772,6 +4121,54 @@ function renderCardCustomTagBadges(s) {
   ).join("") + (extra > 0 ? `<span class="badge b-custom">+${extra}</span>` : "");
 }
 
+
+function getPickMembershipState(song) {
+  if (!STATE.pickMode || !song) return { state: "selectable", hint: "", posLabel: "" };
+  const act = STATE.bulkActionType;
+  const val = getBulkActionValue();
+  if (!val) return { state: "selectable", hint: "", posLabel: "" };
+
+  if (act === "add_event" || act === "remove_event") {
+    const meta = (STATE.eventsMeta || []).find(m => String(m.title || "").toLowerCase() === val.toLowerCase());
+    const inMetaSeq = meta ? parseSetSequence(meta.item_sequence).includes(song.song_id) : false;
+    const inEv = inMetaSeq || songHasEvent(song, val);
+    if (act === "add_event") {
+      return inEv
+        ? { state: "locked_in", hint: `Already in ${shortSetLabel(val, 22)}`, posLabel: `✓ in ${shortSetLabel(val, 18)}` }
+        : { state: "selectable", hint: "", posLabel: "" };
+    }
+    return inEv
+      ? { state: "selectable", hint: `in ${shortSetLabel(val, 22)}`, posLabel: `in ${shortSetLabel(val, 18)}` }
+      : { state: "locked_out", hint: `Not in ${shortSetLabel(val, 22)}`, posLabel: "" };
+  }
+
+  if (act === "add_to_set" || act === "remove_from_set") {
+    const comp = STATE.compilations.find(c =>
+      c.compilation_id === val || String(c.title || "").trim().toLowerCase() === val.toLowerCase()
+    );
+    if (!comp) return { state: "selectable", hint: "", posLabel: "" };
+    const seq = parseSetSequence(comp.song_sequence);
+    const pos = seq.indexOf(song.song_id);
+    const lbl = shortSetLabel(comp.title || comp.compilation_id, 20);
+    if (act === "add_to_set") {
+      return pos >= 0
+        ? { state: "locked_in", hint: `#${pos + 1} in ${lbl}`, posLabel: `#${pos + 1} • ${lbl}` }
+        : { state: "selectable", hint: "", posLabel: "" };
+    }
+    return pos >= 0
+      ? { state: "selectable", hint: `#${pos + 1} in ${lbl}`, posLabel: `#${pos + 1} • ${lbl}` }
+      : { state: "locked_out", hint: `Not in ${lbl}`, posLabel: "" };
+  }
+
+  if (act === "add_tag" || act === "remove_tag") {
+    const hasT = songHasCustomTag(song, val);
+    if (act === "add_tag" && hasT) return { state: "locked_in", hint: `Has #${val}`, posLabel: `#${val}` };
+    if (act === "remove_tag" && !hasT) return { state: "locked_out", hint: `No #${val}`, posLabel: "" };
+    if (hasT) return { state: "selectable", hint: `#${val}`, posLabel: `#${val}` };
+  }
+  return { state: "selectable", hint: "", posLabel: "" };
+}
+
 function buildSongCardHtml(s) {
   const cfg = getConfig();
   const stageCls = s.stage_status === "5-Stage Ready" ? "b-stage-ready" : (s.stage_status === "3-Learning" || s.stage_status === "4-In Progress" ? "b-learning" : "");
@@ -3802,27 +4199,19 @@ function buildSongCardHtml(s) {
   let pickCls = "";
   let pickStripHtml = "";
   if (STATE.pickMode) {
-    const isSel = STATE.bulkSelectedIds.has(s.song_id);
-    let hintTag = "";
-    if (STATE.bulkActionType === "add_event" || STATE.bulkActionType === "remove_event") {
-      const targetEv = getBulkActionValue();
-      if (targetEv && songHasEvent(s, targetEv)) hintTag = ` • in ${targetEv}`;
-    } else if (STATE.bulkActionType === "add_tag" || STATE.bulkActionType === "remove_tag") {
-      const targetTag = getBulkActionValue();
-      if (targetTag && songHasCustomTag(s, targetTag)) hintTag = ` • #${targetTag}`;
-    } else if (STATE.bulkActionType === "add_to_set" || STATE.bulkActionType === "remove_from_set") {
-      const targetSet = getBulkActionValue();
-      const comp = STATE.compilations.find(c => c.compilation_id === targetSet || String(c.title || "").trim().toLowerCase() === String(targetSet || "").trim().toLowerCase());
-      if (comp) {
-        const seq = parseSetSequence(comp.song_sequence);
-        const pos = seq.indexOf(s.song_id);
-        if (pos >= 0) hintTag = ` • #${pos + 1} in ${shortSetLabel(comp.title || comp.compilation_id, 22)}`;
-      }
+    const pm = getPickMembershipState(s);
+    const isSel = pm.state === "selectable" && STATE.bulkSelectedIds.has(s.song_id);
+    if (pm.state === "locked_in") {
+      pickStripHtml = `<button type="button" class="card-pick-btn locked-in" disabled>✓ ${esc(pm.hint || "Already in list")}</button>`;
+    } else if (pm.state === "locked_out") {
+      pickStripHtml = `<button type="button" class="card-pick-btn locked-out" disabled>— ${esc(pm.hint || "Not in list")}</button>`;
+    } else {
+      const hintTag = pm.hint ? ` • ${pm.hint}` : "";
+      const btnCls = isSel ? "staged-add" : (hintTag ? "in-event" : "");
+      if (isSel) pickCls = " pick-staged-add";
+      const btnTxt = isSel ? `✓ Selected${hintTag}` : `+ Select${hintTag}`;
+      pickStripHtml = `<button type="button" class="card-pick-btn ${btnCls}" onclick="toggleBulkSelectSong('${esc(s.song_id)}')">${esc(btnTxt)}</button>`;
     }
-    const btnCls = isSel ? "staged-add" : (hintTag ? "in-event" : "");
-    if (isSel) pickCls = " pick-staged-add";
-    const btnTxt = isSel ? `✓ Selected${hintTag}` : `+ Select${hintTag}`;
-    pickStripHtml = `<button type="button" class="card-pick-btn ${btnCls}" onclick="toggleBulkSelectSong('${esc(s.song_id)}')">${esc(btnTxt)}</button>`;
   }
 
   return `
@@ -3887,20 +4276,23 @@ function buildCompactSongRowHtml(s) {
   const smartTitle = lpVal ? `Quick Smart Edit (Last practiced: ${lpVal})` : "Quick Smart Edit & Log Riyaaz";
 
   const isExpanded = STATE.expandedListIds.has(s.song_id);
-  const isSel = STATE.pickMode && STATE.bulkSelectedIds.has(s.song_id);
-  const pickChkHtml = STATE.pickMode
-    ? `<button type="button" class="list-pick-chk ${isSel ? "sel" : ""}" onclick="event.stopPropagation();toggleBulkSelectSong('${esc(s.song_id)}')" aria-label="Select song">${isSel ? "✓" : "+"}</button>`
-    : "";
+  const pm = STATE.pickMode ? getPickMembershipState(s) : { state: "selectable", hint: "", posLabel: "" };
+  const isSel = STATE.pickMode && pm.state === "selectable" && STATE.bulkSelectedIds.has(s.song_id);
+  let pickChkHtml = "";
+  if (STATE.pickMode) {
+    if (pm.state === "locked_in") {
+      pickChkHtml = `<button type="button" class="list-pick-chk locked-in" disabled onclick="event.stopPropagation()" title="${esc(pm.hint || "Already in list")}" aria-label="Already in list">✓</button>`;
+    } else if (pm.state === "locked_out") {
+      pickChkHtml = `<button type="button" class="list-pick-chk locked-out" disabled onclick="event.stopPropagation()" title="${esc(pm.hint || "Not in list")}" aria-label="Not in list">—</button>`;
+    } else {
+      pickChkHtml = `<button type="button" class="list-pick-chk ${isSel ? "sel" : ""}" onclick="event.stopPropagation();toggleBulkSelectSong('${esc(s.song_id)}')" aria-label="Select song">${isSel ? "✓" : "+"}</button>`;
+    }
+  }
 
   const metaParts = [];
   const activeFSet = (document.getElementById("fSet") || {}).value || "";
-  if (STATE.pickMode && (STATE.bulkActionType === "add_to_set" || STATE.bulkActionType === "remove_from_set")) {
-    const tVal = getBulkActionValue();
-    const comp = STATE.compilations.find(c => c.compilation_id === tVal || String(c.title || "").trim().toLowerCase() === String(tVal || "").trim().toLowerCase());
-    if (comp) {
-      const pos = parseSetSequence(comp.song_sequence).indexOf(s.song_id);
-      if (pos >= 0) metaParts.push(`<span class="lr-set-pill">#${pos + 1} • ${esc(shortSetLabel(comp.title || comp.compilation_id, 18))}</span>`);
-    }
+  if (STATE.pickMode && pm.posLabel) {
+    metaParts.push(`<span class="lr-set-pill">${esc(pm.posLabel)}</span>`);
   } else if (activeFSet && activeFSet !== "__ANY__") {
     const sets = STATE.songSetsMap.get(s.song_id) || [];
     const hit = sets.find(m => m.id === activeFSet);
@@ -4109,10 +4501,15 @@ function renderRepertoire() {
   pagerEl.classList.toggle("hidden", !pagerHtml);
 }
 
-// ===== DEDICATED EVENT PLANNER TAB (SINGLE-PASS O(N) + CUSTOM TAG CROSS-FILTER) =====
+// ===== DEDICATED EVENT MANAGER (ID-ANCHORED EVENTS_META + EMBEDDED MEDLEYS + INLINE REORDER) =====
 function setEventTabTagFilter(encodedTag) {
   const tag = decodeURIComponent(encodedTag || "").trim();
   STATE.eventTabTagFilter = (tag && STATE.eventTabTagFilter.toLowerCase() === tag.toLowerCase()) ? "" : tag;
+  renderEventsTab();
+}
+
+function toggleShowArchivedEvents() {
+  STATE.showArchivedEvents = !STATE.showArchivedEvents;
   renderEventsTab();
 }
 
@@ -4144,34 +4541,178 @@ function renderEventTabCustomTagStrip() {
   }).join("") + moreBadge;
 }
 
-function buildEventStatsMap(customTagFilter) {
-  const map = new Map();
-  for (let i = 0; i < STATE.songs.length; i++) {
-    const s = STATE.songs[i];
-    if (customTagFilter && !songHasCustomTag(s, customTagFilter)) continue;
-    const tags = parseEventTags(s.events);
-    if (!tags.length) continue;
-    const isReady = s.stage_status === "5-Stage Ready";
-    const isDue = isPracticeOverdue(s, 14);
-    const d = parseFloat(s.duration_min);
-    const dur = (!Number.isNaN(d) && d > 0 && d < 45) ? d : 4.5;
-    const lang = s.language || "Other";
-    for (let j = 0; j < tags.length; j++) {
-      const name = tags[j];
-      const key = name.toLowerCase();
-      let rec = map.get(key);
-      if (!rec) {
-        rec = { name, count: 0, ready: 0, due: 0, mins: 0, langCounts: {} };
-        map.set(key, rec);
-      }
-      rec.count++;
-      if (isReady) rec.ready++;
-      if (isDue) rec.due++;
-      rec.mins += dur;
-      rec.langCounts[lang] = (rec.langCounts[lang] || 0) + 1;
+function findEventMetaByName(evName) {
+  const low = String(evName || "").trim().toLowerCase();
+  if (!low) return null;
+  return (STATE.eventsMeta || []).find(m => String(m.title || "").trim().toLowerCase() === low) || null;
+}
+
+function formatEventDateCountdown(isoDate) {
+  const raw = String(isoDate || "").trim();
+  if (!raw) return null;
+  const parts = raw.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return { label: raw, cls: "" };
+  const target = new Date(parts[0], parts[1] - 1, parts[2]);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.round((target.getTime() - today.getTime()) / 86400000);
+  const shortDt = target.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  if (diffDays === 0) return { label: "Today!", cls: "b-stage-ready" };
+  if (diffDays === 1) return { label: "Tomorrow", cls: "b-amber" };
+  if (diffDays > 1 && diffDays <= 30) return { label: `In ${diffDays}d (${shortDt})`, cls: "b-learning" };
+  if (diffDays > 30) return { label: shortDt, cls: "" };
+  return { label: `${shortDt} (${Math.abs(diffDays)}d ago)`, cls: "" };
+}
+
+function isHeavyVocalLoad(song) {
+  const vl = String((song && song.vocal_load) || "").trim();
+  return /^4-|^5-/i.test(vl);
+}
+
+function detectBackToBackHeavyLoad(orderedItems) {
+  const runs = [];
+  let runStart = -1;
+  for (let i = 0; i < orderedItems.length; i++) {
+    const it = orderedItems[i];
+    const heavy = it.kind === "song" && isHeavyVocalLoad(it.song);
+    if (heavy) {
+      if (runStart === -1) runStart = i;
+    } else {
+      if (runStart !== -1 && i - runStart >= 2) runs.push(`#${runStart + 1}–#${i}`);
+      runStart = -1;
     }
   }
-  return map;
+  if (runStart !== -1 && orderedItems.length - runStart >= 2) {
+    runs.push(`#${runStart + 1}–#${orderedItems.length}`);
+  }
+  return runs;
+}
+
+function resolveEventOrderedItems(evName, metaObj, customTagFilter) {
+  const byId = new Map(STATE.songs.map(s => [s.song_id, s]));
+  const compById = new Map(STATE.compilations.map(c => [c.compilation_id, c]));
+  const seen = new Set();
+  const items = [];
+
+  const metaSeq = metaObj ? parseSetSequence(metaObj.item_sequence) : [];
+  for (let i = 0; i < metaSeq.length; i++) {
+    const token = metaSeq[i];
+    if (seen.has(token)) continue;
+    seen.add(token);
+    if (/^CMP-/i.test(token)) {
+      const comp = compById.get(token);
+      if (comp && !customTagFilter) {
+        items.push({ kind: "medley", id: comp.compilation_id, comp });
+      }
+    } else {
+      const s = byId.get(token);
+      if (s && (!customTagFilter || songHasCustomTag(s, customTagFilter))) {
+        items.push({ kind: "song", id: s.song_id, song: s });
+      }
+    }
+  }
+
+  // Append any Song_Intake songs tagged with evName that aren't in item_sequence yet
+  const extras = STATE.songs
+    .filter(s => !seen.has(s.song_id) && songHasEvent(s, evName) && (!customTagFilter || songHasCustomTag(s, customTagFilter)))
+    .sort((a, b) => (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || ""));
+  for (let i = 0; i < extras.length; i++) {
+    items.push({ kind: "song", id: extras[i].song_id, song: extras[i] });
+  }
+  return items;
+}
+
+function buildUnifiedEventRecords(customTagFilter) {
+  const map = new Map();
+
+  // 1. Seed from Events_Meta first
+  for (let i = 0; i < (STATE.eventsMeta || []).length; i++) {
+    const m = STATE.eventsMeta[i];
+    const name = String(m.title || m.event_id || "").trim();
+    if (!name) continue;
+    map.set(name.toLowerCase(), { name, meta: m });
+  }
+  // 2. Include any legacy events tagged in Song_Intake.events
+  for (let i = 0; i < STATE.songs.length; i++) {
+    const tags = parseEventTags(STATE.songs[i].events);
+    for (let j = 0; j < tags.length; j++) {
+      const k = tags[j].toLowerCase();
+      if (!map.has(k)) map.set(k, { name: tags[j], meta: null });
+    }
+  }
+
+  const out = [];
+  map.forEach(({ name, meta }) => {
+    const items = resolveEventOrderedItems(name, meta, customTagFilter);
+    if (customTagFilter && items.length === 0) return;
+
+    let songCount = 0, ready = 0, due = 0, lyricsCnt = 0, tracksCnt = 0, mins = 0;
+    const langCounts = {};
+    const flatSongs = [];
+    const seenSongIds = new Set();
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (it.kind === "song") {
+        const s = it.song;
+        flatSongs.push(s);
+        seenSongIds.add(s.song_id);
+        songCount++;
+        if (s.stage_status === "5-Stage Ready") ready++;
+        if (isPracticeOverdue(s, 14)) due++;
+        if (STATE.lyricsIdSet.has(s.song_id)) lyricsCnt++;
+        if (safeHttpUrl(s.karaoke_link) || s.track_status === "4-Offline Ready" || s.track_status === "0-Not Needed") tracksCnt++;
+        const d = parseFloat(s.duration_min);
+        mins += (!Number.isNaN(d) && d > 0 && d < 45) ? d : 4.5;
+        const l = s.language || "Other";
+        langCounts[l] = (langCounts[l] || 0) + 1;
+      } else if (it.kind === "medley") {
+        const cIds = parseSetSequence(it.comp.song_sequence);
+        const cStats = calcSequenceStats(cIds);
+        const cDur = parseFloat(it.comp.est_duration_min);
+        mins += (!Number.isNaN(cDur) && cDur > 0) ? cDur : cStats.mins;
+        cStats.songs.forEach(ms => {
+          if (!seenSongIds.has(ms.song_id)) {
+            seenSongIds.add(ms.song_id);
+            flatSongs.push(ms);
+            songCount++;
+            if (ms.stage_status === "5-Stage Ready") ready++;
+            if (isPracticeOverdue(ms, 14)) due++;
+            if (STATE.lyricsIdSet.has(ms.song_id)) lyricsCnt++;
+            if (safeHttpUrl(ms.karaoke_link) || ms.track_status === "4-Offline Ready" || ms.track_status === "0-Not Needed") tracksCnt++;
+            const l = ms.language || "Other";
+            langCounts[l] = (langCounts[l] || 0) + 1;
+          }
+        });
+      }
+    }
+
+    const status = (meta && meta.status) ? String(meta.status).trim() : "Active";
+    out.push({
+      name,
+      key: name.toLowerCase(),
+      eventId: meta ? meta.event_id : "",
+      meta,
+      status,
+      isFavorite: isEventFavorite(meta, name),
+      eventDate: meta ? (meta.event_date || "") : "",
+      targetMin: meta && meta.target_min ? parseFloat(meta.target_min) : 0,
+      notes: meta ? (meta.notes || "") : "",
+      items,
+      flatSongs,
+      count: songCount,
+      itemCount: items.length,
+      ready,
+      due,
+      lyricsCnt,
+      tracksCnt,
+      mins: Math.round(mins),
+      langCounts,
+      heavyRuns: detectBackToBackHeavyLoad(items)
+    });
+  });
+
+  return out;
 }
 
 function onEventSearchInput() {
@@ -4202,13 +4743,239 @@ function onEventJumpSelect(val) {
   if (inp) inp.value = val || "";
   const clr = document.getElementById("evClearBtn");
   if (clr) clr.classList.toggle("hidden", !val);
+  if (val) {
+    const key = val.toLowerCase();
+    STATE.expandedEvents.add(key);
+    STATE.eventCardFilters[key] = "all";
+  }
   renderEventsTab();
+}
+
+function closeEventPlayPicker() {
+  document.querySelectorAll(".ev-play-slot").forEach(el => { if (el.innerHTML) el.innerHTML = ""; });
+  document.querySelectorAll(".event-card .set-play-mini.play-open").forEach(b => b.classList.remove("play-open"));
+  STATE.eventPlayKey = null;
+}
+
+function toggleEventSongPlayPicker(evKey, songId, btnEl) {
+  const key = `${evKey}::${songId}`;
+  const wasSame = STATE.eventPlayKey === key;
+  closeEventPlayPicker();
+  if (wasSame) return;
+  const s = STATE.songs.find(x => x.song_id === songId);
+  if (!s || !btnEl) return;
+  const item = btnEl.closest(".set-song-item");
+  const slot = item ? item.querySelector(".ev-play-slot") : null;
+  if (!slot) return;
+  STATE.eventPlayKey = key;
+  btnEl.classList.add("play-open");
+  slot.innerHTML = buildPlayPickerBarHtml(s);
+}
+
+async function toggleEventFavorite(evName) {
+  const meta = findEventMetaByName(evName);
+  const nextFav = !isEventFavorite(meta, evName);
+  setLocalFav("evt::" + String(evName || "").toLowerCase(), nextFav);
+
+  // Optimistic update
+  if (meta) meta.is_favorite = nextFav ? "TRUE" : "FALSE";
+  renderEventsTab();
+
+  try {
+    const items = resolveEventOrderedItems(evName, meta, "");
+    const payload = meta
+      ? Object.assign({}, meta, { is_favorite: nextFav ? "TRUE" : "FALSE" })
+      : {
+          title: evName,
+          is_favorite: nextFav ? "TRUE" : "FALSE",
+          status: "Active",
+          item_sequence: items.map(it => it.id).join(" -> ")
+        };
+    const res = await DATA_STORE.upsertEventMeta(payload);
+    if (res && res.ok && res.item) {
+      const idx = STATE.eventsMeta.findIndex(m => m.event_id === res.item.event_id);
+      if (idx >= 0) STATE.eventsMeta[idx] = res.item;
+      else STATE.eventsMeta.push(res.item);
+      await saveSnapshotToIdb();
+      renderEventsTab();
+    }
+    toast(nextFav ? `★ Starred "${evName}"` : `Unstarred "${evName}"`);
+  } catch (e) {
+    toast(nextFav ? `★ Starred "${evName}" locally (deploy Bridge v3.3.7 to sync)` : `Unstarred "${evName}" locally`);
+  }
+}
+
+async function migrateLegacyEventsToMeta() {
+  const all = buildUnifiedEventRecords("");
+  const legacy = all.filter(r => !r.meta);
+  if (!legacy.length) { toast("All events already have EVT-IDs!"); return; }
+  const btn = document.getElementById("btnRunEvMigrate");
+  if (btn) { btn.disabled = true; btn.textContent = `Migrating 0/${legacy.length}…`; }
+  let done = 0;
+  for (let i = 0; i < legacy.length; i++) {
+    const r = legacy[i];
+    if (btn) btn.textContent = `Migrating ${i + 1}/${legacy.length}…`;
+    try {
+      const res = await DATA_STORE.upsertEventMeta({
+        title: r.name,
+        is_favorite: r.isFavorite ? "TRUE" : "FALSE",
+        status: "Active",
+        item_sequence: r.items.map(it => it.id).join(" -> ")
+      });
+      if (!res || !res.ok || !res.item) {
+        if (res && /Unknown POST action/i.test(String(res.error || ""))) {
+          throw new Error("Deploy Bridge v3.3.7 patch first");
+        }
+        throw new Error((res && res.error) || "Migration failed");
+      }
+      STATE.eventsMeta.push(res.item);
+      done++;
+    } catch (e) {
+      toast("Migration stopped: " + e.message, true);
+      break;
+    }
+  }
+  await saveSnapshotToIdb();
+  recomputeAndRenderAll();
+  if (done) toast(`Migrated ${done} event${done === 1 ? "" : "s"} to EVT-IDs in Events_Meta ✓`);
+}
+
+function isInlineEventReorderDirty(evKey) {
+  if (!evKey || STATE.reorderingEventKey !== evKey) return false;
+  const rec = buildUnifiedEventRecords("").find(r => r.key === evKey);
+  if (!rec) return false;
+  const orig = rec.items.map(it => it.id).join(" -> ");
+  const draft = (STATE.inlineEventReorderSeq || []).join(" -> ");
+  return orig !== draft;
+}
+
+function startInlineEventReorder(evName) {
+  const key = String(evName || "").toLowerCase();
+  const rec = buildUnifiedEventRecords("").find(r => r.key === key);
+  if (!rec) return;
+  if (STATE.reorderingEventKey && STATE.reorderingEventKey !== key) {
+    if (isInlineEventReorderDirty(STATE.reorderingEventKey) && !confirm("Discard unsaved order changes on the other event?")) return;
+  }
+  closeEventPlayPicker();
+  // Guardrail: always force filter to All Songs before reordering so partial slices are never reordered
+  STATE.expandedEvents.add(key);
+  STATE.eventCardFilters[key] = "all";
+  STATE.reorderingEventKey = key;
+  STATE.inlineEventReorderSeq = rec.items.map(it => it.id);
+  renderEventsTab();
+}
+
+function cancelInlineEventReorder(skipRender) {
+  STATE.reorderingEventKey = "";
+  STATE.inlineEventReorderSeq = [];
+  if (!skipRender) renderEventsTab();
+}
+
+function moveInlineEventItem(idx, dir) {
+  const arr = STATE.inlineEventReorderSeq;
+  const nextIdx = idx + dir;
+  if (nextIdx < 0 || nextIdx >= arr.length) return;
+  const tmp = arr[idx]; arr[idx] = arr[nextIdx]; arr[nextIdx] = tmp;
+  renderEventsTab();
+}
+
+function removeInlineEventMedley(idx) {
+  const tok = STATE.inlineEventReorderSeq[idx];
+  if (!/^CMP-/i.test(String(tok || ""))) return; // Songs stay protected against accidental untagging
+  STATE.inlineEventReorderSeq.splice(idx, 1);
+  renderEventsTab();
+}
+
+function autoSortInlineEventBySlot() {
+  const byId = new Map(STATE.songs.map(s => [s.song_id, s]));
+  const orig = STATE.inlineEventReorderSeq.slice();
+  orig.sort((a, b) => {
+    const isMedA = /^CMP-/i.test(a), isMedB = /^CMP-/i.test(b);
+    const slotA = isMedA ? "3-Mashup" : ((byId.get(a) && byId.get(a).set_slot) || "9");
+    const slotB = isMedB ? "3-Mashup" : ((byId.get(b) && byId.get(b).set_slot) || "9");
+    if (slotA !== slotB) return slotA.localeCompare(slotB);
+    const tA = isMedA ? a : ((byId.get(a) && byId.get(a).title) || a);
+    const tB = isMedB ? b : ((byId.get(b) && byId.get(b).title) || b);
+    return tA.localeCompare(tB);
+  });
+  STATE.inlineEventReorderSeq = orig;
+  renderEventsTab();
+  toast("Sorted by Set Slot (1-Opener → 5-Closer) — tap Save Order to commit");
+}
+
+async function saveInlineEventOrder(evName) {
+  const key = String(evName || "").toLowerCase();
+  if (STATE.reorderingEventKey !== key) return;
+  const meta = findEventMetaByName(evName);
+  const nextSeqStr = (STATE.inlineEventReorderSeq || []).join(" -> ");
+  const btn = document.getElementById("btnInlineSaveEvOrder");
+  if (btn) { btn.disabled = true; btn.textContent = "Saving…"; }
+
+  const payload = meta
+    ? Object.assign({}, meta, { item_sequence: nextSeqStr })
+    : {
+        title: evName,
+        is_favorite: isEventFavorite(null, evName) ? "TRUE" : "FALSE",
+        status: "Active",
+        item_sequence: nextSeqStr
+      };
+
+  try {
+    const res = await DATA_STORE.upsertEventMeta(payload);
+    if (!res || !res.ok || !res.item) {
+      const errMsg = (res && res.error) || "Save failed";
+      if (/Unknown POST action/i.test(errMsg)) {
+        throw new Error("Deploy Bridge v3.3.7 patch (upsertEventMeta) first");
+      }
+      throw new Error(errMsg);
+    }
+    const idx = STATE.eventsMeta.findIndex(m => m.event_id === res.item.event_id);
+    if (idx >= 0) STATE.eventsMeta[idx] = res.item;
+    else STATE.eventsMeta.push(res.item);
+    STATE.reorderingEventKey = "";
+    STATE.inlineEventReorderSeq = [];
+    STATE.expandedEvents.add(key);
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    toast(`Saved concert order for "${res.item.title}" ✓`);
+  } catch (e) {
+    toast("Order save failed: " + e.message, true);
+    if (btn) { btn.disabled = false; btn.textContent = "Save Order"; }
+  }
+}
+
+function jumpToEmbeddedMedley(compId) {
+  if (!compId) return;
+  STATE.expandedSets.add(compId);
+  switchTab("sets");
+  setTimeout(() => {
+    const card = document.querySelector(`.set-card[data-comp-id="${compId}"]`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 60);
+}
+
+function openEventSoundcheckGap(evName, gapType) {
+  resetFilters(true);
+  const fEv = document.getElementById("fEvent");
+  if (fEv && [...fEv.options].some(o => o.value === evName)) fEv.value = evName;
+  if (gapType === "lyrics") {
+    document.getElementById("fSort").value = "missing_lyrics";
+  } else {
+    document.getElementById("fSort").value = "missing_yt";
+  }
+  switchTab("repertoire");
+  renderKpisAndLangs();
+  renderSyncPills();
+  renderRepertoire();
+  toast(gapType === "lyrics" ? `"${evName}" — Missing Lyrics sorted first` : `"${evName}" — Check Backing Tracks & YT links`);
 }
 
 function renderEventsTab() {
   const grid = document.getElementById("eventsGrid");
   if (!grid) return;
+  STATE.eventPlayKey = null;
   renderEventTabCustomTagStrip();
+
   const inpEl = document.getElementById("evSearch");
   const rawQ = (inpEl ? inpEl.value : "").trim();
   const clrEl = document.getElementById("evClearBtn");
@@ -4218,130 +4985,564 @@ function renderEventsTab() {
   const cfg = getConfig();
   const activeEv = (cfg.activeEvent || "").toLowerCase();
 
-  const allStats = Array.from(buildEventStatsMap(evTag).values());
+  const allRecs = buildUnifiedEventRecords(evTag);
+  const archivedCount = allRecs.filter(r => r.status === "Archived").length;
+  const archBtn = document.getElementById("btnToggleArchivedEvents");
+  if (archBtn) {
+    archBtn.classList.toggle("hidden", archivedCount === 0);
+    archBtn.className = "btn btn-sm " + (STATE.showArchivedEvents ? "btn-gold" : "");
+    archBtn.textContent = STATE.showArchivedEvents ? `Showing Archived (${archivedCount})` : `Archived (${archivedCount})`;
+  }
+
+  // Legacy migration helper banner (only shown if unmigrated Song_Intake events exist)
+  const migBanner = document.getElementById("evMigrateBanner");
+  if (migBanner) {
+    const legacyCnt = buildUnifiedEventRecords("").filter(r => !r.meta).length;
+    if (legacyCnt > 0) {
+      migBanner.classList.remove("hidden");
+      migBanner.innerHTML = `
+        <span><strong>${legacyCnt}</strong> event${legacyCnt === 1 ? "" : "s"} can be upgraded to immutable <code>EVT-</code> IDs for cross-device ordering &amp; Obsidian sync.</span>
+        <button type="button" id="btnRunEvMigrate" class="btn btn-sm btn-blue" onclick="migrateLegacyEventsToMeta()">Sync to EVT-IDs</button>`;
+    } else {
+      migBanner.classList.add("hidden");
+      migBanner.innerHTML = "";
+    }
+  }
+
+  let visibleRecs = STATE.showArchivedEvents ? allRecs : allRecs.filter(r => r.status !== "Archived");
+
   const jumpEl = document.getElementById("evJumpSelect");
   if (jumpEl) {
-    const sortedOpts = allStats.slice().sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    const sortedOpts = visibleRecs.slice().sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0) || b.count - a.count || a.name.localeCompare(b.name));
     jumpEl.innerHTML = `<option value="">All Events (${sortedOpts.length})</option>` +
-      sortedOpts.map(r => `<option value="${esc(r.name)}">${esc(r.name)} (${r.count})</option>`).join("");
+      sortedOpts.map(r => `<option value="${esc(r.name)}">${r.isFavorite ? "★ " : ""}${esc(r.name)} (${r.count})</option>`).join("");
     const hit = sortedOpts.find(r => r.name.toLowerCase() === rawQ.toLowerCase());
     jumpEl.value = hit ? hit.name : "";
   }
 
-  let list = allStats;
-  if (q) list = list.filter(rec => normSearch(rec.name).includes(q));
+  let list = visibleRecs;
+  if (q) list = list.filter(rec => normSearch(rec.name + " " + rec.eventId + " " + rec.notes).includes(q));
 
-  // Always sort Pinned Active Event to top, then by song count descending
+  // Sort: Pinned Active KPI -> ★ Favorites -> Active before Completed/Archived -> Count desc -> A-Z
   list.sort((a, b) => {
-    const aPin = activeEv && a.name.toLowerCase() === activeEv ? 1 : 0;
-    const bPin = activeEv && b.name.toLowerCase() === activeEv ? 1 : 0;
+    const aPin = activeEv && a.key === activeEv ? 1 : 0;
+    const bPin = activeEv && b.key === activeEv ? 1 : 0;
     if (aPin !== bPin) return bPin - aPin;
+    const aFav = a.isFavorite ? 1 : 0;
+    const bFav = b.isFavorite ? 1 : 0;
+    if (aFav !== bFav) return bFav - aFav;
+    const aArch = a.status === "Archived" ? 1 : 0;
+    const bArch = b.status === "Archived" ? 1 : 0;
+    if (aArch !== bArch) return aArch - bArch;
     return b.count - a.count || a.name.localeCompare(b.name);
   });
 
   if (!list.length) {
     const encRawQ = encJsUri(rawQ);
     const pickLbl = rawQ ? `Pick Songs for "${rawQ}"` : "Pick Songs from Catalog";
-    const bulkLbl = rawQ ? `+ Bulk Add to "${rawQ}"` : "+ Bulk Add Client List";
+    const newLbl = rawQ ? `+ Create "${rawQ}"` : "+ New Event";
     grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;padding:24px 14px;">
-      <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${rawQ ? `No existing event matches "${esc(rawQ)}"${evTag ? ` with tag #${esc(evTag)}` : ""}` : (evTag ? `No events have songs tagged #${esc(evTag)}` : "No event gig lists created yet")}</div>
-      <div class="small-muted" style="margin-bottom:12px;">${rawQ ? "Create it immediately by picking songs from your catalog or pasting a client song list." : "Use <strong>Bulk Organize</strong> in Repertoire to tag songs, or paste a client's requested list in Bulk Mode."}</div>
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${rawQ ? `No event matches "${esc(rawQ)}"${evTag ? ` with tag #${esc(evTag)}` : ""}` : (evTag ? `No events have songs tagged #${esc(evTag)}` : "No active event gig lists yet")}</div>
+      <div class="small-muted" style="margin-bottom:12px;">${rawQ ? "Create it immediately with an EVT-ID or pick songs straight from your catalog." : "Create a new Event, pick songs from Repertoire, or paste a client list in Bulk Mode."}</div>
       <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
         ${evTag ? `<button type="button" class="btn btn-sm" onclick="setEventTabTagFilter('')">Clear #${esc(evTag)}</button>` : ""}
+        <button type="button" class="btn btn-gold btn-sm" onclick="openEventModal('', decodeURIComponent('${encRawQ}'))">${esc(newLbl)}</button>
         <button type="button" class="btn btn-blue btn-sm" onclick="startPickForEvent(decodeURIComponent('${encRawQ}'))">${esc(pickLbl)}</button>
-        <button type="button" class="btn btn-gold btn-sm" onclick="openBulkForEvent(decodeURIComponent('${encRawQ}'))">${esc(bulkLbl)}</button>
       </div>
     </div>`;
     return;
   }
 
+  const byId = new Map(STATE.songs.map(s => [s.song_id, s]));
+  const compById = new Map(STATE.compilations.map(c => [c.compilation_id, c]));
+
   grid.innerHTML = list.map(rec => {
     const evName = rec.name;
-    const toLearnCount = rec.count - rec.ready;
-    const pct = rec.count ? Math.round((rec.ready / rec.count) * 100) : 0;
-    const mins = Math.round(rec.mins);
-    const hrsStr = mins >= 60 ? ` (${(mins / 60).toFixed(1)} hr)` : "";
-    const isPinned = activeEv && evName.toLowerCase() === activeEv;
-    const langLine = Object.entries(rec.langCounts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([l, c]) => `${l} ${c}`).join(" • ");
+    const evKey = rec.key;
     const encEv = encJsUri(evName);
+    const toLearnCount = Math.max(0, rec.count - rec.ready);
+    const pct = rec.count ? Math.round((rec.ready / rec.count) * 100) : 0;
+    const isPinned = activeEv && evKey === activeEv;
+    const langLine = Object.entries(rec.langCounts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([l, c]) => `${l} ${c}`).join(" • ");
 
-    const evKeyLow = evName.toLowerCase();
-    const isExpanded = STATE.expandedEvents.has(evKeyLow);
-    const activeFilter = isExpanded ? (STATE.eventCardFilters[evKeyLow] || "all") : "";
-    let inlineSongsHtml = "";
-    if (isExpanded) {
-      let evSongs = STATE.songs.filter(s => songHasEvent(s, evName) && (!evTag || songHasCustomTag(s, evTag)));
-      if (activeFilter === "ready") evSongs = evSongs.filter(s => s.stage_status === "5-Stage Ready");
-      else if (activeFilter === "learn") evSongs = evSongs.filter(s => s.stage_status !== "5-Stage Ready");
-      else if (activeFilter === "due") evSongs = evSongs.filter(s => isPracticeOverdue(s, 14));
-
-      evSongs.sort((a, b) => {
-        if (activeFilter === "due") return (a.last_practiced || "0000-00-00").localeCompare(b.last_practiced || "0000-00-00") || (a.title || "").localeCompare(b.title || "");
-        return (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || "");
-      });
-
-      const shownEvSongs = evSongs.slice(0, 50);
-      const filtLabelMap = { all: "All Songs", ready: "Ready", learn: "To Learn", due: "Due 14d+" };
-      const filtLbl = filtLabelMap[activeFilter] || "All Songs";
-      const countNote = evSongs.length > 50 ? `Top 50 of ${evSongs.length}` : `${evSongs.length}`;
-      const rowsHtml = shownEvSongs.length
-        ? shownEvSongs.map((s, idx) => `
-            <button type="button" class="ev-inline-row" onclick="openSongModal('${esc(s.song_id)}','read')">
-              <span class="ev-inline-num">${idx + 1}.</span>
-              <span class="ev-inline-title">${esc(s.title)}</span>
-              <span class="ev-inline-meta">${esc(s.my_key || "")}${s.stage_status === "5-Stage Ready" ? " • ✓" : ""}</span>
-            </button>`).join("")
-        : `<div class="small-muted" style="padding:14px 10px;text-align:center;">No <strong>${esc(filtLbl)}</strong> songs in this event — tap <strong>${esc(filtLbl)}</strong> again to view All Songs.</div>`;
-
-      inlineSongsHtml = `
-        <div class="ev-inline-wrap">
-          <div class="ev-inline-bar">
-            <span class="ev-inline-bar-lbl">${esc(filtLbl)} • ${esc(countNote)}</span>
-            <button type="button" class="ev-inline-jump" onclick="openEventInRepertoire(decodeURIComponent('${encEv}'), '${esc(activeFilter)}')">View all ${evSongs.length} in Repertoire →</button>
-          </div>
-          <div class="ev-inline-songs">${rowsHtml}</div>
-        </div>`;
+    // Runtime Meter badge
+    let runtimeText = `~${rec.mins}m`;
+    let runtimeBadgeHtml = "";
+    if (rec.targetMin > 0) {
+      const diff = rec.mins - Math.round(rec.targetMin);
+      const sign = diff >= 0 ? `+${diff}m` : `${diff}m`;
+      const rtCls = (diff >= 0 && diff <= 30) ? "ev-runtime-ok" : "ev-runtime-warn";
+      runtimeBadgeHtml = `<span class="badge ${rtCls}">${rec.mins}m / ${Math.round(rec.targetMin)}m (${sign})</span>`;
+    } else if (rec.mins >= 60) {
+      runtimeText += ` (${(rec.mins / 60).toFixed(1)}h)`;
     }
 
+    const dtInfo = formatEventDateCountdown(rec.eventDate);
+    const dateBadgeHtml = dtInfo ? `<span class="badge ${dtInfo.cls}">${esc(dtInfo.label)}</span>` : "";
+    const statusBadgeHtml = rec.status && rec.status !== "Active"
+      ? `<span class="badge ${rec.status === "Completed" ? "b-stage-ready" : "b-amber"}">${esc(rec.status)}</span>`
+      : "";
+
+    const isReordering = STATE.reorderingEventKey === evKey;
+    const isExpanded = isReordering || STATE.expandedEvents.has(evKey);
+    const activeFilter = isReordering ? "all" : (isExpanded ? (STATE.eventCardFilters[evKey] || "all") : "");
+    const dirtyOrder = isReordering && isInlineEventReorderDirty(evKey);
+
+    let expandedDetailsHtml = "";
+    if (isExpanded) {
+      const notesHtml = rec.notes
+        ? `<div class="set-trans-box"><strong style="color:var(--gold);">Venue / Sound:</strong> ${esc(rec.notes)}</div>`
+        : "";
+
+      const loadWarnHtml = rec.heavyRuns.length
+        ? `<div class="ev-load-warn">⚠ Back-to-back Heavy vocal load at ${esc(rec.heavyRuns.join(", "))} — consider spacing for vocal stamina.</div>`
+        : "";
+
+      const scStripHtml = rec.count
+        ? `<div class="ev-soundcheck-strip">
+            <span class="small-muted" style="font-weight:700;">Soundcheck:</span>
+            <div class="ev-sc-chips">
+              <button type="button" class="ev-sc-chip ${rec.lyricsCnt === rec.count ? "ok" : "warn"}" onclick="openEventSoundcheckGap(decodeURIComponent('${encEv}'), 'lyrics')">Lyrics ${rec.lyricsCnt}/${rec.count}</button>
+              <button type="button" class="ev-sc-chip ${rec.tracksCnt === rec.count ? "ok" : "warn"}" onclick="openEventSoundcheckGap(decodeURIComponent('${encEv}'), 'tracks')">Tracks ${rec.tracksCnt}/${rec.count}</button>
+            </div>
+          </div>`
+        : "";
+
+      let displayItems;
+      if (isReordering) {
+        displayItems = STATE.inlineEventReorderSeq.map(tok => {
+          if (/^CMP-/i.test(tok)) return { kind: "medley", id: tok, comp: compById.get(tok) || null };
+          return { kind: "song", id: tok, song: byId.get(tok) || null };
+        });
+      } else {
+        displayItems = rec.items.filter(it => {
+          if (activeFilter === "all") return true;
+          if (it.kind !== "song") return false;
+          if (activeFilter === "ready") return it.song.stage_status === "5-Stage Ready";
+          if (activeFilter === "learn") return it.song.stage_status !== "5-Stage Ready";
+          if (activeFilter === "due") return isPracticeOverdue(it.song, 14);
+          return true;
+        });
+      }
+
+      const rowsHtml = displayItems.length
+        ? displayItems.map((it, idx) => {
+            if (it.kind === "medley") {
+              const m = it.comp;
+              const mTitle = m ? m.title : it.id;
+              const mIds = m ? parseSetSequence(m.song_sequence) : [];
+              const mStats = calcSequenceStats(mIds);
+              const mDur = (m && m.est_duration_min) ? `${m.est_duration_min}m` : `~${mStats.mins}m`;
+              if (isReordering) {
+                return `<div class="set-song-item ev-medley-item">
+                  <div class="set-song-row reordering">
+                    <span class="set-song-num">${idx + 1}.</span>
+                    <div class="set-song-main">
+                      <div class="set-song-title"><span class="ev-medley-badge">MEDLEY</span>${esc(mTitle)}</div>
+                      <div class="set-song-meta">${esc(it.id)} • ${mIds.length} songs • ${esc(mDur)}</div>
+                    </div>
+                    <div class="set-seq-btns">
+                      <button type="button" class="set-seq-btn" ${idx === 0 ? "disabled" : ""} onclick="moveInlineEventItem(${idx},-1)" aria-label="Move up">↑</button>
+                      <button type="button" class="set-seq-btn" ${idx === displayItems.length - 1 ? "disabled" : ""} onclick="moveInlineEventItem(${idx},1)" aria-label="Move down">↓</button>
+                      <button type="button" class="set-seq-btn del" onclick="removeInlineEventMedley(${idx})" title="Un-embed medley" aria-label="Un-embed medley">×</button>
+                    </div>
+                  </div>
+                </div>`;
+              }
+              return `<div class="set-song-item ev-medley-item">
+                <div class="set-song-row">
+                  <span class="set-song-num">${idx + 1}.</span>
+                  <div class="set-song-main" onclick="jumpToEmbeddedMedley('${esc(it.id)}')">
+                    <div class="set-song-title"><span class="ev-medley-badge">MEDLEY</span>${esc(mTitle)}</div>
+                    <div class="set-song-meta">${esc(it.id)} • ${mIds.length} songs • ${esc(mDur)}${m && m.root_key ? " • " + esc(m.root_key) : ""} • Open Set ↗</div>
+                  </div>
+                </div>
+              </div>`;
+            }
+
+            const s = it.song;
+            if (!s) {
+              return `<div class="set-song-item"><div class="set-song-row">
+                <span class="set-song-num">${idx + 1}.</span>
+                <div class="set-song-main"><div class="set-song-title" style="color:var(--muted);">${esc(it.id)}</div><div class="set-song-meta">Not in catalog</div></div>
+              </div></div>`;
+            }
+            const metaBits = [];
+            if (s.my_key) metaBits.push(esc(s.my_key));
+            if (s.bpm) metaBits.push(`${esc(s.bpm)} BPM`);
+            if (isHeavyVocalLoad(s)) metaBits.push('<span style="color:var(--amber);font-weight:700;">Heavy</span>');
+            if (s.stage_status === "5-Stage Ready") metaBits.push('<span style="color:var(--green);font-weight:700;">✓ Ready</span>');
+            else if (s.stage_status) metaBits.push(esc(s.stage_status));
+
+            if (isReordering) {
+              return `<div class="set-song-item">
+                <div class="set-song-row reordering">
+                  <span class="set-song-num">${idx + 1}.</span>
+                  <div class="set-song-main">
+                    <div class="set-song-title">${esc(s.title)}</div>
+                    <div class="set-song-meta">${metaBits.join(" • ") || esc(s.song_id)}</div>
+                  </div>
+                  <div class="set-seq-btns">
+                    <button type="button" class="set-seq-btn" ${idx === 0 ? "disabled" : ""} onclick="moveInlineEventItem(${idx},-1)" aria-label="Move up">↑</button>
+                    <button type="button" class="set-seq-btn" ${idx === displayItems.length - 1 ? "disabled" : ""} onclick="moveInlineEventItem(${idx},1)" aria-label="Move down">↓</button>
+                  </div>
+                </div>
+              </div>`;
+            }
+
+            const hasPlay = Boolean(safeHttpUrl(s.ref_link) || safeHttpUrl(s.karaoke_link));
+            const playCls = hasPlay ? "act-green" : "act-rose";
+            const playTitle = hasPlay ? "Play YouTube / Karaoke" : "Find YouTube / Karaoke";
+            return `<div class="set-song-item">
+              <div class="set-song-row">
+                <span class="set-song-num">${idx + 1}.</span>
+                <div class="set-song-main" onclick="openSongModal('${esc(s.song_id)}','read')">
+                  <div class="set-song-title">${esc(s.title)}</div>
+                  <div class="set-song-meta">${metaBits.join(" • ") || esc(s.song_id)}</div>
+                </div>
+                <button type="button" class="set-play-mini ${playCls}" onclick="event.stopPropagation();toggleEventSongPlayPicker('${esc(evKey)}','${esc(s.song_id)}',this)" title="${esc(playTitle)}" aria-label="${esc(playTitle)}">${SVG_PLAY}</button>
+              </div>
+              <div class="set-play-slot ev-play-slot"></div>
+            </div>`;
+          }).join("")
+        : `<div class="small-muted" style="padding:14px 10px;text-align:center;">No matching items in this view — tap <strong>Pick Songs</strong> or <strong>Edit Event</strong>.</div>`;
+
+      const filtLabelMap = { all: "All Songs", ready: "Ready", learn: "To Learn", due: "Due 14d+" };
+      const filtLbl = filtLabelMap[activeFilter] || "All Songs";
+      let seqHeaderHtml = "";
+      if (isReordering) {
+        seqHeaderHtml = `<div class="ev-inline-bar is-reordering">
+          <span class="ev-inline-bar-lbl" style="color:var(--gold);">Order (${displayItems.length})${dirtyOrder ? " • unsaved" : ""}</span>
+          <div class="set-seq-bar-acts">
+            <button type="button" class="btn btn-blue set-mini-bar-btn" onclick="autoSortInlineEventBySlot()" title="Sort 1-Opener → 5-Closer">Auto-Slot</button>
+            <button type="button" class="btn set-mini-bar-btn" onclick="cancelInlineEventReorder(false)">Cancel</button>
+            <button type="button" id="btnInlineSaveEvOrder" class="btn btn-gold set-mini-bar-btn" ${dirtyOrder ? "" : "disabled"} onclick="saveInlineEventOrder(decodeURIComponent('${encEv}'))">Save Order</button>
+          </div>
+        </div>`;
+      } else {
+        seqHeaderHtml = `<div class="ev-inline-bar">
+          <span class="ev-inline-bar-lbl">${esc(filtLbl)} • ${displayItems.length}</span>
+          <div class="set-seq-bar-acts">
+            ${rec.itemCount > 1 ? `<button type="button" class="btn btn-gold-outline set-mini-bar-btn" onclick="startInlineEventReorder(decodeURIComponent('${encEv}'))">⇅ Reorder</button>` : ""}
+            <button type="button" class="ev-inline-jump" onclick="openEventInRepertoire(decodeURIComponent('${encEv}'), '${esc(activeFilter)}')">Repertoire →</button>
+          </div>
+        </div>`;
+      }
+
+      expandedDetailsHtml = `${notesHtml}${loadWarnHtml}<div class="ev-inline-wrap">${scStripHtml}${seqHeaderHtml}<div class="ev-inline-songs">${rowsHtml}</div></div>`;
+    }
+
+    const headIdPrefix = rec.eventId ? `${esc(rec.eventId)} • ` : "";
     return `
-    <article class="event-card ${isPinned ? "active-ev" : ""}">
+    <article class="event-card ${isPinned ? "active-ev" : ""}${isReordering ? " is-reordering" : ""}" data-event-key="${esc(evKey)}">
       <div class="ev-card-head-tap" onclick="toggleEventCardExpand(decodeURIComponent('${encEv}'))">
         <div class="card-top-row">
-          <div class="card-id">${rec.count} song${rec.count === 1 ? "" : "s"} • ~${mins}m${hrsStr}</div>
+          <div class="card-id">${headIdPrefix}${rec.count} song${rec.count === 1 ? "" : "s"} • ${esc(runtimeText)}</div>
           <div class="card-top-badges">
-            ${isPinned ? `<span class="badge b-event">ACTIVE</span>` : ""}
-            <span class="ev-top-pill ${pct === 100 ? "b-stage-ready" : "b-amber"}">${pct}% Ready</span>
+            <button type="button" class="fav-star-btn ${rec.isFavorite ? "is-fav" : ""}" onclick="event.stopPropagation();toggleEventFavorite(decodeURIComponent('${encEv}'))" title="${rec.isFavorite ? "Remove from Favorites" : "Star as Favorite"}" aria-label="Favorite event">${rec.isFavorite ? "★" : "☆"}</button>
+            <span class="ev-top-pill ${pct === 100 && rec.count ? "b-stage-ready" : "b-amber"}">${pct}% Ready</span>
             <span class="ev-top-pill ev-songs-btn ${isExpanded ? "is-open" : ""}">${isExpanded ? "Hide ▴" : "All Songs ▾"}</span>
           </div>
         </div>
+        <div class="ev-pin-row" onclick="event.stopPropagation()">
+          <div class="ev-pin-meta">
+            ${dateBadgeHtml}
+            ${runtimeBadgeHtml}
+            ${statusBadgeHtml}
+          </div>
+          <button type="button" class="ev-pin-pill ${isPinned ? "is-pinned" : ""}" onclick="setActiveEventPin(decodeURIComponent('${encEv}'))" title="Pin as Active Event on top KPI tiles">${isPinned ? "✓ Pinned Active" : "Pin Active"}</button>
+        </div>
         <div class="card-title" style="padding:0;margin:0;">${esc(evName)}</div>
-        <div class="small-muted">${esc(langLine || "—")}</div>
+        <div class="small-muted">${esc(langLine || "No songs tagged yet")}</div>
         <div class="ev-prog-track"><div class="ev-prog-fill" style="width:${pct}%;"></div></div>
         <div class="ev-stats-bar" onclick="event.stopPropagation()">
           <button type="button" class="ev-stat-pill st-ready ${activeFilter === "ready" ? "is-active" : ""}" onclick="toggleEventCardFilter(decodeURIComponent('${encEv}'), 'ready')" title="Filter Ready songs">Ready ${rec.ready}</button>
           <button type="button" class="ev-stat-pill st-learn ${activeFilter === "learn" ? "is-active" : ""}" onclick="toggleEventCardFilter(decodeURIComponent('${encEv}'), 'learn')" title="Filter To Learn songs">Learn ${toLearnCount}</button>
           <button type="button" class="ev-stat-pill st-due ${activeFilter === "due" ? "is-active" : ""}" onclick="toggleEventCardFilter(decodeURIComponent('${encEv}'), 'due')" title="Filter Due 14d+ songs">Due ${rec.due}</button>
-          <a class="ev-stat-pill st-obs" href="${esc(buildObsidianEventBaseUri(evName))}" title="Open auto-generated Obsidian Bases view in 01_Bases/Events/">Obsidian ↗</a>
+          <a class="ev-stat-pill st-obs" href="${esc(buildObsidianEventBaseUri(evName, rec.eventId))}" title="Open in Obsidian">Obsidian ↗</a>
         </div>
       </div>
-      ${inlineSongsHtml}
+      ${expandedDetailsHtml}
       <div class="ev-actions-grid">
-        <button type="button" class="act-btn ${isPinned ? "act-green" : "act-teal"}" onclick="setActiveEventPin(decodeURIComponent('${encEv}'))">${isPinned ? "Pinned ✓" : "Pin Active"}</button>
-        <button type="button" class="act-btn act-gold" onclick="openEventInRepertoire(decodeURIComponent('${encEv}'), false)">Practice</button>
-        <button type="button" class="act-btn ${toLearnCount ? "act-blue" : "act-green"}" onclick="${toLearnCount ? `openEventInRepertoire(decodeURIComponent('${encEv}'), true)` : `openEventReadyOnly(decodeURIComponent('${encEv}'))`}">${toLearnCount ? `To Learn (${toLearnCount})` : "All Ready ✓"}</button>
-        <button type="button" class="act-btn act-blue" onclick="exportEventDirect(decodeURIComponent('${encEv}'))">Export Client</button>
         <button type="button" class="act-btn act-teal" onclick="startPickForEvent(decodeURIComponent('${encEv}'))">Pick Songs</button>
-        <button type="button" class="act-btn act-purple" onclick="openBulkForEvent(decodeURIComponent('${encEv}'))">+ New List</button>
+        <button type="button" class="act-btn act-gold" onclick="openEventModal(decodeURIComponent('${encEv}'))">Edit Event</button>
+        <button type="button" class="act-btn act-blue" onclick="exportEventDirect(decodeURIComponent('${encEv}'))">Export Client</button>
       </div>
     </article>`;
   }).join("");
+}
+
+// ===== EDIT / CREATE / RENAME / CLONE EVENT MODAL =====
+function openEventModal(existingEvName, prefillNewTitle) {
+  cancelInlineEventReorder(true);
+  const meta = existingEvName ? findEventMetaByName(existingEvName) : null;
+  const isEdit = Boolean(existingEvName);
+  const cfg = getConfig();
+
+  STATE.editingEventId = meta ? meta.event_id : "";
+  STATE.editingEventOrigTitle = existingEvName || "";
+  STATE.eventEditorSeq = isEdit ? resolveEventOrderedItems(existingEvName, meta, "").map(it => it.id) : [];
+
+  document.getElementById("emEventId").textContent = meta
+    ? `${meta.event_id} • EDIT EVENT`
+    : (isEdit ? "LEGACY EVENT • UPGRADE TO EVT-ID" : "NEW EVENT / GIG");
+  document.getElementById("emHeading").textContent = isEdit ? existingEvName : "Create Event / Gig";
+  document.getElementById("emTitle").value = isEdit ? existingEvName : (prefillNewTitle || "");
+  document.getElementById("emStatus").value = (meta && meta.status) ? meta.status : "Active";
+  document.getElementById("emDate").value = (meta && meta.event_date) ? meta.event_date : "";
+  document.getElementById("emTargetMin").value = (meta && meta.target_min) ? meta.target_min : (isEdit ? "" : (cfg.defaultTargetMin || "90"));
+  document.getElementById("emFavorite").checked = isEdit ? isEventFavorite(meta, existingEvName) : false;
+  document.getElementById("emNotes").value = (meta && meta.notes) ? meta.notes : "";
+  document.getElementById("btnCloneEvent").classList.toggle("hidden", !isEdit);
+  document.getElementById("emRenameHint").classList.add("hidden");
+
+  // Populate Embed Medley dropdown
+  const mSel = document.getElementById("emEmbedMedleySel");
+  if (mSel) {
+    const comps = STATE.compilations || [];
+    mSel.innerHTML = comps.length
+      ? `<option value="">— Choose Medley / Set to Embed —</option>` +
+        comps.map(c => `<option value="${esc(c.compilation_id)}">${esc(c.title || c.compilation_id)} [${esc(c.compilation_id)} • ${parseSetSequence(c.song_sequence).length}]</option>`).join("")
+      : `<option value="">No Medleys created yet</option>`;
+  }
+
+  renderEventModalSequence();
+  openModalById("eventModal", "eventModalBody");
+}
+
+function onEventModalTitleInput() {
+  const hint = document.getElementById("emRenameHint");
+  if (!hint) return;
+  const orig = STATE.editingEventOrigTitle;
+  const cur = (document.getElementById("emTitle").value || "").trim();
+  if (!orig || !cur || cur.toLowerCase() === orig.toLowerCase()) {
+    hint.classList.add("hidden");
+    return;
+  }
+  const clash = buildUnifiedEventRecords("").find(r => r.name.toLowerCase() === cur.toLowerCase());
+  hint.classList.remove("hidden");
+  hint.textContent = clash
+    ? `⚠ "${clash.name}" already exists — saving will merge "${orig}" into "${clash.name}" cleanly.`
+    : `Renaming "${orig}" → "${cur}" will update Events_Meta & cascade tagged songs atomically.`;
+}
+
+function renderEventModalSequence() {
+  const el = document.getElementById("emSeqList");
+  const cntEl = document.getElementById("emSeqCount");
+  if (cntEl) cntEl.textContent = String(STATE.eventEditorSeq.length);
+  if (!el) return;
+  if (!STATE.eventEditorSeq.length) {
+    el.innerHTML = `<div class="small-muted" style="padding:12px 10px;text-align:center;">No songs or medleys yet — embed a medley above or tap <strong>Save &amp; Pick Songs</strong>.</div>`;
+    return;
+  }
+  el.innerHTML = STATE.eventEditorSeq.map((tok, i) => {
+    const isMed = /^CMP-/i.test(tok);
+    if (isMed) {
+      const m = STATE.compilations.find(c => c.compilation_id === tok);
+      const cnt = m ? parseSetSequence(m.song_sequence).length : 0;
+      return `<div class="set-seq-row ev-medley-item">
+        <span class="set-song-num">${i + 1}.</span>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span class="ev-medley-badge">MEDLEY</span>${esc(m ? m.title : tok)}</div>
+          <div class="small-muted" style="font-size:10.5px;">${esc(tok)} • ${cnt} songs</div>
+        </div>
+        <div class="set-seq-btns">
+          <button type="button" class="set-seq-btn" ${i === 0 ? "disabled" : ""} onclick="moveEventModalSeq(${i},-1)">↑</button>
+          <button type="button" class="set-seq-btn" ${i === STATE.eventEditorSeq.length - 1 ? "disabled" : ""} onclick="moveEventModalSeq(${i},1)">↓</button>
+          <button type="button" class="set-seq-btn del" onclick="removeEventModalSeq(${i})" title="Un-embed medley">×</button>
+        </div>
+      </div>`;
+    }
+    const s = STATE.songs.find(x => x.song_id === tok);
+    return `<div class="set-seq-row">
+      <span class="set-song-num">${i + 1}.</span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s ? s.title : tok)}</div>
+        <div class="small-muted" style="font-size:10.5px;">${esc(s ? `${s.song_id} • ${s.my_key || "—"}` : "Not in catalog")}</div>
+      </div>
+      <div class="set-seq-btns">
+        <button type="button" class="set-seq-btn" ${i === 0 ? "disabled" : ""} onclick="moveEventModalSeq(${i},-1)">↑</button>
+        <button type="button" class="set-seq-btn" ${i === STATE.eventEditorSeq.length - 1 ? "disabled" : ""} onclick="moveEventModalSeq(${i},1)">↓</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function embedMedleyIntoEventModal() {
+  const sel = document.getElementById("emEmbedMedleySel");
+  const cid = sel ? sel.value.trim() : "";
+  if (!cid) { toast("Choose a Medley to embed first", true); return; }
+  if (STATE.eventEditorSeq.includes(cid)) {
+    toast("That Medley is already embedded in this Event");
+    return;
+  }
+  STATE.eventEditorSeq.push(cid);
+  sel.value = "";
+  renderEventModalSequence();
+  toast(`Embedded ${cid} — tap Save Event to commit`);
+}
+
+function moveEventModalSeq(idx, dir) {
+  const next = idx + dir;
+  if (next < 0 || next >= STATE.eventEditorSeq.length) return;
+  const tmp = STATE.eventEditorSeq[idx];
+  STATE.eventEditorSeq[idx] = STATE.eventEditorSeq[next];
+  STATE.eventEditorSeq[next] = tmp;
+  renderEventModalSequence();
+}
+
+function removeEventModalSeq(idx) {
+  STATE.eventEditorSeq.splice(idx, 1);
+  renderEventModalSequence();
+}
+
+async function saveEventModal(openPickerAfter) {
+  const newTitle = document.getElementById("emTitle").value.trim();
+  if (!newTitle) { toast("Enter an Event title first", true); document.getElementById("emTitle").focus(); return; }
+
+  const origTitle = STATE.editingEventOrigTitle;
+  const isRename = Boolean(origTitle && origTitle.toLowerCase() !== newTitle.toLowerCase());
+  if (isRename) {
+    const clash = buildUnifiedEventRecords("").find(r => r.name.toLowerCase() === newTitle.toLowerCase());
+    if (clash && !confirm(`"${clash.name}" already exists. Merge "${origTitle}" into "${clash.name}"?`)) return;
+  }
+
+  const b1 = document.getElementById("btnSaveEvent");
+  const b2 = document.getElementById("btnSaveAndPickEvent");
+  if (b1) { b1.disabled = true; b1.textContent = "Saving…"; }
+  if (b2) b2.disabled = true;
+
+  try {
+    let targetEventId = STATE.editingEventId;
+    if (isRename) {
+      const rRes = await DATA_STORE.renameEvent(origTitle, newTitle, STATE.editingEventId);
+      if (!rRes || !rRes.ok) {
+        const errMsg = (rRes && rRes.error) || "Rename failed";
+        if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (renameEvent) first");
+        throw new Error(errMsg);
+      }
+      // Update local songs' event tags
+      STATE.songs.forEach(s => {
+        if (songHasEvent(s, origTitle)) {
+          const tags = parseEventTags(s.events);
+          const next = [];
+          tags.forEach(t => {
+            const m = t.toLowerCase() === origTitle.toLowerCase() ? newTitle : t;
+            if (!next.some(x => x.toLowerCase() === m.toLowerCase())) next.push(m);
+          });
+          s.events = next.join(", ");
+          if (s.sync_status !== "new_card") s.sync_status = "pending_sync";
+          indexSong(s);
+        }
+      });
+      if (Array.isArray(rRes.events_meta)) STATE.eventsMeta = rRes.events_meta;
+      const cfg = getConfig();
+      if (cfg.activeEvent && cfg.activeEvent.toLowerCase() === origTitle.toLowerCase()) {
+        saveConfigPatch({ activeEvent: newTitle });
+      }
+      const postMeta = findEventMetaByName(newTitle);
+      if (postMeta) targetEventId = postMeta.event_id;
+    }
+
+    const isFav = document.getElementById("emFavorite").checked;
+    setLocalFav("evt::" + newTitle.toLowerCase(), isFav);
+
+    const payload = {
+      event_id: targetEventId || "",
+      title: newTitle,
+      is_favorite: isFav ? "TRUE" : "FALSE",
+      status: document.getElementById("emStatus").value || "Active",
+      event_date: document.getElementById("emDate").value.trim(),
+      target_min: document.getElementById("emTargetMin").value.trim(),
+      item_sequence: STATE.eventEditorSeq.join(" -> "),
+      notes: document.getElementById("emNotes").value.trim()
+    };
+    const res = await DATA_STORE.upsertEventMeta(payload);
+    if (!res || !res.ok || !res.item) {
+      const errMsg = (res && res.error) || "Save failed";
+      if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (upsertEventMeta) first");
+      throw new Error(errMsg);
+    }
+    const saved = res.item;
+    const idx = STATE.eventsMeta.findIndex(m => m.event_id === saved.event_id);
+    if (idx >= 0) STATE.eventsMeta[idx] = saved;
+    else STATE.eventsMeta.push(saved);
+
+    const key = saved.title.toLowerCase();
+    if (!openPickerAfter) {
+      STATE.expandedEvents.add(key);
+      STATE.eventCardFilters[key] = "all";
+    }
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    closeModal("eventModal");
+    if (openPickerAfter) {
+      startPickForEvent(saved.title);
+    } else {
+      toast(`Saved ${saved.event_id} — ${saved.title} ✓`);
+    }
+  } catch (e) {
+    toast("Event save failed: " + e.message, true);
+  } finally {
+    if (b1) { b1.disabled = false; b1.textContent = "Save Event"; }
+    if (b2) b2.disabled = false;
+  }
+}
+
+async function cloneActiveEvent() {
+  const srcTitle = STATE.editingEventOrigTitle;
+  if (!srcTitle) return;
+  const newTitle = prompt(`Clone "${srcTitle}" (with its full ordered setlist & embedded medleys) into new Event name:`, `${srcTitle} (Copy)`);
+  if (!newTitle || !newTitle.trim()) return;
+
+  const btn = document.getElementById("btnCloneEvent");
+  if (btn) { btn.disabled = true; btn.textContent = "Cloning…"; }
+  try {
+    const res = await DATA_STORE.cloneEvent(STATE.editingEventId, newTitle.trim(), srcTitle);
+    if (!res || !res.ok || !res.item) {
+      const errMsg = (res && res.error) || "Clone failed";
+      if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (cloneEvent) first");
+      throw new Error(errMsg);
+    }
+    // Mirror event tags locally onto songs so UI reflects immediately without needing a full reload
+    const clonedSeq = new Set(parseSetSequence(res.item.item_sequence));
+    STATE.songs.forEach(s => {
+      if (clonedSeq.has(s.song_id) || songHasEvent(s, srcTitle)) {
+        const tags = parseEventTags(s.events);
+        if (!tags.some(t => t.toLowerCase() === res.item.title.toLowerCase())) {
+          tags.push(res.item.title);
+          s.events = tags.join(", ");
+          if (s.sync_status !== "new_card") s.sync_status = "pending_sync";
+          indexSong(s);
+        }
+      }
+    });
+    if (Array.isArray(res.events_meta)) STATE.eventsMeta = res.events_meta;
+    else STATE.eventsMeta.push(res.item);
+    const key = res.item.title.toLowerCase();
+    STATE.expandedEvents.add(key);
+    STATE.eventCardFilters[key] = "all";
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    closeModal("eventModal");
+    toast(`Cloned → ${res.item.event_id} "${res.item.title}" (${res.tagged_songs || 0} songs) ✓`);
+  } catch (e) {
+    toast("Clone failed: " + e.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Clone Event"; }
+  }
 }
 
 // ===== UNIFIED ATOMIC BULK SMART ACTIONS (0 SHEET WRITES UNTIL APPLY + BATCH UNDO) =====
 function toggleEventCardExpand(evName) {
   const key = String(evName || "").toLowerCase();
   if (!key) return;
+  closeEventPlayPicker();
   if (STATE.expandedEvents.has(key)) {
+    if (STATE.reorderingEventKey === key) {
+      if (isInlineEventReorderDirty(key) && !confirm("Discard unsaved event sequence changes?")) return;
+      cancelInlineEventReorder(true);
+    }
     STATE.expandedEvents.delete(key);
     delete STATE.eventCardFilters[key];
   } else {
@@ -4382,6 +5583,8 @@ function startPickForEvent(evName) {
 
   STATE.pickMode = true;
   STATE.bulkSelectedIds.clear();
+  STATE.lastBulkSavedNote = "";
+  STATE.lastSavedEventName = chosen;
   STATE.bulkActionType = "add_event";
   STATE.bulkTargetPreset = chosen;
   const actSel = document.getElementById("bulkActionType");
@@ -4439,9 +5642,37 @@ function returnToSetsFromPick() {
   }
 }
 
+function returnToEventsFromPick() {
+  const targetEv = STATE.lastSavedEventName || getBulkActionValue() || STATE.bulkTargetPreset || "";
+  STATE.pickMode = false;
+  STATE.bulkSelectedIds.clear();
+  STATE.bulkTargetPreset = "";
+  STATE.lastBulkSavedNote = "";
+  updatePickBarUi();
+  const key = String(targetEv || "").toLowerCase();
+  if (key) {
+    STATE.expandedEvents.add(key);
+    STATE.eventCardFilters[key] = "all";
+  }
+  switchTab("events");
+  if (key) {
+    setTimeout(() => {
+      const cards = document.querySelectorAll(".event-card[data-event-key]");
+      for (let i = 0; i < cards.length; i++) {
+        if (cards[i].getAttribute("data-event-key") === key) {
+          cards[i].scrollIntoView({ behavior: "smooth", block: "center" });
+          break;
+        }
+      }
+    }, 60);
+  }
+}
+
 function onBulkActionChange() {
   const actSel = document.getElementById("bulkActionType");
   STATE.bulkActionType = actSel ? actSel.value : "add_event";
+  STATE.bulkSelectedIds.clear();
+  STATE.lastBulkSavedNote = "";
   renderBulkValueControl("");
   updatePickBarUi();
   renderRepertoire();
@@ -4575,26 +5806,28 @@ function toggleBulkSelectSong(songId) {
 function bulkSelectPage() {
   const start = (STATE.repPage - 1) * STATE.pageSize;
   const slice = STATE.filtered.slice(start, start + STATE.pageSize);
+  let skipped = 0;
   for (let i = 0; i < slice.length; i++) {
     if (STATE.bulkSelectedIds.size >= 500) break;
+    if (getPickMembershipState(slice[i]).state !== "selectable") { skipped++; continue; }
     STATE.bulkSelectedIds.add(slice[i].song_id);
   }
   updatePickBarUi();
   renderRepertoire();
-  toast(`Selected ${STATE.bulkSelectedIds.size} song${STATE.bulkSelectedIds.size === 1 ? "" : "s"}`);
+  toast(`Selected ${STATE.bulkSelectedIds.size} song${STATE.bulkSelectedIds.size === 1 ? "" : "s"}${skipped ? ` (skipped ${skipped} already matched)` : ""}`);
 }
 
 function bulkSelectFiltered() {
-  const cap = Math.min(STATE.filtered.length, 500);
   STATE.bulkSelectedIds.clear();
-  for (let i = 0; i < cap; i++) {
+  let skipped = 0;
+  for (let i = 0; i < STATE.filtered.length; i++) {
+    if (STATE.bulkSelectedIds.size >= 500) break;
+    if (getPickMembershipState(STATE.filtered[i]).state !== "selectable") { skipped++; continue; }
     STATE.bulkSelectedIds.add(STATE.filtered[i].song_id);
   }
   updatePickBarUi();
   renderRepertoire();
-  toast(STATE.filtered.length > 500
-    ? `Selected first 500 of ${STATE.filtered.length.toLocaleString()} filtered songs (atomic batch cap)`
-    : `Selected all ${cap} filtered song${cap === 1 ? "" : "s"}`);
+  toast(`Selected ${STATE.bulkSelectedIds.size} eligible song${STATE.bulkSelectedIds.size === 1 ? "" : "s"}${skipped ? ` (skipped ${skipped})` : ""}`);
 }
 
 function bulkClearSelection() {
@@ -4620,12 +5853,15 @@ function updatePickBarUi() {
   const cnt = STATE.bulkSelectedIds.size;
   const val = getBulkActionValue();
   const isSetMode = STATE.bulkActionType === "add_to_set" || STATE.bulkActionType === "remove_from_set";
+  const isEvMode = STATE.bulkActionType === "add_event" || STATE.bulkActionType === "remove_event";
   const canApply = cnt > 0 && (Boolean(val) || STATE.bulkActionType === "last_practiced");
 
   let targetHint = "";
   if (isSetMode && val) {
     const comp = STATE.compilations.find(c => c.compilation_id === val || String(c.title || "").trim().toLowerCase() === String(val || "").trim().toLowerCase());
     targetHint = comp ? shortSetLabel(comp.title || comp.compilation_id, 22) : shortSetLabel(val, 22);
+  } else if (isEvMode && val) {
+    targetHint = shortSetLabel(val, 22);
   }
   const statusTxt = (cnt === 0 && STATE.lastBulkSavedNote)
     ? STATE.lastBulkSavedNote
@@ -4641,10 +5877,14 @@ function updatePickBarUi() {
     floatSt.textContent = statusTxt;
     floatSt.classList.toggle("saved", cnt === 0 && Boolean(STATE.lastBulkSavedNote));
   }
-  const backBtn = document.getElementById("btnBackToSets");
-  const floatBack = document.getElementById("btnFloatBackSets");
-  if (backBtn) backBtn.classList.toggle("hidden", !isSetMode);
-  if (floatBack) floatBack.classList.toggle("hidden", !isSetMode);
+  const backSetBtn = document.getElementById("btnBackToSets");
+  const floatBackSet = document.getElementById("btnFloatBackSets");
+  if (backSetBtn) backSetBtn.classList.toggle("hidden", !isSetMode);
+  if (floatBackSet) floatBackSet.classList.toggle("hidden", !isSetMode);
+  const backEvBtn = document.getElementById("btnBackToEvents");
+  const floatBackEv = document.getElementById("btnFloatBackEvents");
+  if (backEvBtn) backEvBtn.classList.toggle("hidden", !isEvMode);
+  if (floatBackEv) floatBackEv.classList.toggle("hidden", !isEvMode);
 
   const applyBtn = document.getElementById("btnApplyPick");
   const floatApply = document.getElementById("btnFloatApplyPick");
@@ -4815,11 +6055,37 @@ async function applyBulkAction() {
     if (appliedUndo.length) {
       pushUndoEntry(`Bulk ${actLabel} (${appliedUndo.length})`, appliedUndo);
     }
+    if (act === "add_event" || act === "remove_event") {
+      STATE.lastSavedEventName = val;
+      STATE.bulkSelectedIds.clear();
+      STATE.lastBulkSavedNote = `Saved to Sheet ✓ • ${shortSetLabel(val, 20)}`;
+      // Keep Events_Meta.item_sequence synchronized if this event exists in Events_Meta
+      const existingMeta = (STATE.eventsMeta || []).find(m => String(m.title || "").toLowerCase() === val.toLowerCase());
+      if (existingMeta) {
+        const curSeq = parseSetSequence(existingMeta.item_sequence);
+        let nextSeq = curSeq.slice();
+        if (act === "add_event") {
+          ids.forEach(sid => { if (!nextSeq.includes(sid)) nextSeq.push(sid); });
+        } else {
+          const remSet = new Set(ids);
+          nextSeq = nextSeq.filter(sid => !remSet.has(sid));
+        }
+        try {
+          const mRes = await DATA_STORE.upsertEventMeta(Object.assign({}, existingMeta, { item_sequence: nextSeq.join(" -> ") }));
+          if (mRes && mRes.ok && mRes.item) {
+            const mi = STATE.eventsMeta.findIndex(m => m.event_id === mRes.item.event_id);
+            if (mi >= 0) STATE.eventsMeta[mi] = mRes.item;
+          }
+        } catch (me) {}
+      }
+    }
     await saveSnapshotToIdb();
     recomputeAndRenderAll();
-    renderBulkValueControl("");
+    renderBulkValueControl(act === "add_event" || act === "remove_event" ? val : "");
     updatePickBarUi();
-    toast(`Updated ${okCount} song${okCount === 1 ? "" : "s"} (${actLabel})${failCount ? ` • ${failCount} failed` : ""} • Selection kept — chain another or tap Done`);
+    toast(act === "add_event" || act === "remove_event"
+      ? `Saved to Sheet ✓ — ${okCount} song${okCount === 1 ? "" : "s"} (${actLabel})${failCount ? ` • ${failCount} failed` : ""}`
+      : `Updated ${okCount} song${okCount === 1 ? "" : "s"} (${actLabel})${failCount ? ` • ${failCount} failed` : ""} • Selection kept — chain another or tap Done`);
   } catch (e) {
     toast("Bulk update failed: " + e.message, true);
     updatePickBarUi();
@@ -4932,7 +6198,8 @@ function openEventInRepertoire(evName, modeOrUnlearned, customToastMsg) {
 
 function exportEventDirect(evName) {
   const carryTag = STATE.eventTabTagFilter || "";
-  const songs = STATE.songs
+  const rec = buildUnifiedEventRecords(carryTag).find(r => r.name.toLowerCase() === String(evName || "").toLowerCase());
+  const songs = rec ? rec.flatSongs : STATE.songs
     .filter(s => songHasEvent(s, evName) && (!carryTag || songHasCustomTag(s, carryTag)))
     .sort((a, b) => (a.set_slot || "9").localeCompare(b.set_slot || "9") || (a.title || "").localeCompare(b.title || ""));
   openExportModal(songs, `Nambik Live — ${evName}${carryTag ? ` (${carryTag})` : ""}`);
@@ -5144,13 +6411,33 @@ function calcSequenceStats(ids) {
   };
 }
 
+async function toggleMedleyFavorite(compId) {
+  const comp = STATE.compilations.find(c => c.compilation_id === compId);
+  if (!comp) return;
+  const nextFav = !isMedleyFavorite(comp);
+  setLocalFav("cmp::" + String(compId || "").toUpperCase(), nextFav);
+  comp.is_favorite = nextFav ? "TRUE" : "FALSE";
+  renderSets();
+  try {
+    const res = await DATA_STORE.toggleCompFav(compId, nextFav ? "TRUE" : "FALSE");
+    if (res && res.ok) {
+      await saveSnapshotToIdb();
+      toast(nextFav ? `★ Starred "${comp.title}"` : `Unstarred "${comp.title}"`);
+      return;
+    }
+    throw new Error((res && res.error) || "Fallback");
+  } catch (e) {
+    toast(nextFav ? `★ Starred "${comp.title}" locally (deploy Bridge v3.3.7 to sync)` : `Unstarred "${comp.title}" locally`);
+  }
+}
+
 function getFilteredSetsList() {
   const qRaw = (document.getElementById("setSearch") || {}).value || "";
   const q = normSearch(qRaw);
   const typeFilt = (document.getElementById("setTypeFilter") || {}).value || "";
   const jumpCid = (document.getElementById("setJumpSelect") || {}).value || "";
 
-  return STATE.compilations.filter(c => {
+  const filtered = STATE.compilations.filter(c => {
     if (jumpCid && String(c.compilation_id || "") !== jumpCid) return false;
     if (typeFilt && String(c.compilation_type || "").toLowerCase() !== typeFilt.toLowerCase()) return false;
     if (!q) return true;
@@ -5162,6 +6449,7 @@ function getFilteredSetsList() {
     const hay = normSearch([c.compilation_id, c.title, c.compilation_type, c.root_key, c.taal, c.bhaava_rasa, c.status, c.bpm_arc, c.transition_notes, songTitles].join(" "));
     return hay.includes(q);
   });
+  return filtered.slice().sort((a, b) => (isMedleyFavorite(b) ? 1 : 0) - (isMedleyFavorite(a) ? 1 : 0));
 }
 
 function autoExpandIfSingleFilteredSet() {
@@ -5574,9 +6862,10 @@ function renderSets() {
         </div>`;
       } else if (ids.length) {
         seqHeaderHtml = `<div class="ev-inline-bar">
-          <span class="ev-inline-bar-lbl">Sequence • ${stats.count} song${stats.count === 1 ? "" : "s"}</span>
+          <span class="ev-inline-bar-lbl">Sequence • ${stats.count}</span>
           <div class="set-seq-bar-acts">
             <button type="button" class="btn btn-gold-outline set-mini-bar-btn" onclick="startInlineSetReorder('${esc(cid)}')">⇅ Reorder</button>
+            <a class="btn btn-purple set-mini-bar-btn" href="${esc(buildObsidianMedleyUri(c))}" title="Open in Obsidian 03_Sets_And_Medleys/">Obsidian ↗</a>
             <button type="button" class="ev-inline-jump" onclick="filterBySet('${esc(cid)}')">Repertoire →</button>
           </div>
         </div>`;
@@ -5591,6 +6880,7 @@ function renderSets() {
         <div class="card-top-row">
           <div class="card-id">${esc(cid)} • ${stats.count} song${stats.count === 1 ? "" : "s"} • ${esc(durShow)}</div>
           <div class="card-top-badges">
+            <button type="button" class="fav-star-btn ${isMedleyFavorite(c) ? "is-fav" : ""}" onclick="event.stopPropagation();toggleMedleyFavorite('${esc(cid)}')" title="${isMedleyFavorite(c) ? "Remove from Favorites" : "Star as Favorite"}" aria-label="Favorite medley">${isMedleyFavorite(c) ? "★" : "☆"}</button>
             <span class="ev-top-pill ${pct === 100 && stats.count ? "b-stage-ready" : "b-amber"}">${pct}% Ready</span>
             <span class="ev-top-pill ev-songs-btn ${isExpanded ? "is-open" : ""}">${isExpanded ? "Hide ▴" : "Songs ▾"}</span>
           </div>
@@ -7395,7 +8685,7 @@ function openCaptureModal(mode, presetEvent) {
   document.getElementById("captureForm").reset();
   document.getElementById("cLang").value = "Kannada";
   document.getElementById("cOrigin").value = "Film";
-  document.getElementById("cKey").value = "C# Major";
+  document.getElementById("cKey").value = cfg.defaultKey || "C# Major";
   document.getElementById("cFormat").value = "Solo";
   document.getElementById("cSlot").value = "2-Core";
   document.getElementById("cStage").value = defaultEv ? "3-Learning" : "2-Wishlist";
@@ -7417,7 +8707,7 @@ function openCaptureModal(mode, presetEvent) {
   // Bulk defaults
   document.getElementById("bLang").value = "Kannada";
   document.getElementById("bOrigin").value = "Film";
-  document.getElementById("bKey").value = "C# Major";
+  document.getElementById("bKey").value = cfg.defaultKey || "C# Major";
   document.getElementById("bFormat").value = "Solo";
   document.getElementById("bSlot").value = "2-Core";
   document.getElementById("bStage").value = "3-Learning";
@@ -7428,6 +8718,7 @@ function openCaptureModal(mode, presetEvent) {
   document.getElementById("btnBulkCommit").classList.add("hidden");
   STATE.bulkItems = [];
   initTagEditor("b", defaultEv);
+  initTagEditor("bc", "");
 
   setCaptureMode(mode || "single");
   openModalById("captureModal", "captureModalBody");
@@ -7668,6 +8959,7 @@ function renderBulkPreviewList() {
 async function commitBulkIntake() {
   const selected = STATE.bulkItems.filter(x => x.selected);
   const evTags = parseEventTags(getTagEditorValue("b"));
+  const customTags = parseEventTags(getTagEditorValue("bc"));
   if (!selected.length || !evTags.length) return;
 
   const btn = document.getElementById("btnBulkCommit");
@@ -7681,20 +8973,21 @@ async function commitBulkIntake() {
   const stageSt = document.getElementById("bStage").value || "3-Learning";
   const slot = document.getElementById("bSlot").value || "2-Core";
 
+  const mergeCsv = (existingStr, addArr) => {
+    const arr = parseEventTags(existingStr);
+    addArr.forEach(t => { if (!arr.some(x => x.toLowerCase() === t.toLowerCase())) arr.push(t); });
+    return arr.join(", ");
+  };
+
   let created = 0, tagged = 0, failed = 0;
   for (let i = 0; i < selected.length; i++) {
     const item = selected[i];
     statusEl.textContent = `Processing ${i + 1} of ${selected.length}: ${item.title.slice(0, 28)}…`;
     try {
       if (item.action === "tag" && item.existing) {
-        const merged = parseEventTags(item.existing.events);
-        evTags.forEach(tag => {
-          if (!merged.some(x => x.toLowerCase() === tag.toLowerCase())) merged.push(tag);
-        });
-        const res = await postBridge("updateSong", {
-          song_id: item.existing.song_id,
-          updates: { events: merged.join(", ") }
-        });
+        const updates = { events: mergeCsv(item.existing.events, evTags) };
+        if (customTags.length) updates.custom_tags = mergeCsv(item.existing.custom_tags, customTags);
+        const res = await DATA_STORE.updateSong(item.existing.song_id, updates);
         if (res && res.ok && res.song) {
           const idx = STATE.songs.findIndex(x => x.song_id === item.existing.song_id);
           if (idx >= 0) STATE.songs[idx] = indexSong(res.song);
@@ -7703,35 +8996,28 @@ async function commitBulkIntake() {
           failed++;
         }
       } else {
-        const res = await postBridge("addSong", {
-          payload: {
-            title: item.title,
-            language: lang,
-            song_origin: origin,
-            genres: origin,
-            events: evTags.join(", "),
-            my_key: myKey,
-            vocal_format: vocalFmt,
-            set_slot: slot,
-            stage_status: stageSt,
-            reel_status: "1-Backlog",
-            force: false
-          }
+        const res = await DATA_STORE.addSong({
+          title: item.title,
+          language: lang,
+          song_origin: origin,
+          genres: origin,
+          events: evTags.join(", "),
+          custom_tags: customTags.join(", "),
+          my_key: myKey,
+          vocal_format: vocalFmt,
+          set_slot: slot,
+          stage_status: stageSt,
+          reel_status: "1-Backlog",
+          force: false
         });
         if (res && res.ok && res.song) {
           STATE.songs.unshift(indexSong(res.song));
           created++;
         } else if (res && res.duplicate && res.existing) {
-          // Server caught duplicate — tag the existing song cleanly instead!
           const exObj = STATE.songs.find(x => x.song_id === res.existing.song_id) || res.existing;
-          const merged = parseEventTags(exObj.events);
-          evTags.forEach(tag => {
-            if (!merged.some(x => x.toLowerCase() === tag.toLowerCase())) merged.push(tag);
-          });
-          const uRes = await postBridge("updateSong", {
-            song_id: res.existing.song_id,
-            updates: { events: merged.join(", ") }
-          });
+          const updates = { events: mergeCsv(exObj.events, evTags) };
+          if (customTags.length) updates.custom_tags = mergeCsv(exObj.custom_tags, customTags);
+          const uRes = await DATA_STORE.updateSong(res.existing.song_id, updates);
           if (uRes && uRes.ok && uRes.song) {
             const idx = STATE.songs.findIndex(x => x.song_id === res.existing.song_id);
             if (idx >= 0) STATE.songs[idx] = indexSong(uRes.song);
@@ -7843,14 +9129,38 @@ async function testStageUrl() {
   }
 }
 
-function openSettingsModal() {
+function setSettingsTab(tab) {
+  const isBridge = tab !== "tags";
+  STATE.settingsTab = isBridge ? "bridge" : "tags";
+  document.getElementById("sPaneBridge").classList.toggle("hidden", !isBridge);
+  document.getElementById("sPaneTags").classList.toggle("hidden", isBridge);
+  document.getElementById("stabBridge").className = "btn btn-sm " + (isBridge ? "btn-gold" : "");
+  document.getElementById("stabTags").className = "btn btn-sm " + (!isBridge ? "btn-gold" : "");
+  const bodyEl = document.getElementById("settingsModalBody");
+  if (bodyEl) bodyEl.scrollTop = 0;
+  if (!isBridge) {
+    renderTagsManagerList();
+    renderLovManagerList();
+  }
+}
+
+function openSettingsModal(initialTab) {
   const cfg = getConfig();
   document.getElementById("sApiUrl").value = cfg.url;
   document.getElementById("sVaultName").value = cfg.vaultName;
   document.getElementById("sStageUrl").value = cfg.stageUrl;
+  const dkSel = document.getElementById("sDefaultKey");
+  if (dkSel) {
+    const keys = getLov("My Vocal Key");
+    dkSel.innerHTML = keys.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+    dkSel.value = keys.includes(cfg.defaultKey) ? cfg.defaultKey : (keys[0] || "C# Major");
+  }
+  const dtInp = document.getElementById("sDefaultTargetMin");
+  if (dtInp) dtInp.value = cfg.defaultTargetMin || "90";
   populateEventDropdowns();
   document.getElementById("sActiveEvent").value = cfg.activeEvent || "";
   document.getElementById("sRememberPin").checked = Boolean(cfg.keepUnlocked && cfg.pin);
+  setSettingsTab(initialTab || "bridge");
   openModalById("settingsModal", "settingsModalBody");
 }
 
@@ -7863,6 +9173,8 @@ function saveSettings() {
     url: nextUrl,
     vaultName: document.getElementById("sVaultName").value.trim() || DEFAULT_LINKS.vaultName,
     stageUrl: document.getElementById("sStageUrl").value.trim() || DEFAULT_LINKS.stageUrl,
+    defaultKey: (document.getElementById("sDefaultKey") || {}).value || "C# Major",
+    defaultTargetMin: ((document.getElementById("sDefaultTargetMin") || {}).value || "").trim() || "90",
     activeEvent: document.getElementById("sActiveEvent").value.trim(),
     keepUnlocked: Boolean(rememberPin),
     pin: rememberPin ? (STATE.pin || prevCfg.pin || "") : ""
@@ -7879,6 +9191,210 @@ function saveSettings() {
   } else {
     refreshPublicSummary();
     toast("Settings saved! Enter passcode to unlock.");
+  }
+}
+
+function getTagsForDomain(field) {
+  if (field === "events") return getAllEventTags();
+  if (field === "vibe_energy") return getAllVibeTags();
+  if (field === "custom_tags") return getAllCustomTags();
+  const counts = {};
+  for (let i = 0; i < STATE.songs.length; i++) {
+    parseEventTags(STATE.songs[i][field]).forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+  }
+  return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function renderTagsManagerList() {
+  const sel = document.getElementById("mgrTagDomain");
+  const listEl = document.getElementById("mgrTagList");
+  if (!sel || !listEl) return;
+  const field = sel.value;
+  const items = getTagsForDomain(field);
+  if (!items.length) {
+    listEl.innerHTML = `<div class="small-muted" style="padding:12px;text-align:center;">No tags in this field yet.</div>`;
+    return;
+  }
+  listEl.innerHTML = items.map(([tag, cnt]) => {
+    const encT = encJsUri(tag);
+    return `<div class="mgr-row">
+      <div class="mgr-row-name">${esc(tag)} <span class="small-muted">(${cnt})</span></div>
+      <div class="mgr-row-acts">
+        <button type="button" class="btn btn-blue" onclick="renameGlobalTag('${esc(field)}', decodeURIComponent('${encT}'))">Rename</button>
+        <button type="button" class="btn btn-rose" onclick="deleteGlobalTag('${esc(field)}', decodeURIComponent('${encT}'), ${cnt})">Delete</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function renameGlobalTag(field, oldTag) {
+  const next = prompt(`Rename / Merge "${oldTag}" across all songs (enter an existing name to merge):`, oldTag);
+  if (!next || !next.trim() || next.trim().toLowerCase() === oldTag.toLowerCase()) return;
+  const newTag = next.trim();
+  const existing = getTagsForDomain(field).find(([t]) => t.toLowerCase() === newTag.toLowerCase());
+  if (existing && !confirm(`"${existing[0]}" already exists (${existing[1]} songs). Merge "${oldTag}" into "${existing[0]}"?`)) return;
+
+  try {
+    toast(`Updating "${oldTag}" → "${newTag}"…`);
+    const res = await DATA_STORE.manageTag(field, oldTag, newTag);
+    if (!res || !res.ok) {
+      const errMsg = (res && res.error) || "Tag rename failed";
+      if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (manageTag) first");
+      throw new Error(errMsg);
+    }
+    STATE.songs.forEach(s => {
+      const cur = parseEventTags(s[field]);
+      if (cur.some(t => t.toLowerCase() === oldTag.toLowerCase())) {
+        const nextArr = [];
+        cur.forEach(t => {
+          const m = t.toLowerCase() === oldTag.toLowerCase() ? newTag : t;
+          if (!nextArr.some(x => x.toLowerCase() === m.toLowerCase())) nextArr.push(m);
+        });
+        s[field] = nextArr.join(", ");
+        if (s.sync_status !== "new_card") s.sync_status = "pending_sync";
+        indexSong(s);
+      }
+    });
+    if (field === "events") {
+      if (Array.isArray(res.events_meta)) STATE.eventsMeta = res.events_meta;
+      const cfg = getConfig();
+      if (cfg.activeEvent && cfg.activeEvent.toLowerCase() === oldTag.toLowerCase()) saveConfigPatch({ activeEvent: newTag });
+    }
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    renderTagsManagerList();
+    toast(`Renamed "${oldTag}" → "${newTag}" (${res.updated || res.updated_songs || 0} songs) ✓`);
+  } catch (e) {
+    toast("Tag update failed: " + e.message, true);
+  }
+}
+
+async function deleteGlobalTag(field, tag, count) {
+  if (!confirm(`Remove "${tag}" from all ${count} song${count === 1 ? "" : "s"} in Song_Intake?`)) return;
+  try {
+    toast(`Removing "${tag}"…`);
+    const res = await DATA_STORE.manageTag(field, tag, "");
+    if (!res || !res.ok) {
+      const errMsg = (res && res.error) || "Delete failed";
+      if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (manageTag) first");
+      throw new Error(errMsg);
+    }
+    STATE.songs.forEach(s => {
+      const cur = parseEventTags(s[field]);
+      if (cur.some(t => t.toLowerCase() === tag.toLowerCase())) {
+        s[field] = cur.filter(t => t.toLowerCase() !== tag.toLowerCase()).join(", ");
+        if (s.sync_status !== "new_card") s.sync_status = "pending_sync";
+        indexSong(s);
+      }
+    });
+    if (field === "events") {
+      STATE.eventsMeta = (STATE.eventsMeta || []).filter(m => String(m.title || "").toLowerCase() !== tag.toLowerCase());
+      const cfg = getConfig();
+      if (cfg.activeEvent && cfg.activeEvent.toLowerCase() === tag.toLowerCase()) saveConfigPatch({ activeEvent: "" });
+    }
+    await saveSnapshotToIdb();
+    recomputeAndRenderAll();
+    renderTagsManagerList();
+    toast(`Removed "${tag}" (${res.updated || 0} songs) ✓`);
+  } catch (e) {
+    toast("Delete failed: " + e.message, true);
+  }
+}
+
+function renderLovManagerList() {
+  const sel = document.getElementById("mgrLovDomain");
+  const listEl = document.getElementById("mgrLovList");
+  if (!sel || !listEl) return;
+  const lovName = sel.value;
+  const values = getLov(lovName);
+  if (!values.length) {
+    listEl.innerHTML = `<div class="small-muted" style="padding:12px;text-align:center;">No options in ${esc(lovName)} yet.</div>`;
+    return;
+  }
+  listEl.innerHTML = values.map(v => {
+    const encV = encJsUri(v);
+    return `<div class="mgr-row">
+      <div class="mgr-row-name">${esc(v)}</div>
+      <div class="mgr-row-acts">
+        <button type="button" class="btn btn-blue" onclick="renameSafeLovOption('${esc(lovName)}', decodeURIComponent('${encV}'))">Rename</button>
+        <button type="button" class="btn btn-rose" onclick="removeSafeLovOption('${esc(lovName)}', decodeURIComponent('${encV}'))">Remove</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function addSafeLovOption() {
+  const lovName = document.getElementById("mgrLovDomain").value;
+  const inp = document.getElementById("mgrLovNewVal");
+  const newVal = (inp ? inp.value : "").trim();
+  if (!newVal) { toast("Enter an option name first", true); return; }
+  try {
+    const res = await DATA_STORE.manageLov(lovName, "add", "", newVal);
+    if (!res || !res.ok) {
+      const errMsg = (res && res.error) || "Add failed";
+      if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (manageLov) first");
+      throw new Error(errMsg);
+    }
+    STATE.lov[lovName] = res.values || [...getLov(lovName), newVal];
+    if (inp) inp.value = "";
+    await saveSnapshotToIdb();
+    populateDropdowns();
+    renderLovManagerList();
+    toast(`Added "${newVal}" to ${lovName} ✓`);
+  } catch (e) {
+    toast("Add failed: " + e.message, true);
+  }
+}
+
+async function renameSafeLovOption(lovName, oldVal) {
+  const next = prompt(`Rename "${oldVal}" in ${lovName} (cascades matching songs in Song_Intake):`, oldVal);
+  if (!next || !next.trim() || next.trim().toLowerCase() === oldVal.toLowerCase()) return;
+  const newVal = next.trim();
+  try {
+    const res = await DATA_STORE.manageLov(lovName, "rename", oldVal, newVal);
+    if (!res || !res.ok) {
+      const errMsg = (res && res.error) || "Rename failed";
+      if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (manageLov) first");
+      throw new Error(errMsg);
+    }
+    STATE.lov[lovName] = res.values || getLov(lovName).map(x => x === oldVal ? newVal : x);
+    const colMap = { "My Vocal Key": "my_key", "Vocal Format": "vocal_format", "Backing Track": "backing_track", "Track Status": "track_status", "Promo Status": "promo_status" };
+    const col = colMap[lovName];
+    if (col) {
+      STATE.songs.forEach(s => {
+        if (String(s[col] || "").toLowerCase() === oldVal.toLowerCase()) {
+          s[col] = newVal;
+          if (s.sync_status !== "new_card") s.sync_status = "pending_sync";
+          indexSong(s);
+        }
+      });
+    }
+    await saveSnapshotToIdb();
+    populateDropdowns();
+    recomputeAndRenderAll();
+    renderLovManagerList();
+    toast(`Renamed "${oldVal}" → "${newVal}" (${res.cascaded || 0} songs updated) ✓`);
+  } catch (e) {
+    toast("Rename failed: " + e.message, true);
+  }
+}
+
+async function removeSafeLovOption(lovName, oldVal) {
+  if (!confirm(`Remove "${oldVal}" from ${lovName} dropdown? (Existing songs keep their value unless renamed.)`)) return;
+  try {
+    const res = await DATA_STORE.manageLov(lovName, "remove", oldVal, "");
+    if (!res || !res.ok) {
+      const errMsg = (res && res.error) || "Remove failed";
+      if (/Unknown POST action/i.test(errMsg)) throw new Error("Deploy Bridge v3.3.7 patch (manageLov) first");
+      throw new Error(errMsg);
+    }
+    STATE.lov[lovName] = res.values || getLov(lovName).filter(x => x !== oldVal);
+    await saveSnapshotToIdb();
+    populateDropdowns();
+    renderLovManagerList();
+    toast(`Removed "${oldVal}" from ${lovName} ✓`);
+  } catch (e) {
+    toast("Remove failed: " + e.message, true);
   }
 }
 
@@ -8144,7 +9660,9 @@ function switchTab(name) {
   closeCardQuickEdit();
   closeRowPlayPicker();
   closeSetPlayPicker();
+  closeEventPlayPicker();
   if (name !== "sets" && STATE.reorderingSetId) cancelInlineSetReorder(true);
+  if (name !== "events" && STATE.reorderingEventKey) cancelInlineEventReorder(true);
   STATE.activeTab = name;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
   const svBtn = document.getElementById("btnSyncVault");
@@ -8178,7 +9696,9 @@ document.addEventListener("keydown", e => {
   if (STATE.quickEditSongId) { closeCardQuickEdit(); return; }
   if (STATE.playPickerSongId) { closeRowPlayPicker(); return; }
   if (STATE.setPlayKey) { closeSetPlayPicker(); return; }
-  if (STATE.reorderingSetId) { cancelInlineSetReorder(false); }
+  if (STATE.eventPlayKey) { closeEventPlayPicker(); return; }
+  if (STATE.reorderingSetId) { cancelInlineSetReorder(false); return; }
+  if (STATE.reorderingEventKey) { cancelInlineEventReorder(false); }
 });
 
 if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
